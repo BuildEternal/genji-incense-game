@@ -134,7 +134,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     root.innerHTML = `
       <header class="bar">
         <a class="brand" href="./" aria-label="Genji-kō home"><span lang="ja">源氏香</span><span class="brand-en">Genji-kō</span></a>
-        <span class="where">${phase === 'intro' ? '' : `${escape(roundLabel())} · ${MODES[mode].name}${tutorial ? '' : ` · ${score()} 玉`}`}</span>
+        <span class="where">${phase === 'intro' ? '' : `${escape(roundLabel())} · ${MODES[mode].name}${tutorial ? '' : ` · ${score()} <span lang="ja">玉</span>`}`}</span>
         <button id="sound-toggle" class="icon-button sound" type="button" aria-pressed="${soundEnabled()}" aria-label="Sound" title="${soundEnabled() ? 'Sound on' : 'Sound off'}">${SOUND_ICON}</button>
       </header>
       <main id="main" class="stage stage-${phase}" tabindex="-1">${content()}</main>
@@ -153,7 +153,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <ol class="steps">
           <li><strong>Listen</strong> Five poems arrive one by one. Poems that belong together share an image; some stand alone.</li>
           <li><strong>Remember</strong> On Normal and Hard, each poem is folded away once you move on.</li>
-          <li><strong>Answer</strong> Color the five poems into groups to form the pattern. Only an exact pattern earns a 玉.</li>
+          <li><strong>Answer</strong> Color the five poems into groups to form the pattern. Only an exact pattern earns a <span lang="ja">玉</span>.</li>
         </ol>
         <fieldset class="modes"><legend>Difficulty</legend>${(Object.keys(MODES) as Mode[]).map(m =>
           `<label class="mode${m === mode ? ' chosen' : ''}"><input type="radio" name="mode" value="${m}" ${m === mode ? 'checked' : ''}><strong>${MODES[m].name}</strong><span>${MODES[m].text}</span></label>`).join('')}</fieldset>
@@ -195,14 +195,14 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       <section class="summary">
         <div class="record">
           <p class="record-head" lang="ja">香之記</p>
-          <h1 tabindex="-1">${score()} 玉 <em>of ${ROUNDS_PER_GAME}</em></h1>
-          <p class="lead">${score() === ROUNDS_PER_GAME ? 'Every pattern named. A perfect evening.' : score() ? 'Each 玉 is a pattern named exactly.' : 'No 玉 tonight. The patterns grow easier to hear with practice.'}</p>
+          <h1 tabindex="-1">${score()} <span lang="ja">玉</span> <em>of ${ROUNDS_PER_GAME}</em></h1>
+          <p class="lead">${score() === ROUNDS_PER_GAME ? 'Every pattern named. A perfect evening.' : score() ? 'Each <span lang="ja">玉</span> is a pattern named exactly.' : 'No <span lang="ja">玉</span> tonight. The patterns grow easier to hear with practice.'}</p>
           <ol class="record-rounds">${history.map((record, i) => {
             const actual = patternFor(correctLabels(record.cards));
             return `<li class="${record.exact ? 'won' : ''}"><span class="rno">${i + 1}</span>${patternSvg(actual.groups)}<span class="rname">${patternName(actual)}</span><span class="mark">${record.exact ? '<span class="seal small" lang="ja">玉</span>' : '—'}</span></li>`;
           }).join('')}</ol>
         </div>
-        <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: patterns that came up tonight. Sealed 玉: the ones you named exactly.</p><div class="chart-grid">${PATTERNS.map(p => {
+        <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: patterns that came up tonight. Sealed <span lang="ja">玉</span>: the ones you named exactly.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
           return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
         }).join('')}</div></details>
@@ -221,12 +221,12 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       <section class="results ${result.exact ? 'exact' : 'miss'}">
         <h1 tabindex="-1">${result.exact ? 'The pattern is yours.' : 'Not this time.'}</h1>
         ${result.exact ? '<div class="seal stamp" lang="ja" role="img" aria-label="Gyoku: a perfect answer">玉</div>' : ''}
-        ${tip(result.exact ? 'That is a 玉: the whole pattern right. In the real game only an exact answer counts.' : 'Only an exact pattern scores. Below you can see which pairs you found and how each group is linked.')}
+        ${tip(result.exact ? 'That is a <span lang="ja">玉</span>: the whole pattern right. In the real game only an exact answer counts.' : 'Only an exact pattern scores. Below you can see how close you came and how each group is linked.')}
         <div class="compare">
           <figure><figcaption>Your answer</figcaption>${patternSvg(answered.groups, `${answered.ja} ${answered.romaji}`, { wide: true, className: 'mine' })}<p>${patternName(answered)}</p></figure>
           ${result.exact ? '' : `<figure><figcaption>The incense was</figcaption>${patternSvg(actual.groups, `${actual.ja} ${actual.romaji}`, { wide: true, className: 'draw' })}<p>${patternName(actual)}</p></figure>`}
         </div>
-        <div class="pairs"><p>${escape(groupFeedback(poemsInRightGroup(result.correct, result.submitted)))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a 玉 needs the exact pattern.</p>'}</div>
+        <div class="pairs"><p>${escape(groupFeedback(poemsInRightGroup(result.correct, result.submitted)))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a <span lang="ja">玉</span> needs the exact pattern.</p>'}</div>
         <div class="groups">${groupIndexes.map(groupIndex => {
           const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
           const { bucket, hooks } = selected[0].card;
