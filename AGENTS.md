@@ -2,13 +2,13 @@
 
 ## Read before changing the project
 
-- Read `docs/PROJECT_CONTEXT.md`, then
-  `data/genji_poetry_exchanges_README.md` and the relevant JSON records.
+- Read `docs/PROJECT_CONTEXT.md`, then `data/genji_buckets_README.md`
+  (the full collection the game plays) and the relevant JSON records.
+  `data/genji_poetry_exchanges_README.md` documents the `?pilot` data.
 - Respect the context's DECIDED, WORKING BASELINE, TENTATIVE, DEFERRED, and OPEN
   distinctions. Proposed milestones are not permission to implement everything.
-- Keep changes within the requested scope. Repository initialization includes
-  documentation and file organization only; implement game functionality when
-  requested. Do not silently settle open framework, language-mode, or UX choices.
+- Keep changes within the requested scope. Do not silently settle open
+  language-mode, difficulty, or UX choices.
 
 ## Preserve the curated material
 
@@ -46,10 +46,11 @@
   Keep translation credits and source attribution; review source terms before
   publication, distinguishing historical text from modern editorial work.
 
-## Future implementation and tests
+## Implementation and tests
 
 - Preserve five unique poems per round, sequential presentation without access
-  to earlier full texts during normal play, and legitimate singleton groups.
+  to earlier full texts on Normal (Easy may reopen them while grouping), and
+  legitimate singleton groups. The game has two difficulties, Easy and Normal.
   Hide answer metadata until submission and explain actual exchanges afterward.
 - The pilot contains exactly two poems per exchange. The full database
   (`data/genji_buckets.json`) has buckets of one to seven poems: show poems as a
@@ -66,17 +67,10 @@
 - Use the documented fixture `[26, 206, 638, 207, 27]`, whose correct partition
   is `[A, B, C, B, A]`, when testing future generation/scoring. Include invalid
   inputs and avoid tests that only duplicate implementation details.
-- Run checks appropriate to the change and report results and gaps. For
-  documentation/file moves, verify paths, unchanged source bytes, and JSON
-  parsing; no application test framework is needed for initialization.
-- From the repository root, validate JSON syntax with:
-
-  ```sh
-  python3 -m json.tool data/genji_poetry_exchanges_pilot.json > /dev/null
-  ```
-
-  Parsing alone establishes neither schema validity nor scholarly accuracy.
-- Keep the root README's layout, status, and future build/test commands current.
+- Run checks appropriate to the change (`npm test`, `npm run build`) and report
+  results and gaps. For file moves, verify paths and unchanged source bytes.
+  Schema tests establish neither literary nor scholarly accuracy.
+- Keep the root README's layout, status, and build/test commands current.
   Preserve design rationale and trial findings when updating project context.
 
 ## Art and visual assets
@@ -91,9 +85,3 @@
   the asset (e.g. an `ASSETS.md` credits file) when it is added.
 - Plain CSS and code-drawn shapes (for example, Genji-kō diagrams drawn from their
   known stroke structure) are fine; they are not artistic assets in this sense.
-
-## Planned player experience (later, not yet)
-
-- After the mechanics are finished, the owner wants the game to feel like an
-  immersive Genji-kō session rather than a form: visual and animated elements,
-  with poems shown as popups. Do not start this redesign until it is requested.

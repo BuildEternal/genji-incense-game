@@ -2,11 +2,29 @@
 
 **Project owner:** Aaron Epshteyn (Boston University; Computer Science, Linguistics, and Japanese)  
 **Origin:** Creative final project for a course on *The Tale of Genji*, Fall 2026  
-**Document updated:** 2026-11-22<br>
-**Current stage:** Local proof of concept implemented; 15-exchange pilot retained unchanged; interaction and demo workflow ready for testing.<br>
-**Audience:** A new Codex conversation or developer who cannot see the original brainstorming and trial conversations.
+**Document updated:** 2026-11-29<br>
+**Current stage:** Playable game over the full 795-waka collection, with Genji-kō patterns, Easy and Normal difficulties, seeds, and sound; the 15-exchange pilot is kept unchanged at `?pilot`.<br>
+**Audience:** A developer or assistant who cannot see the original brainstorming and trial conversations.
 
-> **Instructions for the next developer:** Read this file first, then `genji_poetry_exchanges_README.md` and `genji_poetry_exchanges_pilot.json`. Respect the distinctions between **[DECIDED]**, **[WORKING BASELINE]**, **[TENTATIVE]**, **[DEFERRED]**, and **[OPEN]** below. The owner wants to preserve the literary/game-design reasoning, not merely assemble a generic poem-matching app.
+> **Instructions for the next developer:** Read this file first, then `../data/genji_buckets_README.md` (the full collection) and, for the pilot, `../data/genji_poetry_exchanges_README.md`. Respect the distinctions between **[DECIDED]**, **[WORKING BASELINE]**, **[TENTATIVE]**, **[DEFERRED]**, and **[OPEN]** below. The owner wants to preserve the literary/game-design reasoning, not merely assemble a generic poem-matching app.
+
+### Current state — 29 November 2026
+
+The game now plays the full collection: 795 waka in 428 buckets
+(`../data/genji_buckets.json`), with a provisional English gloss for every poem
+shown above the Japanese original. A game is five rounds. Each round's shape is a
+real Genji-kō pattern drawn with its real odds (25 packets, 5 drawn), and the
+player answers by coloring the five positions, counted from the right as in the
+traditional diagrams. Only an exact pattern earns a 玉. There are two
+difficulties: **Easy** lets the player reopen poems while grouping; **Normal**
+hides each poem once the player moves on. A Hard mode that only lifted the
+same-chapter rule was tried and removed (see §3). Each game has a six-character
+seed (for example `4f7k2q`) that replays the same five rounds on either
+difficulty. Sound uses found CC0/CC BY recordings and the fonts are OFL subsets
+(`../ASSETS.md`). See `../README.md` for commands and current limits.
+
+The 22 November follow-up below describes the first pilot prototype, which
+remains available at `?pilot`.
 
 ### Implementation follow-up — 22 November 2026
 
@@ -74,7 +92,8 @@ Group poems according to **documented exchanges**, not shared chapter, speaker i
 | Reveal literary explanations after submission | **[DECIDED]** | Learning and fairness depend on showing *why* an exchange connects. |
 | English text | **[WORKING BASELINE]** | Provisional in-house glosses for all 795 poems in `data/genji_glosses.json` (pilot glosses reused verbatim). The full game shows English first with the Japanese original beneath; pun notes appear only at the reveal. |
 | Difficulty must be controlled statistically | **[DECIDED as a goal]** | Randomness cannot be completely uncontrolled. Specific thresholds/features are not yet fixed. |
-| Traditional Genji-kō diagram presentation | **[TENTATIVE]** | Potentially elegant and culturally relevant; no UI specification or implementation yet. |
+| Traditional Genji-kō diagram presentation | **[DECIDED]** | Implemented: each round is one of the 52 patterns, drawn in code (`src/genjiko.ts`) with the first position on the right. |
+| Easy and Normal difficulties | **[DECIDED]** | Easy allows rereading poems while grouping; Normal keeps the no-backtracking memory challenge. |
 | A hard mode with broader motif clusters | **[DEFERRED]** | Only if explicitly separated from 'true historical exchange' grouping; it changes the ground-truth definition. A first Hard mode that only lifted the same-chapter rule was removed on 2026-11-29: about 10% of its rounds differed from Normal, and players cannot see chapters during play. |
 
 ### Example answer semantics
@@ -333,6 +352,8 @@ Keep the game fun and analytically challenging. Do not make it trivially easy by
 
 Finally, treat this markdown file as **living project documentation**. Update its decision table and open questions as Aaron approves choices, and keep the original brainstorming/trial findings intact as design rationale.
 
-## 10. Suggested first prompt for the new Codex conversation
+## 10. Suggested first prompt for the new Codex conversation (historical)
+
+This was the prompt proposed at handoff, before any code existed. It is kept as a record.
 
 > We are building a small Genji-kō-inspired poetry matching game for my *Tale of Genji* class. Read `PROJECT_CONTEXT.md` in full first, followed by `genji_poetry_exchanges_README.md` and `genji_poetry_exchanges_pilot.json`. Please summarize the confirmed requirements, identify any blocking decisions needed for an MVP, and propose a minimal implementation plan. Prioritize a validated deterministic five-poem round generator, grouping-invariant scoring, and a sequential no-backtracking UI. Do not treat the pilot translations as final or choose a framework without considering the intended scope. After reviewing the files, let's implement the first playable version.
