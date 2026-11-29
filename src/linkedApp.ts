@@ -52,16 +52,18 @@ const escape = (value: string | number) => String(value).replace(/[&<>"']/g, cha
 const kindLabel = { single: 'A single poem', exchange: 'A poetic exchange', chorus: 'Poems from one gathering', solo: 'Private poems' } as const;
 const RIGHT_TO_LEFT = [4, 3, 2, 1, 0]; // display order: poem 1 on the right
 
-/** Plain-language feedback on pairs of poems, e.g. "You put together 1 of the 2 pairs that belong together." */
-export function pairFeedback({ actualPairs, matchingPairsFound, falseMatches }: { actualPairs: number; matchingPairsFound: number; falseMatches: number }): string {
-  const pairs = (n: number) => `${n} pair${n === 1 ? '' : 's'}`;
-  const found = actualPairs === 0
-    ? 'No two poems in this round belonged together.'
-    : matchingPairsFound === actualPairs
-      ? `You put together ${actualPairs === 1 ? 'the one pair' : actualPairs === 2 ? 'both pairs' : `all ${pairs(actualPairs)}`} of poems that belong together.`
-      : `You put together ${matchingPairsFound} of the ${pairs(actualPairs)} of poems that belong together.`;
-  const wrong = falseMatches ? ` You also joined ${pairs(falseMatches)} that ${falseMatches === 1 ? 'does' : 'do'} not belong together.` : '';
-  return found + wrong;
+/**
+ * Poems placed in exactly the right group: a poem counts only if the player's group for it holds
+ * the same poems as the true group (so a wrongly added poem spoils the whole group, singletons included).
+ */
+export function poemsInRightGroup(correct: readonly string[], submitted: readonly string[]): number {
+  const members = (labels: readonly string[], i: number) => labels.flatMap((label, j) => (label === labels[i] ? [j] : [])).join();
+  return correct.filter((_, i) => members(correct, i) === members(submitted, i)).length;
+}
+
+/** e.g. "2 of 5 poems are in exactly the right group." */
+export function groupFeedback(right: number): string {
+  return right === 5 ? 'All 5 poems are in exactly the right group.' : `${right} of 5 poems ${right === 1 ? 'is' : 'are'} in exactly the right group.`;
 }
 
 type RoundRecord = { cards: LinkedCard[]; assignments: string[]; exact: boolean };
@@ -224,7 +226,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
           <figure><figcaption>Your answer</figcaption>${patternSvg(answered.groups, `${answered.ja} ${answered.romaji}`, { wide: true, className: 'mine' })}<p>${patternName(answered)}</p></figure>
           ${result.exact ? '' : `<figure><figcaption>The incense was</figcaption>${patternSvg(actual.groups, `${actual.ja} ${actual.romaji}`, { wide: true, className: 'draw' })}<p>${patternName(actual)}</p></figure>`}
         </div>
-        <div class="pairs"><p>${escape(pairFeedback(result))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a 玉 needs the exact pattern.</p>'}</div>
+        <div class="pairs"><p>${escape(groupFeedback(poemsInRightGroup(result.correct, result.submitted)))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a 玉 needs the exact pattern.</p>'}</div>
         <div class="groups">${groupIndexes.map(groupIndex => {
           const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
           const { bucket, hooks } = selected[0].card;

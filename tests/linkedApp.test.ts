@@ -4,7 +4,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseLinkedDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountLinkedGame, pairFeedback, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
+import { mountLinkedGame, groupFeedback, poemsInRightGroup, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
 import { correctLabels, generateLinkedRound } from '../src/linkedRound';
 
 // Japanese-only database (no glosses): the fallback display.
@@ -87,7 +87,7 @@ describe('full-collection game', () => {
       if (round % 2 === 0) expected++;
       answer(labels);
       button('#submit-answer').click();
-      expect(root.querySelector('.pairs')!.textContent).toContain('pair');
+      expect(root.querySelector('.pairs')!.textContent).toContain('in exactly the right group');
       expect(root.textContent!.includes('does not change your score')).toBe(round % 2 !== 0);
       button('#next-round').click();
     }
@@ -189,13 +189,22 @@ describe('credits', () => {
   });
 });
 
-describe('pair feedback', () => {
-  it('says how many pairs that belong together were joined, and any wrong joins', () => {
-    expect(pairFeedback({ actualPairs: 2, matchingPairsFound: 1, falseMatches: 1 }))
-      .toBe('You put together 1 of the 2 pairs of poems that belong together. You also joined 1 pair that does not belong together.');
-    expect(pairFeedback({ actualPairs: 2, matchingPairsFound: 2, falseMatches: 0 })).toBe('You put together both pairs of poems that belong together.');
-    expect(pairFeedback({ actualPairs: 1, matchingPairsFound: 1, falseMatches: 0 })).toBe('You put together the one pair of poems that belong together.');
-    expect(pairFeedback({ actualPairs: 0, matchingPairsFound: 0, falseMatches: 3 }))
-      .toBe('No two poems in this round belonged together. You also joined 3 pairs that do not belong together.');
+describe('group feedback', () => {
+  it('counts poems whose whole group is exactly right', () => {
+    // Aaron's workshop round: truth 1+2, 3, 4+5; answer 1+2+5, 3, 4. Only poem 3 counts.
+    expect(poemsInRightGroup(['A', 'A', 'B', 'C', 'C'], ['A', 'A', 'B', 'C', 'A'])).toBe(1);
+    // Truth 1+2, 3, 4, 5; answer 1+2, 3+4+5: poems 1 and 2.
+    expect(poemsInRightGroup(['A', 'A', 'B', 'C', 'D'], ['A', 'A', 'B', 'B', 'B'])).toBe(2);
+    // Truth 4+5 only; answer all one group: none.
+    expect(poemsInRightGroup(['A', 'B', 'C', 'D', 'D'], ['A', 'A', 'A', 'A', 'A'])).toBe(0);
+    // Relabeling does not matter.
+    expect(poemsInRightGroup(['A', 'B', 'A', 'C', 'B'], ['C', 'A', 'C', 'B', 'A'])).toBe(5);
+  });
+
+  it('words the count', () => {
+    expect(groupFeedback(2)).toBe('2 of 5 poems are in exactly the right group.');
+    expect(groupFeedback(1)).toBe('1 of 5 poems is in exactly the right group.');
+    expect(groupFeedback(0)).toBe('0 of 5 poems are in exactly the right group.');
+    expect(groupFeedback(5)).toBe('All 5 poems are in exactly the right group.');
   });
 });

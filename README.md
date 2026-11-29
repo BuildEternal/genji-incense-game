@@ -39,8 +39,8 @@ to your computer. Previews may need restarting after the environment resumes;
 3. Color the five poem buttons (right to left, like the diagram's lines); the Genji-kō
    diagram draws itself live. Sound is optional (off by default). Credits: `ASSETS.md`.
    The page icon is the 真木柱 pattern, drawn in code in `index.html`.
-4. Only an exact pattern scores (玉). The reveal shows both patterns, which pairs you
-   found (feedback only), the poems, links, notes, and source links. After five
+4. Only an exact pattern scores (玉). The reveal shows both patterns, how many poems you
+   placed in exactly the right group (feedback only), the poems, links, notes, and source links. After five
    rounds a summary shows your 玉 count. Add `?pilot` for the 15-exchange pilot.
 
 ## Development and checks
