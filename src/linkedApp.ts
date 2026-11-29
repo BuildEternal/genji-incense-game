@@ -206,7 +206,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
           return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions"><button class="primary" id="new-game" type="button">New Game</button><button class="secondary" id="replay-game" type="button">Replay</button></div>
-        <p class="fine seed-line">Game seed <code>${escape(seed)}</code> <button type="button" class="link-button" id="copy-seed">Copy</button></p>
+        ${seedLine()}
       </section>`;
     }
 
@@ -246,8 +246,13 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <div class="actions">${tutorial
           ? '<button class="primary" id="start-after-tutorial" type="button">Begin Game</button>'
           : `<button class="primary" id="next-round" type="button">${last ? 'Final Record' : 'Next Round'}</button>`}</div>
-        ${tutorial ? '' : `<p class="fine">Game seed <code>${escape(seed)}</code></p>`}
+        ${tutorial ? '' : seedLine()}
       </section>`;
+  }
+
+  // The game seed with a Copy button, shown the same way after each round and on the final record.
+  function seedLine() {
+    return `<p class="fine seed-line">Game seed <code>${escape(seed)}</code> <button type="button" class="link-button" id="copy-seed">Copy</button></p>`;
   }
 
   function tray() {
