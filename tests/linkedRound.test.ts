@@ -65,7 +65,7 @@ describe('linked round generator', () => {
     expect(roundViolation(db, [group(599, 600), group(26, 27), group(206)])).toBeNull();
   });
 
-  it('allows same-chapter groups in hard mode when nothing else conflicts', () => {
+  it('allows same-chapter groups with the same-chapter rule off (generator option; no game mode uses it)', () => {
     const pairs = candidateGroups(db, 2);
     const single = candidateGroups(db, 1);
     const found = pairs.flatMap(a => pairs.filter(b =>

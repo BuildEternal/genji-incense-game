@@ -4,19 +4,26 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseLinkedDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountLinkedGame, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
+import { mountLinkedGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
 import { correctLabels, generateLinkedRound } from '../src/linkedRound';
 
 // Japanese-only database (no glosses): the fallback display.
 const db = parseLinkedDatabase(poemsJsonl, rawBuckets);
 let root: HTMLDivElement;
 const button = (id: string) => root.querySelector<HTMLButtonElement>(id)!;
-// Colour each poem: label A = first dye (one click), B = second (two clicks), …
+// Color each poem: label A = first dye (one click), B = second (two clicks), …
 const answer = (labels: string[]) => labels.forEach((label, i) => {
   for (let k = 0; k <= label.charCodeAt(0) - 65; k++) root.querySelector<HTMLButtonElement>(`.dye[data-poem="${i}"]`)!.click();
 });
 const readAll = () => { for (let i = 0; i < 5; i++) button('#next').click(); };
-const useSeed = (seed: string) => { root.querySelector<HTMLInputElement>('#seed')!.value = seed; };
+// Replay a seed through the intro's seed form (a popup).
+const playSeed = (seed: string) => {
+  button('#seed-button').click();
+  const input = root.querySelector<HTMLInputElement>('#seed')!;
+  input.value = seed;
+  input.dispatchEvent(new Event('input'));
+  button('#play-seed').click();
+};
 const chooseMode = (mode: string) => { root.querySelector<HTMLInputElement>(`input[name="mode"][value="${mode}"]`)!.checked = true; };
 
 beforeEach(() => {
@@ -29,8 +36,7 @@ beforeEach(() => {
 describe('full-collection game', () => {
   it('shows one poem at a time and hides answers until submission', () => {
     const cards = generateLinkedRound(db, 'genji-game-1#1');
-    useSeed('genji-game-1');
-    button('#start-button').click();
+    playSeed('genji-game-1');
     for (let i = 0; i < 5; i++) {
       expect(root.querySelectorAll('main .ja')).toHaveLength(1);
       expect(root.querySelector('main .ja')!.textContent).toBe(cards[i].poem.japanese.split('/').join(''));
@@ -50,20 +56,19 @@ describe('full-collection game', () => {
     for (const hook of cards.flatMap(card => card.hooks)) expect(hookText).toContain(hook);
   });
 
-  it('cycles colour buttons, draws the pattern live, and enables submit only when all are coloured', () => {
-    useSeed('genji-game-1');
-    button('#start-button').click();
+  it('cycles color buttons, draws the pattern live, and enables submit only when all are colored', () => {
+    playSeed('genji-game-1');
     readAll();
     expect(button('#submit-answer').disabled).toBe(true);
     // Buttons run right to left: poem 1 is the last in document order.
     expect([...root.querySelectorAll<HTMLButtonElement>('.dye')].map(b => b.dataset.poem)).toEqual(['4', '3', '2', '1', '0']);
     answer(['A', 'B', 'C', 'B']);
     expect(button('#submit-answer').disabled).toBe(true);
-    expect(root.querySelector('.live-name')!.textContent).toContain('1 poem still to colour');
-    root.querySelector<HTMLButtonElement>('.dye[data-poem="4"]')!.click(); // poem 5 → first colour
+    expect(root.querySelector('.live-name')!.textContent).toContain('Color 1 more poem.');
+    root.querySelector<HTMLButtonElement>('.dye[data-poem="4"]')!.click(); // poem 5 → first color
     expect(root.querySelector('.live-name')!.textContent).toContain('真木柱');
     expect(button('#submit-answer').disabled).toBe(false);
-    // Cycling past the fifth colour wraps to the first; right-click steps back.
+    // Cycling past the fifth color wraps to the first; right-click steps back.
     const first = root.querySelector<HTMLButtonElement>('.dye[data-poem="0"]')!;
     expect(first.className).toContain('dye-ai');
     for (let k = 0; k < 5; k++) root.querySelector<HTMLButtonElement>('.dye[data-poem="0"]')!.click();
@@ -73,12 +78,10 @@ describe('full-collection game', () => {
   });
 
   it('plays five rounds, counts only exact patterns, and summarizes', () => {
-    chooseMode('hard');
-    useSeed('genji-game-1');
-    button('#start-button').click();
+    playSeed('genji-game-1');
     let expected = 0;
     for (let round = 0; round < ROUNDS_PER_GAME; round++) {
-      const cards = generateLinkedRound(db, `genji-game-1#${round + 1}`, { sameChapterRule: false });
+      const cards = generateLinkedRound(db, `genji-game-1#${round + 1}`);
       expect(root.querySelector('.where')!.textContent).toContain(`Round ${round + 1} of ${ROUNDS_PER_GAME}`);
       readAll();
       const right = correctLabels(cards);
@@ -87,14 +90,16 @@ describe('full-collection game', () => {
       if (round % 2 === 0) expected++;
       answer(labels);
       button('#submit-answer').click();
-      expect(root.textContent).toContain('Feedback only');
+      expect(root.querySelector('.pairs')!.textContent).toContain('in exactly the right group');
+      expect(root.textContent!.includes('does not change your score')).toBe(round % 2 !== 0);
       button('#next-round').click();
     }
     expect(root.querySelector('h1')!.textContent).toContain(`${expected} 玉`);
     expect(root.querySelectorAll('.record-rounds li')).toHaveLength(ROUNDS_PER_GAME);
     expect(root.querySelectorAll('.record-rounds li.won')).toHaveLength(expected);
+    expect(root.querySelector('.seed-line code')!.textContent).toBe('genji-game-1');
     button('#new-game').click();
-    expect(root.querySelector<HTMLInputElement>('#seed')!.value).toBe('');
+    expect(root.querySelector('#seed-button')).not.toBeNull();
   });
 
   it('starts a fresh random game when the seed is left blank, and replays an entered one', () => {
@@ -102,21 +107,18 @@ describe('full-collection game', () => {
     const seen = new Set<string | null>();
     for (let i = 0; i < 4; i++) {
       mountLinkedGame(root, db);
-      expect(root.querySelector<HTMLInputElement>('#seed')!.value).toBe('');
       button('#start-button').click();
       seen.add(firstPoem());
     }
     expect(seen.size).toBeGreaterThan(1);
     mountLinkedGame(root, db);
-    useSeed('genji-game-1');
-    button('#start-button').click();
+    playSeed('genji-game-1');
     expect(firstPoem()).toBe(generateLinkedRound(db, 'genji-game-1#1').map(c => c.poem.japanese.split('/').join(''))[0]);
   });
 
   it('easy mode lets the player reopen any poem in a popup while grouping', () => {
     chooseMode('easy');
-    useSeed('genji-game-1');
-    button('#start-button').click();
+    playSeed('genji-game-1');
     const cards = generateLinkedRound(db, 'genji-game-1#1');
     readAll();
     expect(root.querySelectorAll('.reread')).toHaveLength(5);
@@ -128,8 +130,7 @@ describe('full-collection game', () => {
   });
 
   it('normal mode gives no reread', () => {
-    useSeed('genji-game-1');
-    button('#start-button').click();
+    playSeed('genji-game-1');
     readAll();
     expect(root.querySelector('.reread')).toBeNull();
     expect(root.querySelector('.popup')).toBeNull();
@@ -176,6 +177,57 @@ describe('sound', () => {
   });
 });
 
+describe('next poem', () => {
+  it('plays the paper sound only for presses that advance the poem', () => {
+    vi.useFakeTimers();
+    window.matchMedia = (() => ({ matches: false })) as unknown as typeof window.matchMedia; // motion allowed
+    const played = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
+    try {
+      document.body.innerHTML = '<div id="app"></div>';
+      const el = document.querySelector<HTMLDivElement>('#app')!;
+      localStorage.removeItem('genji-ko-sound');
+      mountLinkedGame(el, db);
+      el.querySelector<HTMLButtonElement>('#start-button')!.click();
+      const papers = () => played.mock.contexts.filter(audio => (audio as HTMLAudioElement).src.includes('paper')).length;
+      for (let i = 0; i < 4; i++) el.querySelector<HTMLButtonElement>('#next')!.click(); // spam during the exit animation
+      expect(papers()).toBe(1);
+      vi.advanceTimersByTime(300);
+      expect(el.querySelector('.reading h1')!.textContent).toBe('Poem 2 of 5');
+      el.querySelector<HTMLButtonElement>('#next')!.click();
+      expect(papers()).toBe(2);
+    } finally {
+      delete (window as { matchMedia?: unknown }).matchMedia;
+      played.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('seed form', () => {
+  it('makes short random seeds without a prefix or look-alike characters', () => {
+    for (let i = 0; i < 50; i++) expect(randomSeed()).toMatch(/^[a-hjkmnp-z2-9]{6}$/);
+  });
+
+  it('opens from the intro, enables Play only with a seed, and cancels back', () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    root = document.querySelector<HTMLDivElement>('#app')!;
+    mountLinkedGame(root, db);
+    expect(root.textContent).not.toContain('Research prototype');
+    button('#seed-button').click();
+    const input = root.querySelector<HTMLInputElement>('#seed')!;
+    expect(button('#play-seed').disabled).toBe(true);
+    input.value = '  ';
+    input.dispatchEvent(new Event('input'));
+    expect(button('#play-seed').disabled).toBe(true);
+    input.value = 'genji-abc';
+    input.dispatchEvent(new Event('input'));
+    expect(button('#play-seed').disabled).toBe(false);
+    button('#close-popup').click();
+    expect(root.querySelector('.popup')).toBeNull();
+    expect(root.querySelector('.stage-intro')).not.toBeNull();
+  });
+});
+
 describe('credits', () => {
   it('opens from the footer, credits the CC BY sound, and closes', () => {
     button('#credits-button').click();
@@ -185,5 +237,25 @@ describe('credits', () => {
     button('#close-popup').click();
     expect(root.querySelector('.popup')).toBeNull();
     expect(root.textContent).not.toContain('English pilot');
+  });
+});
+
+describe('group feedback', () => {
+  it('counts poems whose whole group is exactly right', () => {
+    // Aaron's workshop round: truth 1+2, 3, 4+5; answer 1+2+5, 3, 4. Only poem 3 counts.
+    expect(poemsInRightGroup(['A', 'A', 'B', 'C', 'C'], ['A', 'A', 'B', 'C', 'A'])).toBe(1);
+    // Truth 1+2, 3, 4, 5; answer 1+2, 3+4+5: poems 1 and 2.
+    expect(poemsInRightGroup(['A', 'A', 'B', 'C', 'D'], ['A', 'A', 'B', 'B', 'B'])).toBe(2);
+    // Truth 4+5 only; answer all one group: none.
+    expect(poemsInRightGroup(['A', 'B', 'C', 'D', 'D'], ['A', 'A', 'A', 'A', 'A'])).toBe(0);
+    // Relabeling does not matter.
+    expect(poemsInRightGroup(['A', 'B', 'A', 'C', 'B'], ['C', 'A', 'C', 'B', 'A'])).toBe(5);
+  });
+
+  it('words the count', () => {
+    expect(groupFeedback(2)).toBe('2 of 5 poems are in exactly the right group.');
+    expect(groupFeedback(1)).toBe('1 of 5 poems is in exactly the right group.');
+    expect(groupFeedback(0)).toBe('0 of 5 poems are in exactly the right group.');
+    expect(groupFeedback(5)).toBe('All 5 poems are in exactly the right group.');
   });
 });

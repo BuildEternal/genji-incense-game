@@ -44,9 +44,9 @@ html:has(.room) { color-scheme: dark; }
 
 /* Header and footer */
 .room .bar { display: flex; align-items: center; gap: 1rem; padding: .9rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid rgba(200, 163, 90, .18); }
-.room .brand { display: flex; align-items: baseline; gap: .6rem; color: var(--text); text-decoration: none; }
-.room .brand [lang="ja"] { display: inline; margin: 0; font-size: 1.35rem; letter-spacing: .15em; }
-.room .brand-en { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-soft); }
+.room .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; }
+.room .brand [lang="ja"] { display: block; margin: 0; font-size: 1.35rem; line-height: 1; letter-spacing: .15em; text-box: trim-both text; }
+.room .brand-en { display: block; font-size: .8rem; line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: var(--text-soft); text-box: trim-both cap alphabetic; translate: 0 .16em; } /* caps centered on the kanji ink, which sits low in its em box */
 .room .where { margin-left: auto; font-size: .9rem; color: var(--text-soft); letter-spacing: .05em; }
 .room .icon-button { font: inherit; font-size: .85rem; color: var(--text-soft); background: transparent; border: 1px solid rgba(200, 163, 90, .35); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
 .room .icon-button.sound { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; color: var(--gold); border-radius: 50%; transition: background .3s, color .3s, border-color .3s; }
@@ -74,6 +74,10 @@ html:has(.room) { color-scheme: dark; }
 .room button.primary:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
 .room button.secondary { color: var(--text); background: transparent; border: 1px solid rgba(200, 163, 90, .45); }
 .room button.secondary:hover { background: rgba(200, 163, 90, .1); }
+/* Title-case labels: trim the text box to cap height and baseline so the capitals sit centered
+   (in Newsreader's full line box the capitals sit about a pixel high). Browsers without
+   text-box keep the untrimmed look. */
+.room button.primary, .room button.secondary, .room .reread { text-box: trim-both cap alphabetic; }
 .room .tip { max-width: 40rem; margin: 0 auto 1.5rem; padding: .8rem 1.1rem; font-size: .95rem; color: var(--text); background: rgba(200, 163, 90, .08); border-left: 2px solid var(--gold); }
 .room .tip-mark { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-right: .4rem; }
 
@@ -85,16 +89,22 @@ html:has(.room) { color-scheme: dark; }
 .room .steps { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; max-width: 48rem; }
 .room .steps li { padding: 1rem 1.1rem; font-size: .95rem; color: var(--text-soft); border-top: 1px solid rgba(200, 163, 90, .3); }
 .room .steps strong { display: block; color: var(--text); font-size: 1.05rem; margin-bottom: .2rem; }
-.room .modes { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; max-width: 48rem; width: 100%; }
+.room .modes { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; max-width: 32rem; width: 100%; margin-inline: auto; }
 .room .modes legend { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--text-soft); margin: 0 auto .75rem; }
 .room .mode { position: relative; display: grid; gap: .2rem; padding: .9rem 1rem; text-align: left; border: 1px solid rgba(200, 163, 90, .25); border-radius: 2px; cursor: pointer; transition: border-color .2s, background .2s; }
 .room .mode input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
 .room .mode span { font-size: .9rem; color: var(--text-soft); }
 .room .mode.chosen, .room .mode:has(input:checked) { border-color: var(--gold); background: rgba(200, 163, 90, .1); }
 .room .mode:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
-.room .seed { margin-top: 1rem; font-size: .9rem; color: var(--text-soft); }
-.room .seed summary { cursor: pointer; color: var(--text-soft); }
-.room .seed input { display: block; margin: .4rem auto; padding: .4rem .6rem; font: inherit; color: var(--text); background: var(--lacquer); border: 1px solid rgba(200, 163, 90, .3); }
+.room .seed-link { margin-top: 1.25rem; font-size: .95rem; }
+.room .popup.seed-popup { width: min(28rem, 100% - 2rem); text-align: center; }
+.room .seed-popup h2 { margin: 0 0 .5rem; font-size: 1.6rem; }
+.room .seed-popup p { margin: 0 0 1.25rem; font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+.room .seed-popup input { display: block; width: 100%; box-sizing: border-box; padding: .5rem .25rem; font: 500 1.35rem/1.2 var(--serif); letter-spacing: .06em; text-align: center; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--gold-soft); border-radius: 0; outline: none; }
+.room .seed-popup input::placeholder { color: rgba(93, 77, 66, .45); }
+.room .seed-popup input:focus { border-bottom-color: var(--ink); }
+.room .seed-line code { margin: 0 .35rem; }
+.room .seed-popup .actions button { width: 8.5rem; padding-inline: 0; } /* Cancel and Play the same width */
 
 /* Incense smoke: three soft wisps, drawn in CSS */
 .room .smoke { position: absolute; top: -1rem; left: 50%; width: 10rem; height: 14rem; transform: translateX(-50%); pointer-events: none; animation: fade-in 2s ease both; }
@@ -146,6 +156,7 @@ html:has(.room) { color-scheme: dark; }
 .room .tray li { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; border: 1px dashed rgba(200, 163, 90, .4); color: var(--text-soft); font-size: .9rem; transition: all .3s; }
 .room .tray li.done { border-style: solid; background: rgba(200, 163, 90, .18); color: var(--text); }
 .room .tray li.now { border: 1px solid var(--gold); color: var(--night); background: var(--gold); box-shadow: 0 0 18px rgba(200, 163, 90, .6); }
+.room .tray li span { text-box: trim-both cap alphabetic; font-variant-numeric: lining-nums tabular-nums; } /* digits centered on their height, like the buttons */
 
 /* Answer board: live diagram over five dye buttons */
 .room .grouping { text-align: center; }
@@ -211,6 +222,8 @@ html:has(.room) { color-scheme: dark; }
   to { opacity: 1; transform: scale(1) rotate(-4deg); }
 }
 .room .pairs { color: var(--text-soft); max-width: 40rem; margin: 1rem auto 2rem; }
+.room .pairs p { margin: 0; }
+.room .pairs p + p { margin-top: .5rem; }
 .room .groups { display: grid; gap: 1.5rem; text-align: left; }
 .room .group-card { padding: 1.5rem; background: rgba(42, 30, 25, .6); border: 1px solid rgba(200, 163, 90, .2); animation: fade-up .5s ease both; }
 .room .group-card:nth-child(2) { animation-delay: .12s; }
