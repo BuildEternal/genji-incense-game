@@ -35,7 +35,7 @@ to your computer. Previews may need restarting after the environment resumes;
    optionally play an unscored practice round first.
 2. A game is five rounds. Each round's shape comes from the real Genji-kō draw
    (25 packets, 5 drawn; `src/genjiko.ts`), so every pattern has its real odds.
-   Read each poem and select **Next poem**. There is no timer or backtracking.
+   Read each poem and select **Next Poem**. There is no timer or backtracking.
 3. Color the five poem buttons (right to left, like the diagram's lines); the Genji-kō
    diagram draws itself live. Sound is optional (off by default). Credits: `ASSETS.md`.
    The page icon is the 真木柱 pattern, drawn in code in `index.html`.

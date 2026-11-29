@@ -149,7 +149,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       <section class="title">
         <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
         <h1 tabindex="-1"><span class="title-ja" lang="ja">源氏香</span><span class="title-en">Genji-kō</span></h1>
-        <p class="lead">In Genji-kō, guests smell five incenses and say which were the same, answering with one of fifty-two patterns named for the chapters of the Tale. Tonight the incense is poetry.</p>
+        <p class="lead">In Genji-kō, guests smell five incenses and say which were the same, answering with one of fifty-two patterns named for the chapters of the Tale. Tonight the incense is poetry, across five rounds.</p>
         <ol class="steps">
           <li><strong>Listen</strong> Five poems arrive one by one. Poems that belong together share an image; some stand alone.</li>
           <li><strong>Remember</strong> On Normal and Hard, each poem is folded away once you move on.</li>
@@ -157,8 +157,8 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         </ol>
         <fieldset class="modes"><legend>Difficulty</legend>${(Object.keys(MODES) as Mode[]).map(m =>
           `<label class="mode${m === mode ? ' chosen' : ''}"><input type="radio" name="mode" value="${m}" ${m === mode ? 'checked' : ''}><strong>${MODES[m].name}</strong><span>${MODES[m].text}</span></label>`).join('')}</fieldset>
-        <div class="actions"><button id="start-button" class="primary" type="button">Begin a game of ${ROUNDS_PER_GAME} rounds</button><button id="tutorial-button" class="secondary" type="button">Practice round first</button></div>
-        <details class="seed"><summary>Repeat a game</summary><label for="seed">Game seed</label><input id="seed" maxlength="100" value="${escape(typedSeed)}" placeholder="Blank for a new game" autocomplete="off" spellcheck="false"><p>Leave it blank for a new game each time. Enter a seed from a record sheet, with the same difficulty, to replay those five rounds.</p></details>
+        <div class="actions"><button id="start-button" class="primary" type="button">Begin</button><button id="tutorial-button" class="secondary" type="button">Practice Round</button></div>
+        <details class="seed"><summary>Replay a Game</summary><label for="seed">Game seed</label><input id="seed" maxlength="100" value="${escape(typedSeed)}" placeholder="Blank for a new game" autocomplete="off" spellcheck="false"><p>Leave it blank for a new game each time. Enter a seed from a record sheet, with the same difficulty, to replay those five rounds.</p></details>
         <p class="fine">Research prototype · English glosses, groupings, and hooks are provisional.</p>
       </section>`;
 
@@ -167,7 +167,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <h1 class="sr-only" tabindex="-1">Poem ${position + 1} of 5</h1>
         <div class="reading-body"${readingHeight ? ` style="min-height:${readingHeight}px"` : ''}>${readingSlip(position, true)}</div>
         ${tray()}
-        <div class="actions"><button id="next" class="primary" type="button">${position === 4 ? 'Group the poems' : 'Next poem'}</button></div>
+        <div class="actions"><button id="next" class="primary" type="button">${position === 4 ? 'Group Poems' : 'Next Poem'}</button></div>
       </section>`;
 
     if (phase === 'grouping') {
@@ -202,11 +202,11 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
             return `<li class="${record.exact ? 'won' : ''}"><span class="rno">${i + 1}</span>${patternSvg(actual.groups)}<span class="rname">${patternName(actual)}</span><span class="mark">${record.exact ? '<span class="seal small" lang="ja">玉</span>' : '—'}</span></li>`;
           }).join('')}</ol>
         </div>
-        <details class="chart"><summary>The fifty-two patterns</summary><p class="fine">Gold: patterns that came up tonight. Sealed 玉: the ones you named exactly.</p><div class="chart-grid">${PATTERNS.map(p => {
+        <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: patterns that came up tonight. Sealed 玉: the ones you named exactly.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
           return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
         }).join('')}</div></details>
-        <div class="actions"><button class="primary" id="new-game" type="button">Play a new game</button><button class="secondary" id="replay-game" type="button">Replay this game</button></div>
+        <div class="actions"><button class="primary" id="new-game" type="button">New Game</button><button class="secondary" id="replay-game" type="button">Replay</button></div>
         <p class="fine">Game seed: <code>${escape(seed)}</code> · ${MODES[mode].name}</p>
       </section>`;
     }
@@ -239,14 +239,14 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
             <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source text</a> · Poem ${card.poem.poem_id}</p>`)}</div>`).join('')}</div>
           </article>`;
         }).join('')}</div>
-        <details class="chart"><summary>Find it on the chart of fifty-two patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {
+        <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
           const cls = key === patternKey(actual) ? ' seen' : key === patternKey(answered) ? ' guess' : '';
           return `<div class="chart-cell${cls}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions">${tutorial
-          ? '<button class="primary" id="start-after-tutorial" type="button">Begin the real game</button>'
-          : `<button class="primary" id="next-round" type="button">${last ? 'See the record of the evening' : 'Next round'}</button>`}</div>
+          ? '<button class="primary" id="start-after-tutorial" type="button">Begin Game</button>'
+          : `<button class="primary" id="next-round" type="button">${last ? 'Final Record' : 'Next Round'}</button>`}</div>
         ${tutorial ? '' : `<p class="fine">Round seed: <code>${escape(roundSeed(round))}</code></p>`}
       </section>`;
   }
