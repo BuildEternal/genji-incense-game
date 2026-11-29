@@ -14,7 +14,7 @@ MANUAL = {(206, 207): ['towline', 'rope'], (432, 433): ['blow'], (591, 593): ['s
 def stem(w):
     if w.endswith('ies') and len(w) > 4: return w[:-3] + 'y'
     if w.endswith('es') and w[:-2].endswith(('sh', 'ch', 'ss', 'x')): return w[:-2]
-    if w.endswith('s') and not w.endswith('ss') and len(w) > 3: return w[:-1]
+    if w.endswith('s') and not w.endswith(('ss', 'us', 'is')) and len(w) > 3: return w[:-1]  # keeps iris, lotus
     return w
 
 def words(s):

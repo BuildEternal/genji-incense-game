@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "demo": "npm run build && node scripts/make-demo.mjs",
+    "demo": "tsc --noEmit && vite build --mode demo && node scripts/make-demo.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

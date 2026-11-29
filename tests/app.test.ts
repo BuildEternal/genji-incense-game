@@ -4,7 +4,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
+import { listed, mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
 import { correctLabels, generateRound } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
@@ -57,6 +57,11 @@ describe('game', () => {
     const expected = new Map(cards.flatMap(card => card.links).map(link => [link.hook, link.hook_gloss]));
     for (const [ja, en] of expected) expect(hooks).toContainEqual([ja, en]);
     expect(hooks).toHaveLength(expected.size); // each hook once, even when a group shares it across links
+    // Every poem shown with a partner has some of the shared wording marked in its Japanese.
+    for (const slip of root.querySelectorAll('.group-card')) {
+      if (slip.querySelectorAll('.revealed .slip').length > 1) expect(slip.querySelector('.ja mark')).not.toBeNull();
+      else expect(slip.querySelector('mark')).toBeNull();
+    }
   });
 
   it('cycles color buttons, draws the pattern live, and enables submit only when all are colored', () => {
@@ -151,6 +156,21 @@ describe('game', () => {
     button('#start-after-tutorial').click();
     expect(root.querySelector('.where')!.textContent).toContain('Round 1 of 5');
     expect(root.querySelector('.tip')).toBeNull();
+  });
+});
+
+describe('reveal labels', () => {
+  it('lists poems with an Oxford comma', () => {
+    // seed-free check through the tutorial: pairs read "Poems 1 and 5".
+    button('#tutorial-button').click();
+    readAll();
+    answer(['A', 'B', 'C', 'B', 'A']);
+    button('#submit-answer').click();
+    const eyebrows = [...root.querySelectorAll('.group-card .eyebrow')].map(el => el.textContent);
+    expect(eyebrows.some(text => text!.endsWith('Poems 1 and 5'))).toBe(true);
+    expect(eyebrows.some(text => text!.endsWith('Poem 3'))).toBe(true);
+    expect(listed([1, 2, 4])).toBe('1, 2, and 4');
+    expect(listed([1, 2, 3, 4])).toBe('1, 2, 3, and 4');
   });
 });
 

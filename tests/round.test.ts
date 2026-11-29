@@ -3,7 +3,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { areLinked, parseDatabase } from '../src/buckets';
 import { candidateGroups, generateRound, roundViolation, TEMPLATES } from '../src/round';
-import { hookTokens, normalizeText } from '../src/normalize';
+import { englishWords, hookMarks, hookTokens, normalizeText, normalizeWithSources } from '../src/normalize';
 
 const db = parseDatabase(poemsJsonl, rawBuckets);
 const group = (...ids: number[]) => {
@@ -17,6 +17,30 @@ describe('normalization', () => {
     expect(normalizeText('なく〱も')).toBe('なくなくも');
     expect(hookTokens('竹河・ふし')).toEqual(['たけかは', 'ふし']);
     expect(normalizeText(db.poems.get(599)!.japanese)).toContain('たけかは');
+  });
+
+  it('tracks where each normalized character came from, matching normalizeText on every poem', () => {
+    for (const poem of db.poems.values()) {
+      const { text, sources } = normalizeWithSources(poem.japanese);
+      expect(text).toBe(normalizeText(poem.japanese));
+      expect(sources).toHaveLength(text.length);
+    }
+  });
+
+  it('marks hook words in the original text, through kanji, voicing marks and iteration marks', () => {
+    const marked = (text: string, hook: string) => {
+      const chars = Array.from(text);
+      return hookMarks(text, hookTokens(hook)).map((m, i) => (m ? chars[i] : '·')).join('');
+    };
+    expect(marked('はゝき木の/心を', 'ははき木')).toBe('はゝき木····');
+    expect(marked('ふる涙かな', '涙')).toBe('··涙··');
+    expect(marked('かざしける', 'かざす')).toBe('·····'); // token かさす is not in かさしける
+    expect(marked('かざしける', 'かざし')).toBe('かざし··');
+    expect(marked('なく〱も', 'なくなく')).toBe('なく〱·');
+  });
+
+  it('keeps English words ending in -us and -is whole when stripping plurals', () => {
+    expect([...englishWords('Iris and lotus, reeds and flowers')]).toEqual(['iris', 'and', 'lotus', 'reed', 'flower']);
   });
 });
 

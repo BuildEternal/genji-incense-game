@@ -1,6 +1,8 @@
 import type { Database } from './buckets';
 import { PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
+import { englishStem, englishWords, hookMarks, hookTokens } from './normalize';
 import { correctLabels, generateRound, scoreRound, type Card } from './round';
+import stopwordList from '../scripts/english_stopwords.txt?raw';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
 import './style.css';
 
@@ -50,8 +52,28 @@ const TUTORIAL_IDS = [26, 206, 483, 207, 27];
 const escape = (value: string | number) => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const kindLabel = { single: 'A single poem', exchange: 'A poetic exchange', chorus: 'Poems from one gathering', solo: 'Private poems' } as const;
-/** "1", "1 & 2", "1, 2 & 4". */
-const listed = (items: readonly (string | number)[]) => items.length < 3 ? items.join(' & ') : `${items.slice(0, -1).join(', ')} & ${items.at(-1)}`;
+/** "1", "1 and 2", "1, 2, and 4". */
+export const listed = (items: readonly (string | number)[]) => items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
+const STOPWORDS = new Set(stopwordList.split(/\s+/));
+
+/** What to highlight in a group's poems at the reveal: Japanese hook tokens, and the content words of the hooks' English. */
+export function hookHighlights(links: Card['links']) {
+  return {
+    tokens: [...new Set(links.flatMap(link => hookTokens(link.hook)))],
+    words: new Set(links.flatMap(link => [...englishWords(link.hook_gloss ?? '')]).filter(word => word.length > 2 && !STOPWORDS.has(word))),
+  };
+}
+
+/** Escaped text with the given characters (code points) wrapped in <mark>. */
+function marked(chars: readonly string[], marks: readonly boolean[]): string {
+  let html = '';
+  chars.forEach((ch, i) => {
+    if (marks[i] && !marks[i - 1]) html += '<mark>';
+    html += escape(ch);
+    if (marks[i] && !marks[i + 1]) html += '</mark>';
+  });
+  return html;
+}
 const RIGHT_TO_LEFT = [4, 3, 2, 1, 0]; // display order: poem 1 on the right
 
 /**
@@ -118,10 +140,25 @@ export function mountGame(root: HTMLElement, db: Database) {
   const roundLabel = () => tutorial ? 'Practice' : phase === 'summary' ? 'Evening complete' : `Round ${round + 1} of ${ROUNDS_PER_GAME}`;
   const tip = (text: string) => tutorial ? `<aside class="tip"><span class="tip-mark">Practice</span> ${text}</aside>` : '';
 
-  const japanese = (text: string) => `<p class="ja" lang="ja">${text.split('/').map(unit => `<span>${escape(unit)}</span>`).join('')}</p>`;
-  const slip = (poem: Card['poem'], extra = '') => {
+  // Japanese in its five verse units. With highlights (the reveal only), hook words are marked.
+  const japanese = (text: string, tokens: readonly string[] = []) => {
+    const chars = Array.from(text);
+    const marks = hookMarks(text, tokens);
+    const units: string[] = [];
+    let start = 0;
+    chars.forEach((ch, i) => {
+      if (ch !== '/' && i < chars.length - 1) return;
+      const end = ch === '/' ? i : i + 1;
+      units.push(marked(chars.slice(start, end), marks.slice(start, end)));
+      start = i + 1;
+    });
+    return `<p class="ja" lang="ja">${units.map(unit => `<span>${unit}</span>`).join('')}</p>`;
+  };
+  const english = (text: string, words: ReadonlySet<string>) => text.split(/([A-Za-z]+)/).map((part, i) =>
+    i % 2 && words.has(englishStem(part.toLowerCase())) ? `<mark>${escape(part)}</mark>` : escape(part)).join('');
+  const slip = (poem: Card['poem'], extra = '', highlight: ReturnType<typeof hookHighlights> = { tokens: [], words: new Set() }) => {
     const gloss = db.glosses.get(poem.poem_id);
-    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${escape(gloss.english)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese)}</div>${extra}`;
+    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${english(gloss.english, highlight.words)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese, highlight.tokens)}</div>${extra}`;
   };
   const noteFor = (poem: Card['poem']) => {
     const note = db.glosses.get(poem.poem_id)?.note;
@@ -236,12 +273,13 @@ export function mountGame(root: HTMLElement, db: Database) {
           const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
           const { bucket, links } = selected[0].card;
           const first = selected[0].card.poem;
+          const highlight = hookHighlights(links);
           return `<article class="group-card">
             <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1))}</p>
             <h2><span lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">Chapter ${first.chapter_number}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
             ${links.length ? sharedWording(links) : '<p class="fine">No other poem in this round belongs with this one.</p>'}
-            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`)}</div>`).join('')}</div>
+            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`, highlight)}</div>`).join('')}</div>
           </article>`;
         }).join('')}</div>
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {

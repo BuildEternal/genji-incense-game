@@ -20,7 +20,7 @@ the same moment in the Tale.
    traditional diagrams, and the Genji-kō pattern draws itself as you go.
 5. Only an exact pattern earns a 玉. The reveal shows your pattern and the true one,
    the poems, the wording that links them (in Japanese with a provisional English
-   rendering), notes, and source links. After five rounds
+   rendering, and marked inside the poems), notes, and source links. After five rounds
    a final record shows your 玉 count.
 
 Every game has a **seed** of six characters (for example `4f7k2q`), shown with a Copy
