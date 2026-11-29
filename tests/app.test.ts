@@ -160,17 +160,16 @@ describe('game', () => {
 });
 
 describe('reveal labels', () => {
-  it('lists poems with an Oxford comma', () => {
-    // seed-free check through the tutorial: pairs read "Poems 1 and 5".
+  it('lists poems as "1, 2 & 4"', () => {
     button('#tutorial-button').click();
     readAll();
     answer(['A', 'B', 'C', 'B', 'A']);
     button('#submit-answer').click();
     const eyebrows = [...root.querySelectorAll('.group-card .eyebrow')].map(el => el.textContent);
-    expect(eyebrows.some(text => text!.endsWith('Poems 1 and 5'))).toBe(true);
+    expect(eyebrows.some(text => text!.endsWith('Poems 1 & 5'))).toBe(true);
     expect(eyebrows.some(text => text!.endsWith('Poem 3'))).toBe(true);
-    expect(listed([1, 2, 4])).toBe('1, 2, and 4');
-    expect(listed([1, 2, 3, 4])).toBe('1, 2, 3, and 4');
+    expect(listed([1, 2, 4])).toBe('1, 2 & 4');
+    expect(listed([1, 2, 3, 4])).toBe('1, 2, 3 & 4');
   });
 });
 

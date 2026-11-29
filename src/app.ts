@@ -1,6 +1,6 @@
 import type { Database } from './buckets';
 import { PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
-import { englishStem, englishWords, hookMarks, hookTokens } from './normalize';
+import { englishStem, englishWords, highlightPatterns, hookMarks } from './normalize';
 import { correctLabels, generateRound, scoreRound, type Card } from './round';
 import stopwordList from '../scripts/english_stopwords.txt?raw';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
@@ -52,14 +52,15 @@ const TUTORIAL_IDS = [26, 206, 483, 207, 27];
 const escape = (value: string | number) => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const kindLabel = { single: 'A single poem', exchange: 'A poetic exchange', chorus: 'Poems from one gathering', solo: 'Private poems' } as const;
-/** "1", "1 and 2", "1, 2, and 4". */
-export const listed = (items: readonly (string | number)[]) => items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
+/** "1", "1 & 2", "1, 2 & 4". */
+export const listed = (items: readonly (string | number)[]) => items.length < 3 ? items.join(' & ') : `${items.slice(0, -1).join(', ')} & ${items.at(-1)}`;
 const STOPWORDS = new Set(stopwordList.split(/\s+/));
 
 /** What to highlight in a group's poems at the reveal: Japanese hook tokens, and the content words of the hooks' English. */
 export function hookHighlights(links: Card['links']) {
   return {
-    tokens: [...new Set(links.flatMap(link => hookTokens(link.hook)))],
+    patterns: [...new Set(links.map(link => link.hook))].map(highlightPatterns)
+      .reduce((all, p) => ({ read: [...all.read, ...p.read], literal: [...all.literal, ...p.literal] }), { read: [] as RegExp[], literal: [] as RegExp[] }),
     words: new Set(links.flatMap(link => [...englishWords(link.hook_gloss ?? '')]).filter(word => word.length > 2 && !STOPWORDS.has(word))),
   };
 }
@@ -141,9 +142,9 @@ export function mountGame(root: HTMLElement, db: Database) {
   const tip = (text: string) => tutorial ? `<aside class="tip"><span class="tip-mark">Practice</span> ${text}</aside>` : '';
 
   // Japanese in its five verse units. With highlights (the reveal only), hook words are marked.
-  const japanese = (text: string, tokens: readonly string[] = []) => {
+  const japanese = (text: string, patterns: ReturnType<typeof highlightPatterns> = { read: [], literal: [] }) => {
     const chars = Array.from(text);
-    const marks = hookMarks(text, tokens);
+    const marks = hookMarks(text, patterns);
     const units: string[] = [];
     let start = 0;
     chars.forEach((ch, i) => {
@@ -156,9 +157,9 @@ export function mountGame(root: HTMLElement, db: Database) {
   };
   const english = (text: string, words: ReadonlySet<string>) => text.split(/([A-Za-z]+)/).map((part, i) =>
     i % 2 && words.has(englishStem(part.toLowerCase())) ? `<mark>${escape(part)}</mark>` : escape(part)).join('');
-  const slip = (poem: Card['poem'], extra = '', highlight: ReturnType<typeof hookHighlights> = { tokens: [], words: new Set() }) => {
+  const slip = (poem: Card['poem'], extra = '', highlight: ReturnType<typeof hookHighlights> = { patterns: { read: [], literal: [] }, words: new Set() }) => {
     const gloss = db.glosses.get(poem.poem_id);
-    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${english(gloss.english, highlight.words)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese, highlight.tokens)}</div>${extra}`;
+    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${english(gloss.english, highlight.words)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese, highlight.patterns)}</div>${extra}`;
   };
   const noteFor = (poem: Card['poem']) => {
     const note = db.glosses.get(poem.poem_id)?.note;

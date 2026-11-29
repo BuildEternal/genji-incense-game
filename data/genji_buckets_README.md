@@ -83,8 +83,12 @@ the gloss renders the hook with the same word in both poems (see `hook_en` below
   → `pine / to wait · sign · house`. A hook that recurs across links is rendered the
   same way each time (a test checks this). Written by hand on 2026-11-29 from the
   Japanese and both linked glosses; unlike `hook_en` it is display text only and plays
-  no part in round generation. The reveal marks the hook in each linked poem: the
-  Japanese through the same normalization as the echo check, and the English through
-  the content words of `hook_gloss`.
+  no part in round generation. The reveal marks the hook in each linked poem. The
+  Japanese uses a looser matcher than the echo check (`highlightPatterns` in
+  `src/normalize.ts`): extra kanji readings, verb endings, historical spellings, and
+  the separate words of a compound. On 2026-11-29 it marked some of the hook in 726 of
+  732 linked poems; the rest write a one-character hook (巣, 根) as a single kana,
+  which is left unmarked because one kana would match too much. The English is marked
+  through the content words of `hook_gloss`.
 - Not reviewed by a specialist. Corrections are welcome and need only an edit to
   this file.
