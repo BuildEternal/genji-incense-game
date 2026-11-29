@@ -44,7 +44,7 @@ are rejected, but no unfair round gets through on that account.
 | `kind` | `single`, `exchange` (sent/answered), `chorus` (several voices, one occasion), `solo` (one person's private poems) |
 | `poem_ids` | Poems in the bucket, in narrative order |
 | `context` | One line on what happens in the story |
-| `links` | `{poems: [a, b], hook, hook_gloss, hook_en}` pairs that may be shown together; `hook_gloss` is the hook in English for the reveal; `hook_en` is the shared English wording for the echo check |
+| `links` | `{poems: [a, b], hook, hook_gloss, hook_en, marks}` pairs that may be shown together; `hook_gloss` is the hook in English for the reveal; `hook_en` is the shared English wording for the echo check; `marks` are the hook's words in each poem, marked at the reveal |
 | `split_from` / `merged_from` | Membership changes from the v2 buckets |
 
 ## Changes from v2 (2026-11-28 review)
@@ -83,12 +83,18 @@ the gloss renders the hook with the same word in both poems (see `hook_en` below
   → `pine / to wait · sign · house`. A hook that recurs across links is rendered the
   same way each time (a test checks this). Written by hand on 2026-11-29 from the
   Japanese and both linked glosses; unlike `hook_en` it is display text only and plays
-  no part in round generation. The reveal marks the hook in each linked poem. The
-  Japanese uses a looser matcher than the echo check (`highlightPatterns` in
-  `src/normalize.ts`): extra kanji readings, verb endings, historical spellings, and
-  the separate words of a compound. On 2026-11-29 it marked some of the hook in 726 of
-  732 linked poems; the rest write a one-character hook (巣, 根) as a single kana,
-  which is left unmarked because one kana would match too much. The English is marked
-  through the content words of `hook_gloss`.
+  no part in round generation.
+- **Hook marks:** each link also has `marks`, keyed by poem id, with the words of
+  the hook as each poem actually has them: `ja` as written in the Japanese (every
+  occurrence is marked, so a mark must be specific enough to occur only where it is
+  meant), and `en` as whole words or phrases of the poem's gloss. The reveal marks
+  these words, combining the marks of every link shown in a group. A hook is a label
+  for the pair, not text both poems contain, so a poem's marks may use other words:
+  `住吉` can be `すみのえ`, `塩焼く煙` can be `たくも`, and one side of an A/B hook
+  appears in only one poem. English is marked only where the gloss renders something
+  present in that poem's Japanese. Drafted by a matcher and then reviewed by hand,
+  link by link, on 2026-11-29; tests check that every mark is found in its poem and
+  that every linked poem has at least one Japanese mark. Display only: the echo
+  check does not use them.
 - Not reviewed by a specialist. Corrections are welcome and need only an edit to
   this file.

@@ -70,6 +70,39 @@ describe('English shared wording', () => {
   });
 });
 
+describe('Hook marks', () => {
+  const links = db.buckets.flatMap(bucket => bucket.links);
+  const wholeWord = (text: string, phrase: string) =>
+    new RegExp(`(?<![A-Za-z])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`).test(text);
+
+  it('mark the hook in both poems of every link, in words each poem really has', () => {
+    for (const link of links) {
+      expect(Object.keys(link.marks ?? {}).sort(), link.hook).toEqual(link.poems.map(String).sort());
+      for (const id of link.poems) {
+        const { ja, en } = link.marks![id];
+        const japanese = db.poems.get(id)!.japanese;
+        const english = db.glosses.get(id)!.english;
+        expect(ja.length, `${id} ${link.hook}`).toBeGreaterThan(0);
+        for (const word of ja) expect(japanese.includes(word) && !word.includes('/'), `${id} ${word}`).toBe(true);
+        for (const word of en) expect(wholeWord(english, word), `${id} ${word}`).toBe(true);
+      }
+    }
+  });
+
+  it('keep a single kana mark to one place in its poem', () => {
+    for (const link of links) for (const id of link.poems) for (const word of link.marks![id].ja) {
+      if (/^[\u3041-\u309f]$/.test(word)) expect(db.poems.get(id)!.japanese.split(word).length - 1, `${id} ${word}`).toBe(1);
+    }
+  });
+
+  it('rejects marks for a poem outside the link', () => {
+    const copy = structuredClone(rawBuckets) as typeof rawBuckets;
+    const link = copy.buckets.find(b => b.links.length)!.links[0] as { marks?: Record<string, unknown> };
+    link.marks = { ...link.marks, 999: { ja: ['花'], en: [] } };
+    expect(() => parseDatabase(poemsJsonl, copy, rawGlosses)).toThrow();
+  });
+});
+
 describe('English echo check', () => {
   it('every link has English hook words', () => {
     for (const bucket of db.buckets) for (const link of bucket.links) expect(link.hook_en?.length).toBeGreaterThan(0);

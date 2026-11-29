@@ -3,7 +3,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { areLinked, parseDatabase } from '../src/buckets';
 import { candidateGroups, generateRound, roundViolation, TEMPLATES } from '../src/round';
-import { englishWords, highlightPatterns, hookMarks, hookTokens, normalizeText, normalizeWithSources } from '../src/normalize';
+import { englishWords, hookTokens, normalizeText } from '../src/normalize';
 
 const db = parseDatabase(poemsJsonl, rawBuckets);
 const group = (...ids: number[]) => {
@@ -17,45 +17,6 @@ describe('normalization', () => {
     expect(normalizeText('なく〱も')).toBe('なくなくも');
     expect(hookTokens('竹河・ふし')).toEqual(['たけかは', 'ふし']);
     expect(normalizeText(db.poems.get(599)!.japanese)).toContain('たけかは');
-  });
-
-  it('tracks where each normalized character came from, matching normalizeText on every poem', () => {
-    for (const poem of db.poems.values()) {
-      const { text, sources } = normalizeWithSources(poem.japanese);
-      expect(text).toBe(normalizeText(poem.japanese));
-      expect(sources).toHaveLength(text.length);
-    }
-  });
-
-  it('marks hook words in the poem as written, through readings, inflection and old spellings', () => {
-    const marked = (text: string, hook: string) => {
-      const chars = Array.from(text);
-      return hookMarks(text, highlightPatterns(hook)).map((m, i) => (m ? chars[i] : '·')).join('');
-    };
-    expect(marked('はゝき木の/心を', 'ははき木')).toBe('はゝき木····');
-    expect(marked('ふる涙かな', '涙')).toBe('··涙··');
-    expect(marked('なく〱も', 'なくなく')).toBe('なく〱·');
-    expect(marked('むすひつる', 'むすぶ')).toBe('むすひ··'); // a verb in another form
-    expect(marked('空にことはる', 'ことわる')).toBe('··ことはる'); // historical は for わ
-    expect(marked('ちきりしに', '契')).toBe('ちきり··'); // a kanji written in kana
-    expect(marked('おのへのさくら', '山桜')).toBe('····さくら'); // one word of a compound
-    expect(marked('女郎花/みたるゝ', 'をみなへし')).toBe('女郎花·····');
-    // Not marked: a short reading inside another word, okurigana on its own, or half a kanji's reading.
-    expect(marked('なみたかは', '清水')).toBe('·····');
-    expect(marked('はてといふらん', '恋ふる涙')).toBe('·······');
-    expect(marked('あはれをも/ゝの思ふ人は', '物思ふ人')).toBe('······ゝの思ふ人·');
-  });
-
-  it('marks some of the shared wording in almost every linked poem', () => {
-    let linked = 0;
-    let unmarked = 0;
-    for (const bucket of db.buckets) for (const link of bucket.links) for (const id of link.poems) {
-      linked++;
-      if (!hookMarks(db.poems.get(id)!.japanese, highlightPatterns(link.hook)).some(Boolean)) unmarked++;
-    }
-    // 6 of 732 on 2026-11-29: hooks such as 巣 or 根 written in a poem as one kana (す, ね),
-    // which is left unmarked because a single kana would match too much.
-    expect(unmarked / linked).toBeLessThan(0.01);
   });
 
   it('keeps English words ending in -us and -is whole when stripping plurals', () => {

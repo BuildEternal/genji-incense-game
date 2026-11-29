@@ -37,7 +37,29 @@
       "clover",
       "wind",
       "young"
-     ]
+     ],
+     "marks": {
+      "2": {
+       "ja": [
+        "風",
+        "こはき"
+       ],
+       "en": [
+        "wind",
+        "young bush clover"
+       ]
+      },
+      "5": {
+       "ja": [
+        "風",
+        "こはき"
+       ],
+       "en": [
+        "wind",
+        "young bush clover"
+       ]
+      }
+     }
     }
    ]
   },
@@ -60,7 +82,29 @@
      "hook_en": [
       "insect",
       "tear"
-     ]
+     ],
+     "marks": {
+      "3": {
+       "ja": [
+        "すゝむし",
+        "なみた"
+       ],
+       "en": [
+        "insect",
+        "tears"
+       ]
+      },
+      "4": {
+       "ja": [
+        "虫",
+        "露"
+       ],
+       "en": [
+        "insect",
+        "dew of tears"
+       ]
+      }
+     }
     }
    ]
   },
@@ -101,7 +145,29 @@
      "hook_en": [
       "cord",
       "hair"
-     ]
+     ],
+     "marks": {
+      "8": {
+       "ja": [
+        "もとゆひ",
+        "むすひ"
+       ],
+       "en": [
+        "hair-cord",
+        "tie"
+       ]
+      },
+      "9": {
+       "ja": [
+        "むすひ",
+        "もとゆひ"
+       ],
+       "en": [
+        "hair-cord",
+        "tied"
+       ]
+      }
+     }
     }
    ]
   },
@@ -124,7 +190,29 @@
      "hook_en": [
       "painful",
       "turn"
-     ]
+     ],
+     "marks": {
+      "10": {
+       "ja": [
+        "かそふれ",
+        "うきふし"
+       ],
+       "en": [
+        "Counting",
+        "painful turn"
+       ]
+      },
+      "11": {
+       "ja": [
+        "うきふし",
+        "かそへ"
+       ],
+       "en": [
+        "counted",
+        "painful turns"
+       ]
+      }
+     }
     }
    ]
   },
@@ -149,7 +237,31 @@
       "cold",
       "hold",
       "koto"
-     ]
+     ],
+     "marks": {
+      "12": {
+       "ja": [
+        "こと",
+        "ひきやとめ"
+       ],
+       "en": [
+        "koto",
+        "hold back"
+       ]
+      },
+      "13": {
+       "ja": [
+        "ひきとゝむ",
+        "こと"
+       ],
+       "en": [
+        "koto",
+        "word",
+        "hold",
+        "back"
+       ]
+      }
+     }
     }
    ]
   },
@@ -172,7 +284,25 @@
      "hook_gloss": "little pink / everlasting pink",
      "hook_en": [
       "pink"
-     ]
+     ],
+     "marks": {
+      "14": {
+       "ja": [
+        "なてしこ"
+       ],
+       "en": [
+        "little pink"
+       ]
+      },
+      "15": {
+       "ja": [
+        "常夏"
+       ],
+       "en": [
+        "everlasting pink"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -184,7 +314,29 @@
      "hook_en": [
       "dew",
       "pink"
-     ]
+     ],
+     "marks": {
+      "14": {
+       "ja": [
+        "なてしこ",
+        "露"
+       ],
+       "en": [
+        "dew",
+        "little pink"
+       ]
+      },
+      "16": {
+       "ja": [
+        "露",
+        "とこなつ"
+       ],
+       "en": [
+        "everlasting pink",
+        "dew"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -196,7 +348,25 @@
      "hook_en": [
       "everlasting",
       "pink"
-     ]
+     ],
+     "marks": {
+      "15": {
+       "ja": [
+        "常夏"
+       ],
+       "en": [
+        "everlasting pink"
+       ]
+      },
+      "16": {
+       "ja": [
+        "とこなつ"
+       ],
+       "en": [
+        "everlasting pink"
+       ]
+      }
+     }
     }
    ]
   },
@@ -220,7 +390,25 @@
       "daytime",
       "garlic",
       "reeking"
-     ]
+     ],
+     "marks": {
+      "17": {
+       "ja": [
+        "ひるま"
+       ],
+       "en": [
+        "garlic-reeking daytime"
+       ]
+      },
+      "18": {
+       "ja": [
+        "ひるま"
+       ],
+       "en": [
+        "garlic-reeking daytime"
+       ]
+      }
+     }
     }
    ]
   },
@@ -243,7 +431,27 @@
      "hook_en": [
       "cock",
       "crow"
-     ]
+     ],
+     "marks": {
+      "19": {
+       "ja": [
+        "とり"
+       ],
+       "en": [
+        "cock",
+        "crow"
+       ]
+      },
+      "20": {
+       "ja": [
+        "とり"
+       ],
+       "en": [
+        "cock",
+        "crow"
+       ]
+      }
+     }
     }
    ]
   },
@@ -275,7 +483,25 @@
      "hook_en": [
       "broom",
       "tree"
-     ]
+     ],
+     "marks": {
+      "22": {
+       "ja": [
+        "はゝき木"
+       ],
+       "en": [
+        "broom tree"
+       ]
+      },
+      "23": {
+       "ja": [
+        "はゝ木〻"
+       ],
+       "en": [
+        "broom tree"
+       ]
+      }
+     }
     }
    ]
   },
@@ -298,7 +524,26 @@
      "hook_en": [
       "cicada",
       "tree"
-     ]
+     ],
+     "marks": {
+      "24": {
+       "ja": [
+        "うつせみ"
+       ],
+       "en": [
+        "cicada",
+        "shell"
+       ]
+      },
+      "25": {
+       "ja": [
+        "うつせみ"
+       ],
+       "en": [
+        "cicada"
+       ]
+      }
+     }
     }
    ]
   },
@@ -321,7 +566,29 @@
      "hook_en": [
       "evening",
       "face"
-     ]
+     ],
+     "marks": {
+      "26": {
+       "ja": [
+        "それかと",
+        "ゆふかほ"
+       ],
+       "en": [
+        "it is you",
+        "evening-face"
+       ]
+      },
+      "27": {
+       "ja": [
+        "それかと",
+        "ゆふかほ"
+       ],
+       "en": [
+        "it is truly you",
+        "evening-face"
+       ]
+      }
+     }
     }
    ]
   },
@@ -354,7 +621,29 @@
      "hook_en": [
       "life",
       "vow"
-     ]
+     ],
+     "marks": {
+      "30": {
+       "ja": [
+        "こむ世",
+        "契"
+       ],
+       "en": [
+        "vow",
+        "next life"
+       ]
+      },
+      "31": {
+       "ja": [
+        "さきの世",
+        "契"
+       ],
+       "en": [
+        "vows",
+        "past life"
+       ]
+      }
+     }
     }
    ]
   },
@@ -387,7 +676,27 @@
      "hook_en": [
       "dew",
       "evening"
-     ]
+     ],
+     "marks": {
+      "34": {
+       "ja": [
+        "夕露"
+       ],
+       "en": [
+        "evening dew"
+       ]
+      },
+      "35": {
+       "ja": [
+        "ゆふかほ",
+        "うは露"
+       ],
+       "en": [
+        "dew",
+        "evening face"
+       ]
+      }
+     }
     }
    ]
   },
@@ -429,7 +738,33 @@
      "hook_en": [
       "eave",
       "reed"
-     ]
+     ],
+     "marks": {
+      "39": {
+       "ja": [
+        "ほのか",
+        "荻",
+        "むすは"
+       ],
+       "en": [
+        "tied",
+        "faintly",
+        "reed"
+       ]
+      },
+      "40": {
+       "ja": [
+        "ほのめかす",
+        "荻",
+        "むすほゝれ"
+       ],
+       "en": [
+        "faint",
+        "reed",
+        "bound up"
+       ]
+      }
+     }
     }
    ]
   },
@@ -481,7 +816,33 @@
       "dew",
       "grass",
       "grow"
-     ]
+     ],
+     "marks": {
+      "45": {
+       "ja": [
+        "わか草",
+        "露",
+        "きえん"
+       ],
+       "en": [
+        "young grass",
+        "dew",
+        "vanish"
+       ]
+      },
+      "46": {
+       "ja": [
+        "はつ草",
+        "露",
+        "きえん"
+       ],
+       "en": [
+        "new grass",
+        "dew",
+        "disappearing"
+       ]
+      }
+     }
     }
    ]
   },
@@ -514,7 +875,25 @@
      "hook_en": [
       "fall",
       "mountain"
-     ]
+     ],
+     "marks": {
+      "49": {
+       "ja": [
+        "たき"
+       ],
+       "en": [
+        "falls"
+       ]
+      },
+      "50": {
+       "ja": [
+        "山水"
+       ],
+       "en": [
+        "mountain water"
+       ]
+      }
+     }
     }
    ]
   },
@@ -538,7 +917,25 @@
      "hook_en": [
       "cherry",
       "mountain"
-     ]
+     ],
+     "marks": {
+      "51": {
+       "ja": [
+        "山さくら"
+       ],
+       "en": [
+        "mountain cherries"
+       ]
+      },
+      "52": {
+       "ja": [
+        "山さくら"
+       ],
+       "en": [
+        "mountain cherries"
+       ]
+      }
+     }
     }
    ]
   },
@@ -561,7 +958,34 @@
      "hook_en": [
       "flower",
       "rise"
-     ]
+     ],
+     "marks": {
+      "54": {
+       "ja": [
+        "花",
+        "かすみ",
+        "たち"
+       ],
+       "en": [
+        "flower",
+        "mist",
+        "rise"
+       ]
+      },
+      "55": {
+       "ja": [
+        "花",
+        "たち",
+        "かすむる"
+       ],
+       "en": [
+        "rise",
+        "leave",
+        "flower",
+        "misted"
+       ]
+      }
+     }
     }
    ]
   },
@@ -586,7 +1010,32 @@
       "heart",
       "leave",
       "mountain"
-     ]
+     ],
+     "marks": {
+      "56": {
+       "ja": [
+        "山桜",
+        "心",
+        "とめ"
+       ],
+       "en": [
+        "mountain cherry",
+        "left",
+        "heart"
+       ]
+      },
+      "57": {
+       "ja": [
+        "さくら",
+        "心とめ"
+       ],
+       "en": [
+        "leave",
+        "heart",
+        "mountain cherry"
+       ]
+      }
+     }
     }
    ]
   },
@@ -611,7 +1060,31 @@
       "reflection",
       "shallow",
       "well"
-     ]
+     ],
+     "marks": {
+      "58": {
+       "ja": [
+        "あさか",
+        "あさく",
+        "やまの井"
+       ],
+       "en": [
+        "shallow",
+        "Asaka",
+        "mountain well"
+       ]
+      },
+      "59": {
+       "ja": [
+        "山の井",
+        "あさき"
+       ],
+       "en": [
+        "mountain well",
+        "shallow"
+       ]
+      }
+     }
     }
    ]
   },
@@ -633,7 +1106,25 @@
      "hook_gloss": "dream",
      "hook_en": [
       "dream"
-     ]
+     ],
+     "marks": {
+      "60": {
+       "ja": [
+        "夢"
+       ],
+       "en": [
+        "dream"
+       ]
+      },
+      "61": {
+       "ja": [
+        "夢"
+       ],
+       "en": [
+        "dream"
+       ]
+      }
+     }
     }
    ]
   },
@@ -676,7 +1167,30 @@
       "seaweed",
       "waka",
       "wave"
-     ]
+     ],
+     "marks": {
+      "64": {
+       "ja": [
+        "わかの",
+        "うら",
+        "なみ"
+       ],
+       "en": [
+        "Waka Bay",
+        "wave"
+       ]
+      },
+      "65": {
+       "ja": [
+        "なみ",
+        "わかのうら"
+       ],
+       "en": [
+        "Waka Bay",
+        "wave"
+       ]
+      }
+     }
     }
    ]
   },
@@ -700,7 +1214,31 @@
       "hard",
       "misty",
       "pass"
-     ]
+     ],
+     "marks": {
+      "66": {
+       "ja": [
+        "きり",
+        "すきかた"
+       ],
+       "en": [
+        "misty",
+        "hard",
+        "pass"
+       ]
+      },
+      "67": {
+       "ja": [
+        "きり",
+        "すきう"
+       ],
+       "en": [
+        "misty",
+        "hard",
+        "pass"
+       ]
+      }
+     }
     }
    ]
   },
@@ -723,7 +1261,28 @@
      "hook_en": [
       "grass",
       "kin"
-     ]
+     ],
+     "marks": {
+      "68": {
+       "ja": [
+        "草のゆかり"
+       ],
+       "en": [
+        "grass",
+        "kin"
+       ]
+      },
+      "69": {
+       "ja": [
+        "草の",
+        "ゆかり"
+       ],
+       "en": [
+        "grass",
+        "kin"
+       ]
+      }
+     }
     }
    ]
   },
@@ -746,7 +1305,32 @@
      "hook_en": [
       "moon",
       "set"
-     ]
+     ],
+     "marks": {
+      "70": {
+       "ja": [
+        "山",
+        "いる",
+        "つき"
+       ],
+       "en": [
+        "set",
+        "moon"
+       ]
+      },
+      "71": {
+       "ja": [
+        "月",
+        "いる",
+        "山"
+       ],
+       "en": [
+        "moon",
+        "mountain",
+        "sets"
+       ]
+      }
+     }
     }
    ]
   },
@@ -769,7 +1353,25 @@
      "hook_gloss": "not speaking",
      "hook_en": [
       "silence"
-     ]
+     ],
+     "marks": {
+      "72": {
+       "ja": [
+        "いはぬ"
+       ],
+       "en": [
+        "did not say"
+       ]
+      },
+      "74": {
+       "ja": [
+        "いはぬ"
+       ],
+       "en": [
+        "not speaking"
+       ]
+      }
+     }
     }
    ]
   },
@@ -792,7 +1394,25 @@
      "hook_en": [
       "clear",
       "night"
-     ]
+     ],
+     "marks": {
+      "75": {
+       "ja": [
+        "はるゝ"
+       ],
+       "en": [
+        "clear"
+       ]
+      },
+      "76": {
+       "ja": [
+        "はれぬ"
+       ],
+       "en": [
+        "will not clear"
+       ]
+      }
+     }
     }
    ]
   },
@@ -832,7 +1452,25 @@
      "hook_gloss": "Chinese robe / robe",
      "hook_en": [
       "robe"
-     ]
+     ],
+     "marks": {
+      "79": {
+       "ja": [
+        "からころも"
+       ],
+       "en": [
+        "Chinese robe"
+       ]
+      },
+      "82": {
+       "ja": [
+        "ころも"
+       ],
+       "en": [
+        "robes"
+       ]
+      }
+     }
     }
    ]
   },
@@ -854,7 +1492,26 @@
      "hook_gloss": "safflower / red safflower robe",
      "hook_en": [
       "safflower"
-     ]
+     ],
+     "marks": {
+      "80": {
+       "ja": [
+        "すゑつむ花"
+       ],
+       "en": [
+        "safflower"
+       ]
+      },
+      "81": {
+       "ja": [
+        "くれなゐ",
+        "花ころも"
+       ],
+       "en": [
+        "red safflower robe"
+       ]
+      }
+     }
     }
    ]
   },
@@ -885,7 +1542,32 @@
      "hook_gloss": "waving sleeves · rising (to dance)",
      "hook_en": [
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "84": {
+       "ja": [
+        "たち",
+        "そて",
+        "ふり"
+       ],
+       "en": [
+        "waved",
+        "sleeves",
+        "dance"
+       ]
+      },
+      "85": {
+       "ja": [
+        "そてふる",
+        "たち"
+       ],
+       "en": [
+        "waving",
+        "sleeves",
+        "every movement"
+       ]
+      }
+     }
     }
    ]
   },
@@ -918,7 +1600,29 @@
      "hook_en": [
       "dew",
       "pink"
-     ]
+     ],
+     "marks": {
+      "88": {
+       "ja": [
+        "露",
+        "なてしこ"
+       ],
+       "en": [
+        "dew",
+        "little pink"
+       ]
+      },
+      "89": {
+       "ja": [
+        "露",
+        "なてしこ"
+       ],
+       "en": [
+        "dew",
+        "Yamato pink"
+       ]
+      }
+     }
     }
    ]
   },
@@ -941,7 +1645,25 @@
      "hook_en": [
       "colt",
       "grass"
-     ]
+     ],
+     "marks": {
+      "90": {
+       "ja": [
+        "こま"
+       ],
+       "en": [
+        "colt"
+       ]
+      },
+      "91": {
+       "ja": [
+        "こま"
+       ],
+       "en": [
+        "colts"
+       ]
+      }
+     }
     }
    ]
   },
@@ -964,7 +1686,25 @@
      "hook_en": [
       "cottage",
       "eastern"
-     ]
+     ],
+     "marks": {
+      "92": {
+       "ja": [
+        "あつまや"
+       ],
+       "en": [
+        "eastern cottage"
+       ]
+      },
+      "93": {
+       "ja": [
+        "あつまや"
+       ],
+       "en": [
+        "eastern cottage"
+       ]
+      }
+     }
     }
    ]
   },
@@ -986,7 +1726,25 @@
      "hook_gloss": "robe between us / summer robe",
      "hook_en": [
       "robe"
-     ]
+     ],
+     "marks": {
+      "94": {
+       "ja": [
+        "なかのころも"
+       ],
+       "en": [
+        "robe between us"
+       ]
+      },
+      "95": {
+       "ja": [
+        "なつころも"
+       ],
+       "en": [
+        "summer robe"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1009,7 +1767,32 @@
      "hook_en": [
       "rose",
       "wave"
-     ]
+     ],
+     "marks": {
+      "96": {
+       "ja": [
+        "うらみ",
+        "なみ",
+        "立"
+       ],
+       "en": [
+        "complaining",
+        "waves",
+        "rose"
+       ]
+      },
+      "97": {
+       "ja": [
+        "たち",
+        "浪",
+        "うらみ"
+       ],
+       "en": [
+        "waves",
+        "shore"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1033,7 +1816,32 @@
       "broken",
       "sash",
       "tie"
-     ]
+     ],
+     "marks": {
+      "98": {
+       "ja": [
+        "なかたえ",
+        "おひ"
+       ],
+       "en": [
+        "tie",
+        "broken",
+        "sash"
+       ]
+      },
+      "99": {
+       "ja": [
+        "おひ",
+        "たえ",
+        "なか"
+       ],
+       "en": [
+        "sash",
+        "tie",
+        "broken"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1082,7 +1890,27 @@
      "hook_gloss": "grassy moor · dew",
      "hook_en": [
       "moor"
-     ]
+     ],
+     "marks": {
+      "103": {
+       "ja": [
+        "草のはら"
+       ],
+       "en": [
+        "grassy moor"
+       ]
+      },
+      "104": {
+       "ja": [
+        "露",
+        "こさゝかはら"
+       ],
+       "en": [
+        "dew",
+        "bamboo-grass moor"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1122,7 +1950,36 @@
      "hook_gloss": "bow / to shoot (also \"to set\") · moon · to lose one's way",
      "hook_en": [
       "moon"
-     ]
+     ],
+     "marks": {
+      "107": {
+       "ja": [
+        "ゆみ",
+        "いる",
+        "まとふ",
+        "月"
+       ],
+       "en": [
+        "wander lost",
+        "Irusa",
+        "moon"
+       ]
+      },
+      "108": {
+       "ja": [
+        "いる",
+        "ゆみ",
+        "月",
+        "まよは"
+       ],
+       "en": [
+        "aimed",
+        "lose your way",
+        "bow",
+        "moon"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1154,7 +2011,25 @@
      "hook_en": [
       "fathom",
       "thousand"
-     ]
+     ],
+     "marks": {
+      "110": {
+       "ja": [
+        "ちひろ"
+       ],
+       "en": [
+        "thousand-fathom"
+       ]
+      },
+      "111": {
+       "ja": [
+        "ちひろ"
+       ],
+       "en": [
+        "thousand fathoms"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1180,7 +2055,27 @@
       "day",
       "leave",
       "meeting"
-     ]
+     ],
+     "marks": {
+      "112": {
+       "ja": [
+        "あふひ"
+       ],
+       "en": [
+        "aoi leaves",
+        "day of meeting"
+       ]
+      },
+      "113": {
+       "ja": [
+        "あふひ"
+       ],
+       "en": [
+        "aoi",
+        "day of meeting"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -1192,7 +2087,26 @@
      "hook_en": [
       "leave",
       "meeting"
-     ]
+     ],
+     "marks": {
+      "112": {
+       "ja": [
+        "かさせる"
+       ],
+       "en": [
+        "wears"
+       ]
+      },
+      "114": {
+       "ja": [
+        "かさし"
+       ],
+       "en": [
+        "worn",
+        "hair"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -1205,7 +2119,26 @@
       "hair",
       "leave",
       "meeting"
-     ]
+     ],
+     "marks": {
+      "113": {
+       "ja": [
+        "かさしける"
+       ],
+       "en": [
+        "in the hair"
+       ]
+      },
+      "114": {
+       "ja": [
+        "かさしける"
+       ],
+       "en": [
+        "worn",
+        "hair"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1229,7 +2162,30 @@
       "love",
       "path",
       "step"
-     ]
+     ],
+     "marks": {
+      "115": {
+       "ja": [
+        "恋ち",
+        "おりたつ"
+       ],
+       "en": [
+        "path of love",
+        "step down",
+        "muddy field"
+       ]
+      },
+      "116": {
+       "ja": [
+        "おりたつ",
+        "恋ち"
+       ],
+       "en": [
+        "step",
+        "path of love"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1281,7 +2237,29 @@
       "dew",
       "left",
       "world"
-     ]
+     ],
+     "marks": {
+      "120": {
+       "ja": [
+        "露",
+        "をくる"
+       ],
+       "en": [
+        "dew",
+        "left behind"
+       ]
+      },
+      "121": {
+       "ja": [
+        "露",
+        "をくら"
+       ],
+       "en": [
+        "dew",
+        "left behind"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1305,7 +2283,29 @@
       "cloud",
       "rain",
       "sky"
-     ]
+     ],
+     "marks": {
+      "122": {
+       "ja": [
+        "雨となり",
+        "雲"
+       ],
+       "en": [
+        "become rain",
+        "clouds"
+       ]
+      },
+      "123": {
+       "ja": [
+        "雨となり",
+        "雲"
+       ],
+       "en": [
+        "became rain",
+        "cloud"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1328,7 +2328,25 @@
      "hook_en": [
       "hedge",
       "pink"
-     ]
+     ],
+     "marks": {
+      "124": {
+       "ja": [
+        "なてしこ"
+       ],
+       "en": [
+        "pink"
+       ]
+      },
+      "125": {
+       "ja": [
+        "なてしこ"
+       ],
+       "en": [
+        "Yamato pink"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1390,7 +2408,36 @@
       "old",
       "tear",
       "year"
-     ]
+     ],
+     "marks": {
+      "131": {
+       "ja": [
+        "あらた",
+        "涙",
+        "ふる"
+       ],
+       "en": [
+        "renewed",
+        "tears",
+        "fall",
+        "old"
+       ]
+      },
+      "132": {
+       "ja": [
+        "あたらし",
+        "ふる",
+        "ふり",
+        "涙"
+       ],
+       "en": [
+        "New",
+        "falls",
+        "tears",
+        "old"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1413,7 +2460,32 @@
      "hook_en": [
       "branch",
       "sakaki"
-     ]
+     ],
+     "marks": {
+      "133": {
+       "ja": [
+        "神",
+        "おれ",
+        "さか木"
+       ],
+       "en": [
+        "sacred fence",
+        "break",
+        "sakaki branch"
+       ]
+      },
+      "134": {
+       "ja": [
+        "さか木",
+        "おれ"
+       ],
+       "en": [
+        "sakaki",
+        "broke",
+        "branch"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1436,7 +2508,27 @@
      "hook_en": [
       "autumn",
       "parting"
-     ]
+     ],
+     "marks": {
+      "135": {
+       "ja": [
+        "わかれ",
+        "秋"
+       ],
+       "en": [
+        "partings",
+        "autumn"
+       ]
+      },
+      "136": {
+       "ja": [
+        "秋のわかれ"
+       ],
+       "en": [
+        "autumn parting"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1461,7 +2553,29 @@
       "god",
       "judge",
       "land"
-     ]
+     ],
+     "marks": {
+      "137": {
+       "ja": [
+        "くにつみ神",
+        "ことはれ"
+       ],
+       "en": [
+        "Gods of the land",
+        "judge"
+       ]
+      },
+      "138": {
+       "ja": [
+        "くにつかみ",
+        "ことはる"
+       ],
+       "en": [
+        "gods of the land",
+        "judge"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1497,7 +2611,29 @@
       "sleeve",
       "suzuka",
       "wet"
-     ]
+     ],
+     "marks": {
+      "140": {
+       "ja": [
+        "すゝか河",
+        "やそせ"
+       ],
+       "en": [
+        "eighty shallows",
+        "Suzuka River"
+       ]
+      },
+      "141": {
+       "ja": [
+        "すゝか河",
+        "やそせ"
+       ],
+       "en": [
+        "eighty shallows",
+        "Suzuka River"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1530,7 +2666,25 @@
      "hook_en": [
       "end",
       "year"
-     ]
+     ],
+     "marks": {
+      "143": {
+       "ja": [
+        "としの暮"
+       ],
+       "en": [
+        "year ends"
+       ]
+      },
+      "145": {
+       "ja": [
+        "としくれ"
+       ],
+       "en": [
+        "year ends"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -1541,7 +2695,29 @@
      "hook_gloss": "reflection · pond / water",
      "hook_en": [
       "reflection"
-     ]
+     ],
+     "marks": {
+      "144": {
+       "ja": [
+        "池",
+        "かけ"
+       ],
+       "en": [
+        "pond",
+        "reflection"
+       ]
+      },
+      "145": {
+       "ja": [
+        "水",
+        "かけ"
+       ],
+       "en": [
+        "water",
+        "reflection"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1563,7 +2739,25 @@
      "hook_gloss": "to dawn / to tire of",
      "hook_en": [
       "dawn"
-     ]
+     ],
+     "marks": {
+      "146": {
+       "ja": [
+        "あく"
+       ],
+       "en": [
+        "dawn"
+       ]
+      },
+      "147": {
+       "ja": [
+        "あく"
+       ],
+       "en": [
+        "dawn"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1596,7 +2790,29 @@
      "hook_en": [
       "reed",
       "wind"
-     ]
+     ],
+     "marks": {
+      "150": {
+       "ja": [
+        "あさち",
+        "露"
+       ],
+       "en": [
+        "dewy",
+        "reeds"
+       ]
+      },
+      "151": {
+       "ja": [
+        "あさち",
+        "露"
+       ],
+       "en": [
+        "reeds",
+        "dew"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1619,7 +2835,31 @@
      "hook_en": [
       "cord",
       "god"
-     ]
+     ],
+     "marks": {
+      "152": {
+       "ja": [
+        "その神",
+        "ゆふたすき"
+       ],
+       "en": [
+        "sacred shoulder-cord",
+        "that god",
+        "old times"
+       ]
+      },
+      "153": {
+       "ja": [
+        "その神",
+        "ゆふたすき"
+       ],
+       "en": [
+        "that god",
+        "that former time",
+        "ritual cord"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1642,7 +2882,32 @@
      "hook_en": [
       "divide",
       "mist"
-     ]
+     ],
+     "marks": {
+      "154": {
+       "ja": [
+        "霧",
+        "へたつ",
+        "月"
+       ],
+       "en": [
+        "mist divide",
+        "moon"
+       ]
+      },
+      "155": {
+       "ja": [
+        "月",
+        "へたつ",
+        "霧"
+       ],
+       "en": [
+        "moonlight",
+        "mist",
+        "divides"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1675,7 +2940,30 @@
      "hook_en": [
       "meet",
       "today"
-     ]
+     ],
+     "marks": {
+      "158": {
+       "ja": [
+        "けふ",
+        "ゆきあふ"
+       ],
+       "en": [
+        "Today",
+        "meet"
+       ]
+      },
+      "159": {
+       "ja": [
+        "ゆきめくり",
+        "けふ"
+       ],
+       "en": [
+        "coming round",
+        "today",
+        "meet"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1697,7 +2985,25 @@
      "hook_gloss": "this world",
      "hook_en": [
       "world"
-     ]
+     ],
+     "marks": {
+      "160": {
+       "ja": [
+        "この世"
+       ],
+       "en": [
+        "world"
+       ]
+      },
+      "161": {
+       "ja": [
+        "この世"
+       ],
+       "en": [
+        "world"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1719,7 +3025,25 @@
      "hook_gloss": "island bay",
      "hook_en": [
       "island"
-     ]
+     ],
+     "marks": {
+      "162": {
+       "ja": [
+        "うら島"
+       ],
+       "en": [
+        "Matsugaura Island"
+       ]
+      },
+      "163": {
+       "ja": [
+        "うらしま"
+       ],
+       "en": [
+        "island bay"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1742,7 +3066,33 @@
      "hook_en": [
       "flower",
       "morning"
-     ]
+     ],
+     "marks": {
+      "164": {
+       "ja": [
+        "けさ",
+        "花",
+        "にほひ"
+       ],
+       "en": [
+        "morning",
+        "flower",
+        "fragrant"
+       ]
+      },
+      "165": {
+       "ja": [
+        "けさ",
+        "はな",
+        "にほふ"
+       ],
+       "en": [
+        "flower",
+        "morning",
+        "fragrance"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1764,7 +3114,25 @@
      "hook_gloss": "cuckoo",
      "hook_en": [
       "cuckoo"
-     ]
+     ],
+     "marks": {
+      "166": {
+       "ja": [
+        "ほとゝきす"
+       ],
+       "en": [
+        "cuckoo"
+       ]
+      },
+      "167": {
+       "ja": [
+        "ほとゝきす"
+       ],
+       "en": [
+        "cuckoo"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1787,7 +3155,25 @@
      "hook_en": [
       "blossom",
       "orange"
-     ]
+     ],
+     "marks": {
+      "168": {
+       "ja": [
+        "たち花"
+       ],
+       "en": [
+        "orange blossom"
+       ]
+      },
+      "169": {
+       "ja": [
+        "たちはな"
+       ],
+       "en": [
+        "orange blossom"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1809,7 +3195,25 @@
      "hook_gloss": "smoke",
      "hook_en": [
       "smoke"
-     ]
+     ],
+     "marks": {
+      "170": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      },
+      "171": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1833,7 +3237,29 @@
       "mirror",
       "reflection",
       "stay"
-     ]
+     ],
+     "marks": {
+      "172": {
+       "ja": [
+        "かゝみ",
+        "かけ"
+       ],
+       "en": [
+        "reflection",
+        "mirror"
+       ]
+      },
+      "173": {
+       "ja": [
+        "かけ",
+        "かゝみ"
+       ],
+       "en": [
+        "reflection",
+        "mirror"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1855,7 +3281,25 @@
      "hook_gloss": "moonlight",
      "hook_en": [
       "moonlight"
-     ]
+     ],
+     "marks": {
+      "174": {
+       "ja": [
+        "月かけ"
+       ],
+       "en": [
+        "moonlight"
+       ]
+      },
+      "175": {
+       "ja": [
+        "月かけ"
+       ],
+       "en": [
+        "moonlight"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1880,7 +3324,28 @@
       "river",
       "shallow",
       "tear"
-     ]
+     ],
+     "marks": {
+      "176": {
+       "ja": [
+        "なみたの河",
+        "みお"
+       ],
+       "en": [
+        "river of tears"
+       ]
+      },
+      "177": {
+       "ja": [
+        "なみたかは",
+        "みなは"
+       ],
+       "en": [
+        "foam",
+        "river of tears"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1941,7 +3406,30 @@
       "capital",
       "flower",
       "spring"
-     ]
+     ],
+     "marks": {
+      "183": {
+       "ja": [
+        "はる",
+        "みやこ",
+        "はな"
+       ],
+       "en": [
+        "flowers",
+        "spring capital"
+       ]
+      },
+      "184": {
+       "ja": [
+        "春",
+        "花のみやこ"
+       ],
+       "en": [
+        "flowers of the capital",
+        "spring"
+       ]
+      }
+     }
     }
    ]
   },
@@ -1964,7 +3452,29 @@
      "hook_en": [
       "life",
       "parting"
-     ]
+     ],
+     "marks": {
+      "185": {
+       "ja": [
+        "わかれ",
+        "命"
+       ],
+       "en": [
+        "life",
+        "partings"
+       ]
+      },
+      "186": {
+       "ja": [
+        "いのち",
+        "わかれ"
+       ],
+       "en": [
+        "life",
+        "parting"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2007,7 +3517,33 @@
       "fisher",
       "matsushima",
       "nun"
-     ]
+     ],
+     "marks": {
+      "189": {
+       "ja": [
+        "松しま",
+        "あま",
+        "しほたるゝ"
+       ],
+       "en": [
+        "fisher-nun",
+        "Matsushima",
+        "brine"
+       ]
+      },
+      "191": {
+       "ja": [
+        "しほたるゝ",
+        "まつしま",
+        "あま"
+       ],
+       "en": [
+        "fisher-nun",
+        "Matsushima",
+        "dripping brine"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2030,7 +3566,31 @@
      "hook_en": [
       "bay",
       "fisher"
-     ]
+     ],
+     "marks": {
+      "190": {
+       "ja": [
+        "うら",
+        "しほやくあま"
+       ],
+       "en": [
+        "Suma Bay",
+        "fisher who burns salt"
+       ]
+      },
+      "192": {
+       "ja": [
+        "浦",
+        "たく",
+        "あま"
+       ],
+       "en": [
+        "fishers",
+        "fires",
+        "bay"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2064,7 +3624,27 @@
      "hook_en": [
       "brine",
       "ise"
-     ]
+     ],
+     "marks": {
+      "194": {
+       "ja": [
+        "いせ",
+        "あま"
+       ],
+       "en": [
+        "fisher",
+        "Ise"
+       ]
+      },
+      "195": {
+       "ja": [
+        "いせ"
+       ],
+       "en": [
+        "Ise"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2077,7 +3657,25 @@
       "ise",
       "seaweed",
       "wretched"
-     ]
+     ],
+     "marks": {
+      "194": {
+       "ja": [
+        "うきめ"
+       ],
+       "en": [
+        "wretched seaweed"
+       ]
+      },
+      "196": {
+       "ja": [
+        "うきめ"
+       ],
+       "en": [
+        "wretched seaweed"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2091,7 +3689,30 @@
       "brine",
       "fisher",
       "suma"
-     ]
+     ],
+     "marks": {
+      "194": {
+       "ja": [
+        "しほたる",
+        "すまのうら"
+       ],
+       "en": [
+        "drip brine",
+        "Suma Bay"
+       ]
+      },
+      "197": {
+       "ja": [
+        "しほたれ",
+        "すまの",
+        "うら"
+       ],
+       "en": [
+        "Dripping brine",
+        "Suma Bay"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2102,7 +3723,25 @@
      "hook_gloss": "Ise",
      "hook_en": [
       "ise"
-     ]
+     ],
+     "marks": {
+      "195": {
+       "ja": [
+        "いせ"
+       ],
+       "en": [
+        "Ise"
+       ]
+      },
+      "196": {
+       "ja": [
+        "伊勢"
+       ],
+       "en": [
+        "Ise"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2113,7 +3752,25 @@
      "hook_gloss": "brine",
      "hook_en": [
       "brine"
-     ]
+     ],
+     "marks": {
+      "195": {
+       "ja": [
+        "しほ"
+       ],
+       "en": [
+        "brine-wet"
+       ]
+      },
+      "197": {
+       "ja": [
+        "しほ"
+       ],
+       "en": [
+        "brine"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2156,7 +3813,25 @@
      "hook_en": [
       "geese",
       "wild"
-     ]
+     ],
+     "marks": {
+      "200": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      },
+      "201": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2168,7 +3843,25 @@
      "hook_en": [
       "geese",
       "wild"
-     ]
+     ],
+     "marks": {
+      "200": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      },
+      "202": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2182,7 +3875,29 @@
       "sky",
       "traveler",
       "wild"
-     ]
+     ],
+     "marks": {
+      "200": {
+       "ja": [
+        "かり",
+        "たひのそら"
+       ],
+       "en": [
+        "wild geese",
+        "traveler's sky"
+       ]
+      },
+      "203": {
+       "ja": [
+        "たひのそら",
+        "かり"
+       ],
+       "en": [
+        "wild geese",
+        "traveler's sky"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2194,7 +3909,25 @@
      "hook_en": [
       "geese",
       "wild"
-     ]
+     ],
+     "marks": {
+      "201": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      },
+      "202": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2207,7 +3940,25 @@
       "geese",
       "line",
       "wild"
-     ]
+     ],
+     "marks": {
+      "201": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      },
+      "203": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -2221,7 +3972,29 @@
       "geese",
       "land",
       "wild"
-     ]
+     ],
+     "marks": {
+      "202": {
+       "ja": [
+        "とこよ",
+        "かり"
+       ],
+       "en": [
+        "wild geese",
+        "eternal land"
+       ]
+      },
+      "203": {
+       "ja": [
+        "とこよ",
+        "かり"
+       ],
+       "en": [
+        "wild geese",
+        "eternal land"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2262,7 +4035,33 @@
      "hook_en": [
       "towline",
       "rope"
-     ]
+     ],
+     "marks": {
+      "206": {
+       "ja": [
+        "ひき",
+        "つな",
+        "たゆたふ"
+       ],
+       "en": [
+        "holds me back",
+        "towline",
+        "hangs in hesitation"
+       ]
+      },
+      "207": {
+       "ja": [
+        "ひき",
+        "つな",
+        "たゆたは"
+       ],
+       "en": [
+        "rope",
+        "pulling",
+        "wavered"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2322,7 +4121,29 @@
       "geese",
       "home",
       "wild"
-     ]
+     ],
+     "marks": {
+      "212": {
+       "ja": [
+        "ふるさと",
+        "かり"
+       ],
+       "en": [
+        "old home",
+        "wild geese"
+       ]
+      },
+      "213": {
+       "ja": [
+        "かり",
+        "みやこ"
+       ],
+       "en": [
+        "wild geese",
+        "flower capital"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2345,7 +4166,31 @@
      "hook_en": [
       "cloud",
       "crane"
-     ]
+     ],
+     "marks": {
+      "214": {
+       "ja": [
+        "雲",
+        "たつ",
+        "くもり"
+       ],
+       "en": [
+        "cranes",
+        "clouds",
+        "cloud"
+       ]
+      },
+      "215": {
+       "ja": [
+        "たつ",
+        "雲"
+       ],
+       "en": [
+        "clouds",
+        "crane"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2422,7 +4267,31 @@
      "hook_en": [
       "akashi",
       "shore"
-     ]
+     ],
+     "marks": {
+      "222": {
+       "ja": [
+        "あかし",
+        "うら"
+       ],
+       "en": [
+        "Akashi shore",
+        "all night long"
+       ]
+      },
+      "223": {
+       "ja": [
+        "うら",
+        "あかし"
+       ],
+       "en": [
+        "sad",
+        "shore",
+        "stay up till dawn",
+        "Akashi"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2445,7 +4314,29 @@
      "hook_en": [
       "distant",
       "sky"
-     ]
+     ],
+     "marks": {
+      "224": {
+       "ja": [
+        "雲ゐ",
+        "なかめ"
+       ],
+       "en": [
+        "distant sky"
+       ]
+      },
+      "225": {
+       "ja": [
+        "なかむ",
+        "雲ゐ"
+       ],
+       "en": [
+        "gazes",
+        "distant sky",
+        "gaze"
+       ]
+      }
+     }
     }
    ],
    "split_from": "CH13-06"
@@ -2469,7 +4360,29 @@
      "hook_en": [
       "troubled",
       "well"
-     ]
+     ],
+     "marks": {
+      "226": {
+       "ja": [
+        "なやむ",
+        "やよやいかに"
+       ],
+       "en": [
+        "troubled",
+        "Well, and how are you"
+       ]
+      },
+      "227": {
+       "ja": [
+        "ゝよいかに",
+        "なやま"
+       ],
+       "en": [
+        "Well, and how are you",
+        "troubled"
+       ]
+      }
+     }
     }
    ],
    "split_from": "CH13-06"
@@ -2502,7 +4415,29 @@
      "hook_en": [
       "dream",
       "word"
-     ]
+     ],
+     "marks": {
+      "229": {
+       "ja": [
+        "かたり",
+        "夢"
+       ],
+       "en": [
+        "share intimate words",
+        "dream"
+       ]
+      },
+      "230": {
+       "ja": [
+        "夢",
+        "かたら"
+       ],
+       "en": [
+        "dream",
+        "put it into words"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2526,7 +4461,27 @@
       "cross",
       "pine",
       "wave"
-     ]
+     ],
+     "marks": {
+      "231": {
+       "ja": [
+        "まつ"
+       ],
+       "en": [
+        "waiting like the pine"
+       ]
+      },
+      "232": {
+       "ja": [
+        "松",
+        "波"
+       ],
+       "en": [
+        "waves",
+        "Pine Hill"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2549,7 +4504,26 @@
      "hook_en": [
       "burning",
       "salt"
-     ]
+     ],
+     "marks": {
+      "233": {
+       "ja": [
+        "しほやく",
+        "けふり"
+       ],
+       "en": [
+        "salt-burning smoke"
+       ]
+      },
+      "234": {
+       "ja": [
+        "たくも"
+       ],
+       "en": [
+        "salt-burning seaweed"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2582,7 +4556,27 @@
      "hook_en": [
       "sad",
       "wave"
-     ]
+     ],
+     "marks": {
+      "237": {
+       "ja": [
+        "波",
+        "なこり"
+       ],
+       "en": [
+        "waves",
+        "ebb away"
+       ]
+      },
+      "238": {
+       "ja": [
+        "波"
+       ],
+       "en": [
+        "waves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2604,7 +4598,29 @@
      "hook_gloss": "robe · to layer / to exchange",
      "hook_en": [
       "robe"
-     ]
+     ],
+     "marks": {
+      "239": {
+       "ja": [
+        "かさね",
+        "衣"
+       ],
+       "en": [
+        "robe",
+        "layered"
+       ]
+      },
+      "240": {
+       "ja": [
+        "かふ",
+        "ころも"
+       ],
+       "en": [
+        "exchange robes",
+        "robe"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2657,7 +4673,29 @@
       "drew",
       "near",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "246": {
+       "ja": [
+        "よせ",
+        "袖"
+       ],
+       "en": [
+        "drew near",
+        "sleeves"
+       ]
+      },
+      "247": {
+       "ja": [
+        "よせ",
+        "袖"
+       ],
+       "en": [
+        "sleeves",
+        "drew you near"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2679,7 +4717,28 @@
      "hook_gloss": "sorry to part",
      "hook_en": [
       "parting"
-     ]
+     ],
+     "marks": {
+      "248": {
+       "ja": [
+        "わかれ",
+        "おしき"
+       ],
+       "en": [
+        "parting",
+        "painful"
+       ]
+      },
+      "249": {
+       "ja": [
+        "わかれ",
+        "おしむ"
+       ],
+       "en": [
+        "lament at parting"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2702,7 +4761,31 @@
      "hook_en": [
       "cover",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "250": {
+       "ja": [
+        "袖",
+        "なつる",
+        "おひさき"
+       ],
+       "en": [
+        "sleeves",
+        "future grows",
+        "stroked"
+       ]
+      },
+      "251": {
+       "ja": [
+        "なつる",
+        "袖"
+       ],
+       "en": [
+        "Stroking",
+        "sleeves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2746,7 +4829,36 @@
       "moon",
       "rail",
       "water"
-     ]
+     ],
+     "marks": {
+      "256": {
+       "ja": [
+        "くひな",
+        "おとろか",
+        "月をいれ"
+       ],
+       "en": [
+        "water rail",
+        "knocking",
+        "moon",
+        "let into"
+       ]
+      },
+      "257": {
+       "ja": [
+        "くひな",
+        "おとろか",
+        "月",
+        "いれ"
+       ],
+       "en": [
+        "water rail",
+        "knocks",
+        "moon",
+        "slip in"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2769,7 +4881,31 @@
      "hook_en": [
       "god",
       "sumiyoshi"
-     ]
+     ],
+     "marks": {
+      "258": {
+       "ja": [
+        "すみよし",
+        "神",
+        "かけて"
+       ],
+       "en": [
+        "Sumiyoshi",
+        "age of gods"
+       ]
+      },
+      "259": {
+       "ja": [
+        "住よし",
+        "神",
+        "かけて"
+       ],
+       "en": [
+        "god of Sumiyoshi",
+        "called on"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2792,7 +4928,26 @@
      "hook_en": [
       "channel",
       "post"
-     ]
+     ],
+     "marks": {
+      "260": {
+       "ja": [
+        "みをつくし"
+       ],
+       "en": [
+        "channel posts"
+       ]
+      },
+      "261": {
+       "ja": [
+        "みをつくし"
+       ],
+       "en": [
+        "give my whole self",
+        "channel post"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2824,7 +4979,31 @@
      "hook_en": [
       "falling",
       "sad"
-     ]
+     ],
+     "marks": {
+      "263": {
+       "ja": [
+        "ふり",
+        "空",
+        "かなしき"
+       ],
+       "en": [
+        "sad",
+        "sky",
+        "falling"
+       ]
+      },
+      "264": {
+       "ja": [
+        "ふる",
+        "かなしき"
+       ],
+       "en": [
+        "sad",
+        "falling"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2848,7 +5027,25 @@
       "break",
       "jeweled",
       "vine"
-     ]
+     ],
+     "marks": {
+      "265": {
+       "ja": [
+        "玉かつら"
+       ],
+       "en": [
+        "jeweled vine"
+       ]
+      },
+      "266": {
+       "ja": [
+        "玉かつら"
+       ],
+       "en": [
+        "jeweled vine"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2890,7 +5087,32 @@
       "house",
       "sign",
       "waited"
-     ]
+     ],
+     "marks": {
+      "269": {
+       "ja": [
+        "まつ",
+        "やと",
+        "しるし"
+       ],
+       "en": [
+        "sign",
+        "house",
+        "waited"
+       ]
+      },
+      "270": {
+       "ja": [
+        "まつしるし",
+        "やと"
+       ],
+       "en": [
+        "house",
+        "waited",
+        "sign"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2921,7 +5143,28 @@
      "hook_gloss": "by rare chance / to divide · to meet",
      "hook_en": [
       "meeting"
-     ]
+     ],
+     "marks": {
+      "272": {
+       "ja": [
+        "わくらは",
+        "ゆきあふ"
+       ],
+       "en": [
+        "rare meeting"
+       ]
+      },
+      "273": {
+       "ja": [
+        "あふさか",
+        "わくら"
+       ],
+       "en": [
+        "Barrier of Meeting",
+        "divides"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2943,7 +5186,29 @@
      "hook_gloss": "far away · parting",
      "hook_en": [
       "far"
-     ]
+     ],
+     "marks": {
+      "274": {
+       "ja": [
+        "わかれ",
+        "はるけ"
+       ],
+       "en": [
+        "parting",
+        "far"
+       ]
+      },
+      "275": {
+       "ja": [
+        "わかる",
+        "はるか"
+       ],
+       "en": [
+        "far away",
+        "parted"
+       ]
+      }
+     }
     }
    ]
   },
@@ -2977,7 +5242,26 @@
      "hook_en": [
       "ise",
       "old"
-     ]
+     ],
+     "marks": {
+      "278": {
+       "ja": [
+        "いせ"
+       ],
+       "en": [
+        "Ise"
+       ]
+      },
+      "280": {
+       "ja": [
+        "いせ",
+        "あま"
+       ],
+       "en": [
+        "Ise fisher"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3001,7 +5285,29 @@
       "god",
       "rope",
       "sacred"
-     ]
+     ],
+     "marks": {
+      "281": {
+       "ja": [
+        "しめ",
+        "かみ"
+       ],
+       "en": [
+        "sacred rope",
+        "that god"
+       ]
+      },
+      "282": {
+       "ja": [
+        "しめ",
+        "神"
+       ],
+       "en": [
+        "sacred rope",
+        "gods"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3035,7 +5341,30 @@
      "hook_en": [
       "back",
       "row"
-     ]
+     ],
+     "marks": {
+      "286": {
+       "ja": [
+        "舟",
+        "かへる"
+       ],
+       "en": [
+        "boat",
+        "rows back"
+       ]
+      },
+      "287": {
+       "ja": [
+        "かへり",
+        "うき木",
+        "かへる"
+       ],
+       "en": [
+        "row back",
+        "drifting log"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3069,7 +5398,29 @@
       "master",
       "old",
       "spring"
-     ]
+     ],
+     "marks": {
+      "290": {
+       "ja": [
+        "しみつ",
+        "あるし"
+       ],
+       "en": [
+        "spring",
+        "master of the house"
+       ]
+      },
+      "291": {
+       "ja": [
+        "いさらゐ",
+        "あるし"
+       ],
+       "en": [
+        "little spring",
+        "master"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3091,7 +5442,32 @@
      "hook_gloss": "unchanged · vow · tuning / tone",
      "hook_en": [
       "vow"
-     ]
+     ],
+     "marks": {
+      "292": {
+       "ja": [
+        "ちきり",
+        "かはらぬ",
+        "しらへ"
+       ],
+       "en": [
+        "tuning unchanged",
+        "vow"
+       ]
+      },
+      "293": {
+       "ja": [
+        "かはらし",
+        "契",
+        "ね"
+       ],
+       "en": [
+        "nothing would change",
+        "vow",
+        "sobs"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3114,7 +5490,33 @@
      "hook_en": [
       "light",
       "village"
-     ]
+     ],
+     "marks": {
+      "294": {
+       "ja": [
+        "月",
+        "里",
+        "かつら"
+       ],
+       "en": [
+        "village",
+        "moon",
+        "moon-laurel"
+       ]
+      },
+      "295": {
+       "ja": [
+        "ひさかたの",
+        "ひかり",
+        "山里"
+       ],
+       "en": [
+        "Katsura",
+        "light",
+        "mountain village"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3137,7 +5539,25 @@
      "hook_gloss": "moon",
      "hook_en": [
       "clear"
-     ]
+     ],
+     "marks": {
+      "296": {
+       "ja": [
+        "月"
+       ],
+       "en": [
+        "moon"
+       ]
+      },
+      "297": {
+       "ja": [
+        "月かけ"
+       ],
+       "en": [
+        "moonlight"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3148,7 +5568,25 @@
      "hook_gloss": "moon",
      "hook_en": [
       "moon"
-     ]
+     ],
+     "marks": {
+      "296": {
+       "ja": [
+        "月"
+       ],
+       "en": [
+        "moon"
+       ]
+      },
+      "298": {
+       "ja": [
+        "月"
+       ],
+       "en": [
+        "moon"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3159,7 +5597,29 @@
      "hook_gloss": "moon · clouds",
      "hook_en": [
       "cloud"
-     ]
+     ],
+     "marks": {
+      "297": {
+       "ja": [
+        "雲",
+        "月かけ"
+       ],
+       "en": [
+        "clouds",
+        "moonlight"
+       ]
+      },
+      "298": {
+       "ja": [
+        "雲",
+        "月"
+       ],
+       "en": [
+        "clouds",
+        "moon"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3183,7 +5643,39 @@
       "lost",
       "mountain",
       "track"
-     ]
+     ],
+     "marks": {
+      "299": {
+       "ja": [
+        "雪",
+        "山",
+        "かよへ",
+        "あとたえ"
+       ],
+       "en": [
+        "mountain",
+        "snow",
+        "coming",
+        "tracks",
+        "lost"
+       ]
+      },
+      "300": {
+       "ja": [
+        "ゆき",
+        "山",
+        "かよふ",
+        "あとたえ"
+       ],
+       "en": [
+        "snowbound",
+        "mountains",
+        "tracks",
+        "lost",
+        "reach out"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3205,7 +5697,28 @@
      "hook_gloss": "pine · roots",
      "hook_en": [
       "pine"
-     ]
+     ],
+     "marks": {
+      "301": {
+       "ja": [
+        "松"
+       ],
+       "en": [
+        "pine"
+       ]
+      },
+      "302": {
+       "ja": [
+        "ね",
+        "松",
+        "こまつ"
+       ],
+       "en": [
+        "roots",
+        "pine"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3229,7 +5742,29 @@
       "far",
       "shore",
       "tomorrow"
-     ]
+     ],
+     "marks": {
+      "303": {
+       "ja": [
+        "をちかた人",
+        "あす"
+       ],
+       "en": [
+        "far shore",
+        "tomorrow"
+       ]
+      },
+      "304": {
+       "ja": [
+        "あす",
+        "をちかた人"
+       ],
+       "en": [
+        "tomorrow",
+        "far shore"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3269,7 +5804,25 @@
      "hook_gloss": "flares",
      "hook_en": [
       "flare"
-     ]
+     ],
+     "marks": {
+      "307": {
+       "ja": [
+        "かゝり火"
+       ],
+       "en": [
+        "flares"
+       ]
+      },
+      "308": {
+       "ja": [
+        "かゝり火"
+       ],
+       "en": [
+        "flares"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3291,7 +5844,29 @@
      "hook_gloss": "god · permission / rebuke",
      "hook_en": [
       "god"
-     ]
+     ],
+     "marks": {
+      "309": {
+       "ja": [
+        "神",
+        "ゆるし"
+       ],
+       "en": [
+        "god",
+        "permission"
+       ]
+      },
+      "310": {
+       "ja": [
+        "神",
+        "いさめ"
+       ],
+       "en": [
+        "god",
+        "rebuke"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3314,7 +5889,25 @@
      "hook_en": [
       "glory",
       "morning"
-     ]
+     ],
+     "marks": {
+      "311": {
+       "ja": [
+        "あさかほ"
+       ],
+       "en": [
+        "morning glory"
+       ]
+      },
+      "312": {
+       "ja": [
+        "あさかほ"
+       ],
+       "en": [
+        "morning glory"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3345,7 +5938,25 @@
      "hook_gloss": "parent",
      "hook_en": [
       "parent"
-     ]
+     ],
+     "marks": {
+      "314": {
+       "ja": [
+        "おや"
+       ],
+       "en": [
+        "parent"
+       ]
+      },
+      "315": {
+       "ja": [
+        "おや"
+       ],
+       "en": [
+        "parent"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3416,7 +6027,31 @@
       "purification",
       "robe",
       "wisteria"
-     ]
+     ],
+     "marks": {
+      "322": {
+       "ja": [
+        "みそき",
+        "ふち"
+       ],
+       "en": [
+        "purification",
+        "mourning",
+        "wisteria robes"
+       ]
+      },
+      "323": {
+       "ja": [
+        "ふちころも",
+        "みそき"
+       ],
+       "en": [
+        "wisteria robe",
+        "mourning",
+        "purification"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3447,7 +6082,31 @@
      "hook_gloss": "color · dyed · robe / sleeves",
      "hook_en": [
       "dyed"
-     ]
+     ],
+     "marks": {
+      "325": {
+       "ja": [
+        "袖",
+        "色"
+       ],
+       "en": [
+        "sleeves",
+        "dyed"
+       ]
+      },
+      "326": {
+       "ja": [
+        "いろ〱",
+        "そめ",
+        "ころも"
+       ],
+       "en": [
+        "robe",
+        "dyed",
+        "colors"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3487,7 +6146,26 @@
      "hook_gloss": "sleeves (of the dancing maiden)",
      "hook_en": [
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "329": {
+       "ja": [
+        "袖"
+       ],
+       "en": [
+        "dancing maiden",
+        "heavenly sleeves"
+       ]
+      },
+      "330": {
+       "ja": [
+        "袖"
+       ],
+       "en": [
+        "sleeves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3520,7 +6198,25 @@
      "hook_gloss": "warbler",
      "hook_en": [
       "warbler"
-     ]
+     ],
+     "marks": {
+      "332": {
+       "ja": [
+        "うくひす"
+       ],
+       "en": [
+        "warbler"
+       ]
+      },
+      "333": {
+       "ja": [
+        "鴬"
+       ],
+       "en": [
+        "warbler"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3531,7 +6227,29 @@
      "hook_gloss": "singing · of old / the past",
      "hook_en": [
       "singing"
-     ]
+     ],
+     "marks": {
+      "332": {
+       "ja": [
+        "さえつる",
+        "むかし"
+       ],
+       "en": [
+        "singing",
+        "old"
+       ]
+      },
+      "334": {
+       "ja": [
+        "いにしへ",
+        "さえつる"
+       ],
+       "en": [
+        "past",
+        "singing"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3543,7 +6261,33 @@
      "hook_en": [
       "blossom",
       "warbler"
-     ]
+     ],
+     "marks": {
+      "332": {
+       "ja": [
+        "うくひす",
+        "むかし",
+        "花"
+       ],
+       "en": [
+        "warbler",
+        "old",
+        "blossoms"
+       ]
+      },
+      "335": {
+       "ja": [
+        "鴬",
+        "むかし",
+        "花"
+       ],
+       "en": [
+        "warbler",
+        "past",
+        "blossoms"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3554,7 +6298,25 @@
      "hook_gloss": "warbler",
      "hook_en": [
       "warbler"
-     ]
+     ],
+     "marks": {
+      "333": {
+       "ja": [
+        "鴬"
+       ],
+       "en": [
+        "warbler"
+       ]
+      },
+      "335": {
+       "ja": [
+        "鴬"
+       ],
+       "en": [
+        "warbler"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3565,7 +6327,25 @@
      "hook_gloss": "singing",
      "hook_en": [
       "past"
-     ]
+     ],
+     "marks": {
+      "334": {
+       "ja": [
+        "さえつる"
+       ],
+       "en": [
+        "singing"
+       ]
+      },
+      "335": {
+       "ja": [
+        "さえつる"
+       ],
+       "en": [
+        "sings"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3592,7 +6372,33 @@
       "leave",
       "spring",
       "wind"
-     ]
+     ],
+     "marks": {
+      "336": {
+       "ja": [
+        "春",
+        "紅葉",
+        "風"
+       ],
+       "en": [
+        "spring",
+        "autumn leaves",
+        "wind"
+       ]
+      },
+      "337": {
+       "ja": [
+        "風",
+        "紅葉",
+        "春"
+       ],
+       "en": [
+        "autumn leaves",
+        "wind",
+        "spring"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3604,7 +6410,26 @@
      "hook_en": [
       "autumn",
       "garden"
-     ]
+     ],
+     "marks": {
+      "336": {
+       "ja": [
+        "春まつ"
+       ],
+       "en": [
+        "wait for spring"
+       ]
+      },
+      "364": {
+       "ja": [
+        "秋まつ"
+       ],
+       "en": [
+        "autumn-crickets",
+        "waiting"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3615,7 +6440,25 @@
      "hook_gloss": "butterfly",
      "hook_en": [
       "butterfly"
-     ]
+     ],
+     "marks": {
+      "364": {
+       "ja": [
+        "こてふ"
+       ],
+       "en": [
+        "butterfly"
+       ]
+      },
+      "365": {
+       "ja": [
+        "こてふ"
+       ],
+       "en": [
+        "butterfly"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3637,7 +6480,25 @@
      "hook_gloss": "to long for",
      "hook_en": [
       "long"
-     ]
+     ],
+     "marks": {
+      "338": {
+       "ja": [
+        "こふ"
+       ],
+       "en": [
+        "long"
+       ]
+      },
+      "339": {
+       "ja": [
+        "こふ"
+       ],
+       "en": [
+        "long"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3660,7 +6521,25 @@
      "hook_en": [
       "god",
       "mirror"
-     ]
+     ],
+     "marks": {
+      "340": {
+       "ja": [
+        "かゝみの神"
+       ],
+       "en": [
+        "mirror god"
+       ]
+      },
+      "341": {
+       "ja": [
+        "かゝみの神"
+       ],
+       "en": [
+        "mirror god"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3683,7 +6562,31 @@
      "hook_en": [
       "away",
       "rowing"
-     ]
+     ],
+     "marks": {
+      "342": {
+       "ja": [
+        "うき",
+        "ゆく"
+       ],
+       "en": [
+        "sorrow",
+        "going"
+       ]
+      },
+      "343": {
+       "ja": [
+        "ゆく",
+        "うき",
+        "ふなて"
+       ],
+       "en": [
+        "nothing ahead",
+        "sorrowful",
+        "boat"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3716,7 +6619,25 @@
       "hatsuse",
       "old",
       "river"
-     ]
+     ],
+     "marks": {
+      "345": {
+       "ja": [
+        "ふる河"
+       ],
+       "en": [
+        "old river"
+       ]
+      },
+      "346": {
+       "ja": [
+        "はつせ河"
+       ],
+       "en": [
+        "Hatsuse River"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3740,7 +6661,29 @@
       "bur",
       "line",
       "reed"
-     ]
+     ],
+     "marks": {
+      "347": {
+       "ja": [
+        "みくり",
+        "すち"
+       ],
+       "en": [
+        "line",
+        "bur-reed"
+       ]
+      },
+      "348": {
+       "ja": [
+        "みくり",
+        "すち"
+       ],
+       "en": [
+        "line",
+        "bur-reed"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3772,7 +6715,29 @@
      "hook_en": [
       "back",
       "robe"
-     ]
+     ],
+     "marks": {
+      "350": {
+       "ja": [
+        "からころも",
+        "かへし"
+       ],
+       "en": [
+        "send back",
+        "Chinese robe"
+       ]
+      },
+      "351": {
+       "ja": [
+        "かへさ",
+        "衣"
+       ],
+       "en": [
+        "sending it back",
+        "night robe"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3796,7 +6761,32 @@
       "mirror",
       "pond",
       "reflection"
-     ]
+     ],
+     "marks": {
+      "352": {
+       "ja": [
+        "いけ",
+        "かゝみ",
+        "かけ"
+       ],
+       "en": [
+        "pond",
+        "mirror",
+        "reflections"
+       ]
+      },
+      "353": {
+       "ja": [
+        "いけのかゝみ",
+        "かけ"
+       ],
+       "en": [
+        "mirror",
+        "pond",
+        "reflections"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3822,7 +6812,33 @@
       "song",
       "warbler",
       "year"
-     ]
+     ],
+     "marks": {
+      "354": {
+       "ja": [
+        "まつ",
+        "うくひす",
+        "はつね"
+       ],
+       "en": [
+        "pine",
+        "warbler",
+        "first song"
+       ]
+      },
+      "355": {
+       "ja": [
+        "うくひす",
+        "まつ",
+        "ね"
+       ],
+       "en": [
+        "warbler",
+        "song",
+        "pine"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3833,7 +6849,29 @@
      "hook_gloss": "warbler · old",
      "hook_en": [
       "warbler"
-     ]
+     ],
+     "marks": {
+      "354": {
+       "ja": [
+        "ふる",
+        "うくひす"
+       ],
+       "en": [
+        "warbler",
+        "spent the years"
+       ]
+      },
+      "356": {
+       "ja": [
+        "ふるす",
+        "うくひす"
+       ],
+       "en": [
+        "warbler",
+        "old nest"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3845,7 +6883,29 @@
      "hook_en": [
       "nest",
       "warbler"
-     ]
+     ],
+     "marks": {
+      "355": {
+       "ja": [
+        "うくひす",
+        "すたち"
+       ],
+       "en": [
+        "warbler",
+        "nest"
+       ]
+      },
+      "356": {
+       "ja": [
+        "うくひす",
+        "ふるす"
+       ],
+       "en": [
+        "warbler",
+        "nest"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3878,7 +6938,25 @@
      "hook_gloss": "kerria",
      "hook_en": [
       "kerria"
-     ]
+     ],
+     "marks": {
+      "358": {
+       "ja": [
+        "やまふき"
+       ],
+       "en": [
+        "Kerria"
+       ]
+      },
+      "359": {
+       "ja": [
+        "山ふき"
+       ],
+       "en": [
+        "kerria"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -3889,7 +6967,25 @@
      "hook_gloss": "boat",
      "hook_en": [
       "boat"
-     ]
+     ],
+     "marks": {
+      "360": {
+       "ja": [
+        "ふね"
+       ],
+       "en": [
+        "boat"
+       ]
+      },
+      "361": {
+       "ja": [
+        "ふね"
+       ],
+       "en": [
+        "boat"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3913,7 +7009,28 @@
       "flower",
       "pool",
       "throw"
-     ]
+     ],
+     "marks": {
+      "362": {
+       "ja": [
+        "ふちに身なけ"
+       ],
+       "en": [
+        "throw",
+        "pool"
+       ]
+      },
+      "363": {
+       "ja": [
+        "ふちにみを",
+        "なけ"
+       ],
+       "en": [
+        "throw",
+        "pool"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3944,7 +7061,33 @@
      "hook_gloss": "bamboo · roots · to grow",
      "hook_en": [
       "bamboo"
-     ]
+     ],
+     "marks": {
+      "367": {
+       "ja": [
+        "ね",
+        "竹",
+        "おひ"
+       ],
+       "en": [
+        "bamboo",
+        "deep-rooted",
+        "grow"
+       ]
+      },
+      "368": {
+       "ja": [
+        "たけ",
+        "おい",
+        "ねを"
+       ],
+       "en": [
+        "bamboo",
+        "root",
+        "grew"
+       ]
+      }
+     }
     }
    ]
   },
@@ -3970,7 +7113,33 @@
       "orange",
       "scent",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "369": {
+       "ja": [
+        "たちはな",
+        "そて",
+        "よそふ"
+       ],
+       "en": [
+        "liken",
+        "orange blossom",
+        "sleeves"
+       ]
+      },
+      "370": {
+       "ja": [
+        "そて",
+        "よそふ",
+        "たちはな"
+       ],
+       "en": [
+        "liken",
+        "orange blossom",
+        "sleeves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4002,7 +7171,31 @@
      "hook_en": [
       "fire",
       "longing"
-     ]
+     ],
+     "marks": {
+      "372": {
+       "ja": [
+        "むし",
+        "思ひ"
+       ],
+       "en": [
+        "insect",
+        "fire",
+        "longing"
+       ]
+      },
+      "373": {
+       "ja": [
+        "ほたる",
+        "おもひ"
+       ],
+       "en": [
+        "firefly",
+        "fire",
+        "longing"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4025,7 +7218,33 @@
      "hook_en": [
       "iris",
       "root"
-     ]
+     ],
+     "marks": {
+      "374": {
+       "ja": [
+        "あやめ",
+        "ね",
+        "なかれ"
+       ],
+       "en": [
+        "iris",
+        "roots",
+        "weep"
+       ]
+      },
+      "375": {
+       "ja": [
+        "あやめ",
+        "なかれ",
+        "ね"
+       ],
+       "en": [
+        "roots",
+        "weeping",
+        "iris"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4048,7 +7267,33 @@
      "hook_en": [
       "colt",
       "iris"
-     ]
+     ],
+     "marks": {
+      "376": {
+       "ja": [
+        "こま",
+        "あやめ",
+        "ひき"
+       ],
+       "en": [
+        "pull",
+        "iris",
+        "colt"
+       ]
+      },
+      "377": {
+       "ja": [
+        "こま",
+        "あやめ",
+        "ひき"
+       ],
+       "en": [
+        "colt",
+        "pulled away",
+        "iris"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4074,7 +7319,33 @@
       "parent",
       "search",
       "story"
-     ]
+     ],
+     "marks": {
+      "378": {
+       "ja": [
+        "むかしのあとを",
+        "たつぬ",
+        "おや"
+       ],
+       "en": [
+        "search",
+        "old stories",
+        "parent"
+       ]
+      },
+      "379": {
+       "ja": [
+        "ふるきあとを",
+        "たつぬ",
+        "おや"
+       ],
+       "en": [
+        "Search",
+        "old stories",
+        "parent"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4099,7 +7370,25 @@
       "hedge",
       "pink",
       "seeking"
-     ]
+     ],
+     "marks": {
+      "380": {
+       "ja": [
+        "なてしこ"
+       ],
+       "en": [
+        "pink"
+       ]
+      },
+      "381": {
+       "ja": [
+        "なてしこ"
+       ],
+       "en": [
+        "pink"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4123,7 +7412,25 @@
       "bay",
       "hitachi",
       "wave"
-     ]
+     ],
+     "marks": {
+      "382": {
+       "ja": [
+        "ひたち"
+       ],
+       "en": [
+        "Hitachi"
+       ]
+      },
+      "383": {
+       "ja": [
+        "ひたち"
+       ],
+       "en": [
+        "Hitachi"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4147,7 +7454,29 @@
       "cresset",
       "flame",
       "smoke"
-     ]
+     ],
+     "marks": {
+      "384": {
+       "ja": [
+        "かゝり火",
+        "けふり"
+       ],
+       "en": [
+        "smoke",
+        "cresset flames"
+       ]
+      },
+      "385": {
+       "ja": [
+        "かゝり火",
+        "けふり"
+       ],
+       "en": [
+        "smoke",
+        "cresset flames"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4181,7 +7510,33 @@
       "wild",
       "wind",
       "wither"
-     ]
+     ],
+     "marks": {
+      "387": {
+       "ja": [
+        "風",
+        "をみなへし",
+        "ゝほれ"
+       ],
+       "en": [
+        "wind",
+        "maidenflower",
+        "wither"
+       ]
+      },
+      "388": {
+       "ja": [
+        "をみなへし",
+        "かせ",
+        "しほれ"
+       ],
+       "en": [
+        "maidenflower",
+        "wither",
+        "wind"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4215,7 +7570,33 @@
       "oshio",
       "today",
       "track"
-     ]
+     ],
+     "marks": {
+      "390": {
+       "ja": [
+        "雪",
+        "をしほの山",
+        "跡"
+       ],
+       "en": [
+        "tracks",
+        "snowy",
+        "Mount Oshio"
+       ]
+      },
+      "391": {
+       "ja": [
+        "小塩山",
+        "ゆき",
+        "あと"
+       ],
+       "en": [
+        "Mount Oshio",
+        "snow",
+        "tracks"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4239,7 +7620,33 @@
       "light",
       "sky",
       "snow"
-     ]
+     ],
+     "marks": {
+      "392": {
+       "ja": [
+        "み雪",
+        "空",
+        "光"
+       ],
+       "en": [
+        "snow",
+        "light",
+        "sky"
+       ]
+      },
+      "393": {
+       "ja": [
+        "光",
+        "空",
+        "み雪"
+       ],
+       "en": [
+        "light",
+        "sky",
+        "snow"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4271,7 +7678,27 @@
      "hook_en": [
       "chinese",
       "robe"
-     ]
+     ],
+     "marks": {
+      "395": {
+       "ja": [
+        "から衣"
+       ],
+       "en": [
+        "Chinese robe"
+       ]
+      },
+      "396": {
+       "ja": [
+        "唐衣",
+        "から衣",
+        "からころも"
+       ],
+       "en": [
+        "Chinese robe"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4293,7 +7720,30 @@
      "hook_gloss": "fisher · to wash up / beach",
      "hook_en": [
       "fisher"
-     ]
+     ],
+     "marks": {
+      "397": {
+       "ja": [
+        "あま"
+       ],
+       "en": [
+        "fisher"
+       ]
+      },
+      "398": {
+       "ja": [
+        "よる",
+        "なきさ",
+        "あま",
+        "うちよせ"
+       ],
+       "en": [
+        "washed onto",
+        "beach",
+        "fisher"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4318,7 +7768,33 @@
       "moor",
       "pretext",
       "purple"
-     ]
+     ],
+     "marks": {
+      "399": {
+       "ja": [
+        "のゝ",
+        "露",
+        "かこと"
+       ],
+       "en": [
+        "dew",
+        "moor",
+        "pretext"
+       ]
+      },
+      "400": {
+       "ja": [
+        "野",
+        "露",
+        "かこと"
+       ],
+       "en": [
+        "dew",
+        "moor",
+        "pretext"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4345,7 +7821,31 @@
       "mount",
       "path",
       "stumbled"
-     ]
+     ],
+     "marks": {
+      "401": {
+       "ja": [
+        "いもせ山",
+        "ふみまよひ"
+       ],
+       "en": [
+        "Mount Imose",
+        "stumbled lost"
+       ]
+      },
+      "402": {
+       "ja": [
+        "まとひ",
+        "いもせ山",
+        "ふみゝし"
+       ],
+       "en": [
+        "lost",
+        "stumbled",
+        "Mount Imose"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4378,7 +7878,33 @@
       "frost",
       "melt",
       "morning"
-     ]
+     ],
+     "marks": {
+      "404": {
+       "ja": [
+        "ひかり",
+        "霜",
+        "けた"
+       ],
+       "en": [
+        "sunlight",
+        "melt",
+        "frost"
+       ]
+      },
+      "406": {
+       "ja": [
+        "ひかり",
+        "霜",
+        "けつ"
+       ],
+       "en": [
+        "light",
+        "melt",
+        "frost"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4410,7 +7936,29 @@
      "hook_en": [
       "river",
       "shallow"
-     ]
+     ],
+     "marks": {
+      "407": {
+       "ja": [
+        "わたり川",
+        "せ"
+       ],
+       "en": [
+        "River of Crossing",
+        "shallows"
+       ]
+      },
+      "408": {
+       "ja": [
+        "みつせ川",
+        "わたら"
+       ],
+       "en": [
+        "cross",
+        "River of Three Shallows"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4453,7 +8001,27 @@
       "beloved",
       "cypress",
       "pillar"
-     ]
+     ],
+     "marks": {
+      "412": {
+       "ja": [
+        "なれき",
+        "まきのはしら"
+       ],
+       "en": [
+        "cypress pillar"
+       ]
+      },
+      "413": {
+       "ja": [
+        "なれき",
+        "まきの柱"
+       ],
+       "en": [
+        "cypress pillar"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4476,7 +8044,25 @@
      "hook_en": [
       "among",
       "water"
-     ]
+     ],
+     "marks": {
+      "414": {
+       "ja": [
+        "いし間の水"
+       ],
+       "en": [
+        "water among the stones"
+       ]
+      },
+      "415": {
+       "ja": [
+        "いはまの水"
+       ],
+       "en": [
+        "water among the rocks"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4507,7 +8093,29 @@
      "hook_gloss": "purple · dyed",
      "hook_en": [
       "purple"
-     ]
+     ],
+     "marks": {
+      "417": {
+       "ja": [
+        "むらさき",
+        "そめ"
+       ],
+       "en": [
+        "purple",
+        "dye"
+       ]
+      },
+      "418": {
+       "ja": [
+        "むらさき",
+        "そめ"
+       ],
+       "en": [
+        "purple",
+        "dyed"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4530,7 +8138,33 @@
      "hook_en": [
       "blossom",
       "scent"
-     ]
+     ],
+     "marks": {
+      "419": {
+       "ja": [
+        "梅のはな",
+        "かはかり",
+        "匂ひ"
+       ],
+       "en": [
+        "scent",
+        "plum blossom",
+        "this much"
+       ]
+      },
+      "420": {
+       "ja": [
+        "かはかり",
+        "はな",
+        "にほひ"
+       ],
+       "en": [
+        "this much",
+        "scent",
+        "blossoms"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4552,7 +8186,29 @@
      "hook_gloss": "to long for · rain / drops",
      "hook_en": [
       "long"
-     ]
+     ],
+     "marks": {
+      "421": {
+       "ja": [
+        "雨",
+        "しのふ"
+       ],
+       "en": [
+        "rain",
+        "long"
+       ]
+      },
+      "422": {
+       "ja": [
+        "しつく",
+        "しのは"
+       ],
+       "en": [
+        "drops",
+        "long"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4583,7 +8239,29 @@
      "hook_gloss": "egg / gosling · nest",
      "hook_en": [
       "nest"
-     ]
+     ],
+     "marks": {
+      "424": {
+       "ja": [
+        "す",
+        "かひ"
+       ],
+       "en": [
+        "egg",
+        "nest"
+       ]
+      },
+      "425": {
+       "ja": [
+        "すかくれ",
+        "かりのこ"
+       ],
+       "en": [
+        "nest",
+        "gosling"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4606,7 +8284,30 @@
      "hook_en": [
       "moor",
       "nowhere"
-     ]
+     ],
+     "marks": {
+      "426": {
+       "ja": [
+        "ふね",
+        "よるへなみ"
+       ],
+       "en": [
+        "nowhere",
+        "moor",
+        "boat"
+       ]
+      },
+      "427": {
+       "ja": [
+        "よるへなみ",
+        "舟"
+       ],
+       "en": [
+        "nowhere",
+        "moor"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4629,7 +8330,30 @@
      "hook_en": [
       "branch",
       "scent"
-     ]
+     ],
+     "marks": {
+      "428": {
+       "ja": [
+        "花の香",
+        "袖"
+       ],
+       "en": [
+        "flowers",
+        "scent",
+        "sleeves"
+       ]
+      },
+      "429": {
+       "ja": [
+        "花のえ",
+        "香"
+       ],
+       "en": [
+        "flowering branch",
+        "scent"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4656,7 +8380,25 @@
      "hook_gloss": "warbler",
      "hook_en": [
       "warbler"
-     ]
+     ],
+     "marks": {
+      "430": {
+       "ja": [
+        "うくひす"
+       ],
+       "en": [
+        "warbler"
+       ]
+      },
+      "432": {
+       "ja": [
+        "鴬"
+       ],
+       "en": [
+        "warbler"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -4667,7 +8409,29 @@
      "hook_gloss": "to blow (flute / wind)",
      "hook_en": [
       "blow"
-     ]
+     ],
+     "marks": {
+      "432": {
+       "ja": [
+        "ふき",
+        "笛"
+       ],
+       "en": [
+        "blowing",
+        "flute"
+       ]
+      },
+      "433": {
+       "ja": [
+        "風",
+        "ふき"
+       ],
+       "en": [
+        "blow",
+        "wind"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -4678,7 +8442,25 @@
      "hook_gloss": "roost",
      "hook_en": [
       "roosting"
-     ]
+     ],
+     "marks": {
+      "432": {
+       "ja": [
+        "ねくら"
+       ],
+       "en": [
+        "roosting branch"
+       ]
+      },
+      "434": {
+       "ja": [
+        "ねくら"
+       ],
+       "en": [
+        "roosting bird"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -4690,7 +8472,32 @@
      "hook_en": [
       "flower",
       "scent"
-     ]
+     ],
+     "marks": {
+      "431": {
+       "ja": [
+        "色も香も",
+        "うつる",
+        "花"
+       ],
+       "en": [
+        "house of flowers",
+        "colors",
+        "scent",
+        "rub off"
+       ]
+      },
+      "435": {
+       "ja": [
+        "花の香",
+        "うつし"
+       ],
+       "en": [
+        "flowers' scent",
+        "rubbed off"
+       ]
+      }
+     }
     }
    ],
    "merged_from": [
@@ -4717,7 +8524,26 @@
      "hook_en": [
       "forgetting",
       "world"
-     ]
+     ],
+     "marks": {
+      "437": {
+       "ja": [
+        "わすれ"
+       ],
+       "en": [
+        "not forgetting"
+       ]
+      },
+      "438": {
+       "ja": [
+        "忘",
+        "わする"
+       ],
+       "en": [
+        "forget"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4740,7 +8566,29 @@
      "hook_en": [
       "twilight",
       "wisteria"
-     ]
+     ],
+     "marks": {
+      "439": {
+       "ja": [
+        "藤",
+        "たそかれ"
+       ],
+       "en": [
+        "twilight",
+        "wisteria"
+       ]
+      },
+      "440": {
+       "ja": [
+        "ふち",
+        "たそかれ"
+       ],
+       "en": [
+        "wisteria",
+        "twilight"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4764,7 +8612,25 @@
      "hook_en": [
       "flower",
       "wisteria"
-     ]
+     ],
+     "marks": {
+      "441": {
+       "ja": [
+        "ふちのはな"
+       ],
+       "en": [
+        "wisteria flower"
+       ]
+      },
+      "443": {
+       "ja": [
+        "藤の花"
+       ],
+       "en": [
+        "wisteria flower"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4789,7 +8655,32 @@
       "mouth",
       "river",
       "shallow"
-     ]
+     ],
+     "marks": {
+      "444": {
+       "ja": [
+        "あさき",
+        "川くち",
+        "関"
+       ],
+       "en": [
+        "river mouth",
+        "shallow",
+        "barrier"
+       ]
+      },
+      "445": {
+       "ja": [
+        "せき",
+        "川くち",
+        "あさき"
+       ],
+       "en": [
+        "shallow river mouth",
+        "barrier"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4822,7 +8713,31 @@
       "hair",
       "plant",
       "wear"
-     ]
+     ],
+     "marks": {
+      "447": {
+       "ja": [
+        "かさし",
+        "かつ"
+       ],
+       "en": [
+        "wear",
+        "hair",
+        "Though I see it"
+       ]
+      },
+      "448": {
+       "ja": [
+        "かさし",
+        "かつたと"
+       ],
+       "en": [
+        "wear",
+        "hair",
+        "though you cannot tell it"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4845,7 +8760,32 @@
      "hook_en": [
       "chrysanthemum",
       "dew"
-     ]
+     ],
+     "marks": {
+      "449": {
+       "ja": [
+        "菊",
+        "露",
+        "色"
+       ],
+       "en": [
+        "chrysanthemum",
+        "dew"
+       ]
+      },
+      "450": {
+       "ja": [
+        "菊",
+        "色",
+        "露"
+       ],
+       "en": [
+        "chrysanthemum",
+        "dew",
+        "color"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4868,7 +8808,26 @@
      "hook_en": [
       "spring",
       "water"
-     ]
+     ],
+     "marks": {
+      "451": {
+       "ja": [
+        "まし水"
+       ],
+       "en": [
+        "spring water"
+       ]
+      },
+      "452": {
+       "ja": [
+        "いさらゐ",
+        "水"
+       ],
+       "en": [
+        "little spring water"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4890,7 +8849,27 @@
      "hook_gloss": "pine · little pine · roots",
      "hook_en": [
       "pine"
-     ]
+     ],
+     "marks": {
+      "453": {
+       "ja": [
+        "こ松"
+       ],
+       "en": [
+        "little pine"
+       ]
+      },
+      "454": {
+       "ja": [
+        "松",
+        "ねさし"
+       ],
+       "en": [
+        "pines",
+        "roots"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4912,7 +8891,25 @@
      "hook_gloss": "chrysanthemum",
      "hook_en": [
       "chrysanthemum"
-     ]
+     ],
+     "marks": {
+      "455": {
+       "ja": [
+        "菊"
+       ],
+       "en": [
+        "chrysanthemums"
+       ]
+      },
+      "456": {
+       "ja": [
+        "きく"
+       ],
+       "en": [
+        "chrysanthemum"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4935,7 +8932,25 @@
      "hook_en": [
       "autumn",
       "leave"
-     ]
+     ],
+     "marks": {
+      "457": {
+       "ja": [
+        "もみち"
+       ],
+       "en": [
+        "autumn leaves"
+       ]
+      },
+      "458": {
+       "ja": [
+        "もみち"
+       ],
+       "en": [
+        "autumn leaves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4959,7 +8974,30 @@
       "age",
       "comb",
       "hallowed"
-     ]
+     ],
+     "marks": {
+      "459": {
+       "ja": [
+        "をくし",
+        "神さひ"
+       ],
+       "en": [
+        "little comb",
+        "hallowed",
+        "age"
+       ]
+      },
+      "460": {
+       "ja": [
+        "をくし",
+        "神さふ"
+       ],
+       "en": [
+        "comb",
+        "hallowed"
+       ]
+      }
+     }
     }
    ]
   },
@@ -4984,7 +9022,33 @@
       "moor",
       "pine",
       "young"
-     ]
+     ],
+     "marks": {
+      "461": {
+       "ja": [
+        "わか",
+        "野へ",
+        "こ松"
+       ],
+       "en": [
+        "little pines",
+        "young",
+        "moor"
+       ]
+      },
+      "462": {
+       "ja": [
+        "小松",
+        "のへ",
+        "わか"
+       ],
+       "en": [
+        "little pines",
+        "young",
+        "moor"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5017,7 +9081,26 @@
      "hook_en": [
       "light",
       "snow"
-     ]
+     ],
+     "marks": {
+      "465": {
+       "ja": [
+        "あは雪"
+       ],
+       "en": [
+        "light snow"
+       ]
+      },
+      "466": {
+       "ja": [
+        "あは雪"
+       ],
+       "en": [
+        "light",
+        "snow"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5040,7 +9123,29 @@
      "hook_en": [
       "tether",
       "world"
-     ]
+     ],
+     "marks": {
+      "467": {
+       "ja": [
+        "そむき",
+        "ほたし"
+       ],
+       "en": [
+        "turned from",
+        "tether"
+       ]
+      },
+      "468": {
+       "ja": [
+        "そむく",
+        "ほたし"
+       ],
+       "en": [
+        "turn from",
+        "tether"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5064,7 +9169,29 @@
       "barrier",
       "long",
       "tear"
-     ]
+     ],
+     "marks": {
+      "469": {
+       "ja": [
+        "せき",
+        "涙"
+       ],
+       "en": [
+        "barrier",
+        "tears"
+       ]
+      },
+      "470": {
+       "ja": [
+        "なみた",
+        "せき"
+       ],
+       "en": [
+        "tears",
+        "barrier"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5088,7 +9215,31 @@
       "throw",
       "unrepentant",
       "wave"
-     ]
+     ],
+     "marks": {
+      "471": {
+       "ja": [
+        "こりすま",
+        "身もなけ"
+       ],
+       "en": [
+        "unrepentant",
+        "throw"
+       ]
+      },
+      "472": {
+       "ja": [
+        "身をなけ",
+        "ふち",
+        "こりすま"
+       ],
+       "en": [
+        "pool",
+        "throw",
+        "unrepentant"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5112,7 +9263,29 @@
       "change",
       "color",
       "green"
-     ]
+     ],
+     "marks": {
+      "473": {
+       "ja": [
+        "あを葉",
+        "うつろひ"
+       ],
+       "en": [
+        "green",
+        "changes color"
+       ]
+      },
+      "474": {
+       "ja": [
+        "あをは",
+        "いろ"
+       ],
+       "en": [
+        "green",
+        "color"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5137,7 +9310,27 @@
       "brine",
       "fisherwoman",
       "wave"
-     ]
+     ],
+     "marks": {
+      "475": {
+       "ja": [
+        "しほたるゝあま"
+       ],
+       "en": [
+        "fisherwoman",
+        "brine"
+       ]
+      },
+      "476": {
+       "ja": [
+        "しほたるゝ",
+        "あま"
+       ],
+       "en": [
+        "brine-wet fisherwoman"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5168,7 +9361,31 @@
      "hook_gloss": "roost · flowers · bird",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "479": {
+       "ja": [
+        "花",
+        "ねくら"
+       ],
+       "en": [
+        "flower",
+        "roost"
+       ]
+      },
+      "480": {
+       "ja": [
+        "ねくら",
+        "鳥",
+        "花"
+       ],
+       "en": [
+        "roosting",
+        "bird",
+        "flowers"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5191,7 +9408,28 @@
      "hook_en": [
       "cherry",
       "flower"
-     ]
+     ],
+     "marks": {
+      "481": {
+       "ja": [
+        "おら",
+        "花"
+       ],
+       "en": [
+        "pick",
+        "cherry",
+        "flower"
+       ]
+      },
+      "482": {
+       "ja": [
+        "さくら"
+       ],
+       "en": [
+        "cherry"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5224,7 +9462,25 @@
      "hook_en": [
       "know",
       "sumiyoshi"
-     ]
+     ],
+     "marks": {
+      "484": {
+       "ja": [
+        "住吉"
+       ],
+       "en": [
+        "Sumiyoshi"
+       ]
+      },
+      "485": {
+       "ja": [
+        "すみのえ"
+       ],
+       "en": [
+        "Sumiyoshi"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5236,7 +9492,32 @@
      "hook_en": [
       "god",
       "sumiyoshi"
-     ]
+     ],
+     "marks": {
+      "484": {
+       "ja": [
+        "住吉",
+        "神",
+        "松"
+       ],
+       "en": [
+        "pine",
+        "Sumiyoshi",
+        "gods"
+       ]
+      },
+      "486": {
+       "ja": [
+        "まつ",
+        "住吉",
+        "神"
+       ],
+       "en": [
+        "god",
+        "Sumiyoshi"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5247,7 +9528,25 @@
      "hook_gloss": "Sumiyoshi",
      "hook_en": [
       "sumiyoshi"
-     ]
+     ],
+     "marks": {
+      "485": {
+       "ja": [
+        "すみのえ"
+       ],
+       "en": [
+        "Sumiyoshi"
+       ]
+      },
+      "486": {
+       "ja": [
+        "住吉"
+       ],
+       "en": [
+        "Sumiyoshi"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5275,7 +9574,33 @@
       "late",
       "night",
       "sacred"
-     ]
+     ],
+     "marks": {
+      "487": {
+       "ja": [
+        "霜",
+        "神",
+        "ゆふ"
+       ],
+       "en": [
+        "frost",
+        "sacred cord",
+        "god"
+       ]
+      },
+      "488": {
+       "ja": [
+        "神",
+        "ゆふ",
+        "霜"
+       ],
+       "en": [
+        "Frost",
+        "sacred cords",
+        "god"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5289,7 +9614,33 @@
       "frost",
       "god",
       "sacred"
-     ]
+     ],
+     "marks": {
+      "487": {
+       "ja": [
+        "霜",
+        "神",
+        "ゆふ"
+       ],
+       "en": [
+        "frost",
+        "sacred cord",
+        "god"
+       ]
+      },
+      "489": {
+       "ja": [
+        "ゆふ",
+        "霜",
+        "神"
+       ],
+       "en": [
+        "frost",
+        "sacred cords",
+        "god"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5303,7 +9654,33 @@
       "frost",
       "god",
       "sacred"
-     ]
+     ],
+     "marks": {
+      "488": {
+       "ja": [
+        "神",
+        "ゆふ",
+        "霜"
+       ],
+       "en": [
+        "Frost",
+        "sacred cords",
+        "god"
+       ]
+      },
+      "489": {
+       "ja": [
+        "ゆふ",
+        "霜",
+        "神"
+       ],
+       "en": [
+        "frost",
+        "sacred cords",
+        "god"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5325,7 +9702,31 @@
      "hook_gloss": "dawn and dusk · sky · to vanish",
      "hook_en": [
       "sky"
-     ]
+     ],
+     "marks": {
+      "490": {
+       "ja": [
+        "空",
+        "あけくれ"
+       ],
+       "en": [
+        "sky",
+        "Day and night"
+       ]
+      },
+      "491": {
+       "ja": [
+        "あけくれ",
+        "空",
+        "きえ"
+       ],
+       "en": [
+        "sky",
+        "dawn and dusk",
+        "vanish"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5348,7 +9749,25 @@
      "hook_en": [
       "hair",
       "ornament"
-     ]
+     ],
+     "marks": {
+      "492": {
+       "ja": [
+        "かさし"
+       ],
+       "en": [
+        "hair ornament"
+       ]
+      },
+      "493": {
+       "ja": [
+        "かさし"
+       ],
+       "en": [
+        "hair ornament"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5380,7 +9799,28 @@
      "hook_en": [
       "leaf",
       "lotus"
-     ]
+     ],
+     "marks": {
+      "495": {
+       "ja": [
+        "はちすのつゆ"
+       ],
+       "en": [
+        "dew",
+        "lotus"
+       ]
+      },
+      "496": {
+       "ja": [
+        "はちす",
+        "つゆ"
+       ],
+       "en": [
+        "lotus",
+        "dewdrops"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5404,7 +9844,25 @@
       "cicada",
       "evening",
       "hear"
-     ]
+     ],
+     "marks": {
+      "497": {
+       "ja": [
+        "ひくらし"
+       ],
+       "en": [
+        "evening cicada"
+       ]
+      },
+      "498": {
+       "ja": [
+        "ひくらし"
+       ],
+       "en": [
+        "evening cicada"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5426,7 +9884,29 @@
      "hook_gloss": "nun (also \"fisher\") · Suma / Akashi Bay",
      "hook_en": [
       "nun"
-     ]
+     ],
+     "marks": {
+      "499": {
+       "ja": [
+        "あま",
+        "すまの浦"
+       ],
+       "en": [
+        "nun",
+        "Suma"
+       ]
+      },
+      "500": {
+       "ja": [
+        "あま",
+        "あかしのうら"
+       ],
+       "en": [
+        "nun",
+        "Akashi Bay"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5450,7 +9930,25 @@
      "hook_en": [
       "smoke",
       "tangled"
-     ]
+     ],
+     "marks": {
+      "501": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      },
+      "502": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5461,7 +9959,25 @@
      "hook_gloss": "smoke",
      "hook_en": [
       "smoke"
-     ]
+     ],
+     "marks": {
+      "501": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      },
+      "503": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5472,7 +9988,25 @@
      "hook_gloss": "smoke",
      "hook_en": [
       "smoke"
-     ]
+     ],
+     "marks": {
+      "502": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      },
+      "503": {
+       "ja": [
+        "けふり"
+       ],
+       "en": [
+        "smoke"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5515,7 +10049,26 @@
      "hook_en": [
       "mist",
       "wear"
-     ]
+     ],
+     "marks": {
+      "507": {
+       "ja": [
+        "かすみのころも"
+       ],
+       "en": [
+        "robe",
+        "mist"
+       ]
+      },
+      "508": {
+       "ja": [
+        "かすみ"
+       ],
+       "en": [
+        "mist"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5529,7 +10082,27 @@
       "robe",
       "spring",
       "wear"
-     ]
+     ],
+     "marks": {
+      "507": {
+       "ja": [
+        "かすみのころも"
+       ],
+       "en": [
+        "robe",
+        "mist"
+       ]
+      },
+      "509": {
+       "ja": [
+        "かすみのころも"
+       ],
+       "en": [
+        "robe",
+        "mist"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5541,7 +10114,29 @@
      "hook_en": [
       "mist",
       "wear"
-     ]
+     ],
+     "marks": {
+      "508": {
+       "ja": [
+        "かすみ",
+        "きたれ"
+       ],
+       "en": [
+        "wear",
+        "mist"
+       ]
+      },
+      "509": {
+       "ja": [
+        "かすみ",
+        "きよ"
+       ],
+       "en": [
+        "wear",
+        "mist"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5566,7 +10161,31 @@
       "god",
       "grow",
       "leave"
-     ]
+     ],
+     "marks": {
+      "510": {
+       "ja": [
+        "ならし",
+        "ならさ",
+        "はもりの神"
+       ],
+       "en": [
+        "grow close",
+        "grown close",
+        "god who guards the leaves"
+       ]
+      },
+      "511": {
+       "ja": [
+        "はもりの神",
+        "ならす"
+       ],
+       "en": [
+        "god guarding the leaves",
+        "grow close"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5591,7 +10210,31 @@
       "path",
       "place",
       "world"
-     ]
+     ],
+     "marks": {
+      "512": {
+       "ja": [
+        "いりなむみち",
+        "ところ"
+       ],
+       "en": [
+        "path we enter",
+        "place"
+       ]
+      },
+      "513": {
+       "ja": [
+        "ところ",
+        "そむく山ち",
+        "いれ"
+       ],
+       "en": [
+        "place",
+        "enters",
+        "mountain path of renunciation"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5623,7 +10266,27 @@
      "hook_en": [
       "koto",
       "word"
-     ]
+     ],
+     "marks": {
+      "515": {
+       "ja": [
+        "こと"
+       ],
+       "en": [
+        "words",
+        "koto"
+       ]
+      },
+      "516": {
+       "ja": [
+        "こと"
+       ],
+       "en": [
+        "koto",
+        "words"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5645,7 +10308,29 @@
      "hook_gloss": "unchanged · voice / sound",
      "hook_en": [
       "unchanged"
-     ]
+     ],
+     "marks": {
+      "517": {
+       "ja": [
+        "かはらぬ",
+        "こゑ"
+       ],
+       "en": [
+        "voices",
+        "unchanged"
+       ]
+      },
+      "518": {
+       "ja": [
+        "かはらぬ",
+        "ねこそ"
+       ],
+       "en": [
+        "unchanged",
+        "sound"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5676,7 +10361,28 @@
      "hook_gloss": "lotus · vow",
      "hook_en": [
       "lotus"
-     ]
+     ],
+     "marks": {
+      "520": {
+       "ja": [
+        "はちす",
+        "契"
+       ],
+       "en": [
+        "lotus"
+       ]
+      },
+      "521": {
+       "ja": [
+        "はちす",
+        "ちきり"
+       ],
+       "en": [
+        "vow",
+        "lotus"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5700,7 +10406,25 @@
       "bell",
       "cricket",
       "voice"
-     ]
+     ],
+     "marks": {
+      "522": {
+       "ja": [
+        "すゝむし"
+       ],
+       "en": [
+        "bell cricket"
+       ]
+      },
+      "523": {
+       "ja": [
+        "すゝむし"
+       ],
+       "en": [
+        "bell cricket"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5724,7 +10448,33 @@
       "autumn",
       "cloud",
       "moon"
-     ]
+     ],
+     "marks": {
+      "524": {
+       "ja": [
+        "雲",
+        "秋",
+        "月"
+       ],
+       "en": [
+        "clouds",
+        "autumn",
+        "moon"
+       ]
+      },
+      "525": {
+       "ja": [
+        "月",
+        "雲",
+        "秋"
+       ],
+       "en": [
+        "moon",
+        "cloud",
+        "autumn"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5751,7 +10501,27 @@
      "hook_en": [
       "mist",
       "sky"
-     ]
+     ],
+     "marks": {
+      "526": {
+       "ja": [
+        "きり",
+        "たち"
+       ],
+       "en": [
+        "mist",
+        "set out"
+       ]
+      },
+      "527": {
+       "ja": [
+        "たつきり"
+       ],
+       "en": [
+        "mist rising"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5762,7 +10532,25 @@
      "hook_gloss": "mist",
      "hook_en": [
       "mist"
-     ]
+     ],
+     "marks": {
+      "526": {
+       "ja": [
+        "きり"
+       ],
+       "en": [
+        "mist"
+       ]
+      },
+      "530": {
+       "ja": [
+        "きり"
+       ],
+       "en": [
+        "mist"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5774,7 +10562,25 @@
      "hook_en": [
       "mist",
       "rising"
-     ]
+     ],
+     "marks": {
+      "527": {
+       "ja": [
+        "きり"
+       ],
+       "en": [
+        "mist"
+       ]
+      },
+      "530": {
+       "ja": [
+        "きり"
+       ],
+       "en": [
+        "mist"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5786,7 +10592,32 @@
      "hook_en": [
       "name",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "528": {
+       "ja": [
+        "ぬれ",
+        "袖",
+        "なをくたす"
+       ],
+       "en": [
+        "soaked",
+        "sleeves",
+        "rot my name"
+       ]
+      },
+      "529": {
+       "ja": [
+        "ぬれきぬ",
+        "くちにし袖",
+        "なや"
+       ],
+       "en": [
+        "wet robe",
+        "name of rotted sleeves"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5799,7 +10630,26 @@
       "put",
       "robe",
       "wet"
-     ]
+     ],
+     "marks": {
+      "529": {
+       "ja": [
+        "ぬれきぬ"
+       ],
+       "en": [
+        "wet robe",
+        "false rumor"
+       ]
+      },
+      "531": {
+       "ja": [
+        "ぬれきぬ"
+       ],
+       "en": [
+        "wet robe"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -5811,7 +10661,29 @@
      "hook_en": [
       "dew",
       "push"
-     ]
+     ],
+     "marks": {
+      "530": {
+       "ja": [
+        "露",
+        "わけ"
+       ],
+       "en": [
+        "dew",
+        "push"
+       ]
+      },
+      "531": {
+       "ja": [
+        "わけ",
+        "露"
+       ],
+       "en": [
+        "dew",
+        "push"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5851,7 +10723,29 @@
      "hook_gloss": "borrowed lodging / brief sleep · moor",
      "hook_en": [
       "moor"
-     ]
+     ],
+     "marks": {
+      "534": {
+       "ja": [
+        "のへ",
+        "やとをかり"
+       ],
+       "en": [
+        "moor",
+        "lodging"
+       ]
+      },
+      "535": {
+       "ja": [
+        "のゝ",
+        "かりね"
+       ],
+       "en": [
+        "moor",
+        "brief sleep"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5883,7 +10777,30 @@
      "hook_gloss": "deer (also \"so\") · voice / cry",
      "hook_en": [
       "deer"
-     ]
+     ],
+     "marks": {
+      "538": {
+       "ja": [
+        "しか",
+        "こゑ"
+       ],
+       "en": [
+        "deer",
+        "voice"
+       ]
+      },
+      "539": {
+       "ja": [
+        "しか",
+        "なくね",
+        "ねを"
+       ],
+       "en": [
+        "cries",
+        "deer's calling"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5961,7 +10878,33 @@
       "fisher",
       "matsushima",
       "robe"
-     ]
+     ],
+     "marks": {
+      "546": {
+       "ja": [
+        "松しまの",
+        "あま",
+        "ころも"
+       ],
+       "en": [
+        "robes",
+        "fisher",
+        "Matsushima"
+       ]
+      },
+      "547": {
+       "ja": [
+        "まつしまの",
+        "あま",
+        "ぬれきぬ"
+       ],
+       "en": [
+        "wet robe",
+        "fisher",
+        "Matsushima"
+       ]
+      }
+     }
     }
    ]
   },
@@ -5983,7 +10926,28 @@
      "hook_gloss": "resentful / wretched · to hear",
      "hook_en": [
       "hear"
-     ]
+     ],
+     "marks": {
+      "548": {
+       "ja": [
+        "うらめし",
+        "きく"
+       ],
+       "en": [
+        "hear"
+       ]
+      },
+      "549": {
+       "ja": [
+        "うし",
+        "きく"
+       ],
+       "en": [
+        "hear",
+        "wretched"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6006,7 +10970,30 @@
      "hook_en": [
       "sorrow",
       "world"
-     ]
+     ],
+     "marks": {
+      "550": {
+       "ja": [
+        "世のうさ",
+        "み"
+       ],
+       "en": [
+        "world's sorrow",
+        "myself"
+       ]
+      },
+      "551": {
+       "ja": [
+        "よの",
+        "うき",
+        "みに"
+       ],
+       "en": [
+        "world's sorrow",
+        "my own"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6028,7 +11015,25 @@
      "hook_gloss": "firewood",
      "hook_en": [
       "firewood"
-     ]
+     ],
+     "marks": {
+      "552": {
+       "ja": [
+        "たきゝ"
+       ],
+       "en": [
+        "firewood"
+       ]
+      },
+      "553": {
+       "ja": [
+        "たきゝ"
+       ],
+       "en": [
+        "firewood"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6052,7 +11057,36 @@
       "bond",
       "law",
       "rite"
-     ]
+     ],
+     "marks": {
+      "554": {
+       "ja": [
+        "たえ",
+        "みのり",
+        "むすふ",
+        "契"
+       ],
+       "en": [
+        "rite must end",
+        "Law",
+        "tie",
+        "bond"
+       ]
+      },
+      "555": {
+       "ja": [
+        "むすひ",
+        "ちきり",
+        "たえ",
+        "みのり"
+       ],
+       "en": [
+        "bond we tied",
+        "break",
+        "Law"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6075,7 +11109,27 @@
      "hook_gloss": "dew · wind",
      "hook_en": [
       "dew"
-     ]
+     ],
+     "marks": {
+      "556": {
+       "ja": [
+        "風",
+        "露"
+       ],
+       "en": [
+        "dew",
+        "wind"
+       ]
+      },
+      "557": {
+       "ja": [
+        "露"
+       ],
+       "en": [
+        "dew"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6087,7 +11141,29 @@
      "hook_en": [
       "dew",
       "wind"
-     ]
+     ],
+     "marks": {
+      "556": {
+       "ja": [
+        "風",
+        "露"
+       ],
+       "en": [
+        "dew",
+        "wind"
+       ]
+      },
+      "558": {
+       "ja": [
+        "風",
+        "露"
+       ],
+       "en": [
+        "dew",
+        "wind"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6099,7 +11175,27 @@
      "hook_en": [
       "dew",
       "world"
-     ]
+     ],
+     "marks": {
+      "557": {
+       "ja": [
+        "露のよ"
+       ],
+       "en": [
+        "world",
+        "dew"
+       ]
+      },
+      "558": {
+       "ja": [
+        "露のよ"
+       ],
+       "en": [
+        "world",
+        "dew"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6133,7 +11229,33 @@
       "dew",
       "feel",
       "old"
-     ]
+     ],
+     "marks": {
+      "560": {
+       "ja": [
+        "いにしへ",
+        "秋",
+        "露"
+       ],
+       "en": [
+        "autumn",
+        "old",
+        "dew"
+       ]
+      },
+      "561": {
+       "ja": [
+        "露",
+        "むかし",
+        "秋"
+       ],
+       "en": [
+        "dew",
+        "old",
+        "autumn"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6165,7 +11287,31 @@
      "hook_gloss": "to search / to seek · flowers · have come",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "564": {
+       "ja": [
+        "花",
+        "たつねきつ"
+       ],
+       "en": [
+        "flowers",
+        "come searching"
+       ]
+      },
+      "565": {
+       "ja": [
+        "とめ",
+        "きつ",
+        "花"
+       ],
+       "en": [
+        "Following",
+        "came",
+        "flowers"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6208,7 +11354,26 @@
       "geese",
       "passing",
       "wild"
-     ]
+     ],
+     "marks": {
+      "569": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese",
+        "passing"
+       ]
+      },
+      "570": {
+       "ja": [
+        "かり"
+       ],
+       "en": [
+        "wild geese passing"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6231,7 +11396,32 @@
      "hook_en": [
       "robe",
       "today"
-     ]
+     ],
+     "marks": {
+      "571": {
+       "ja": [
+        "衣",
+        "たちかへ",
+        "けふ"
+       ],
+       "en": [
+        "Today",
+        "changing",
+        "robes"
+       ]
+      },
+      "572": {
+       "ja": [
+        "衣",
+        "かはる",
+        "けふ"
+       ],
+       "en": [
+        "today",
+        "robes change"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6263,7 +11453,25 @@
      "hook_gloss": "cuckoo",
      "hook_en": [
       "cuckoo"
-     ]
+     ],
+     "marks": {
+      "575": {
+       "ja": [
+        "ほとゝきす"
+       ],
+       "en": [
+        "cuckoo"
+       ]
+      },
+      "576": {
+       "ja": [
+        "ほとゝきす"
+       ],
+       "en": [
+        "Cuckoo"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6305,7 +11513,29 @@
      "hook_en": [
       "end",
       "tear"
-     ]
+     ],
+     "marks": {
+      "580": {
+       "ja": [
+        "こふる",
+        "涙"
+       ],
+       "en": [
+        "tears",
+        "longing"
+       ]
+      },
+      "581": {
+       "ja": [
+        "こふる",
+        "涙"
+       ],
+       "en": [
+        "long for her",
+        "tears"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6365,7 +11595,33 @@
      "hook_en": [
       "snow",
       "spring"
-     ]
+     ],
+     "marks": {
+      "587": {
+       "ja": [
+        "春",
+        "雪",
+        "梅"
+       ],
+       "en": [
+        "spring",
+        "plum",
+        "snow"
+       ]
+      },
+      "588": {
+       "ja": [
+        "春",
+        "花",
+        "雪"
+       ],
+       "en": [
+        "flowers",
+        "springs",
+        "snow"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6408,7 +11664,30 @@
      "hook_en": [
       "scent",
       "wind"
-     ]
+     ],
+     "marks": {
+      "591": {
+       "ja": [
+        "風",
+        "にほは"
+       ],
+       "en": [
+        "scent",
+        "wind"
+       ]
+      },
+      "592": {
+       "ja": [
+        "花のか",
+        "かせ"
+       ],
+       "en": [
+        "flowers",
+        "scent",
+        "wind"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6420,7 +11699,25 @@
      "hook_en": [
       "scent",
       "fragrant"
-     ]
+     ],
+     "marks": {
+      "591": {
+       "ja": [
+        "にほは"
+       ],
+       "en": [
+        "scent"
+       ]
+      },
+      "593": {
+       "ja": [
+        "にほへ"
+       ],
+       "en": [
+        "fragrant"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6431,7 +11728,26 @@
      "hook_gloss": "to send its scent",
      "hook_en": [
       "scent"
-     ]
+     ],
+     "marks": {
+      "591": {
+       "ja": [
+        "にほはす"
+       ],
+       "en": [
+        "scent"
+       ]
+      },
+      "594": {
+       "ja": [
+        "にほはす"
+       ],
+       "en": [
+        "scent",
+        "sends"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6443,7 +11759,27 @@
      "hook_en": [
       "flower",
       "scent"
-     ]
+     ],
+     "marks": {
+      "592": {
+       "ja": [
+        "花のか"
+       ],
+       "en": [
+        "flowers",
+        "scent"
+       ]
+      },
+      "594": {
+       "ja": [
+        "花のか"
+       ],
+       "en": [
+        "flowers",
+        "scent"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6454,7 +11790,25 @@
      "hook_gloss": "fragrant",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "593": {
+       "ja": [
+        "にほへ"
+       ],
+       "en": [
+        "fragrant"
+       ]
+      },
+      "594": {
+       "ja": [
+        "にほは"
+       ],
+       "en": [
+        "sends"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6478,7 +11832,25 @@
       "blossom",
       "first",
       "plum"
-     ]
+     ],
+     "marks": {
+      "595": {
+       "ja": [
+        "梅のはつ花"
+       ],
+       "en": [
+        "first plum blossom"
+       ]
+      },
+      "596": {
+       "ja": [
+        "梅のはつ花"
+       ],
+       "en": [
+        "first plum blossom"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6502,7 +11874,29 @@
      "hook_gloss": "to turn one's heart to the flowers / to change",
      "hook_en": [
       "heart"
-     ]
+     ],
+     "marks": {
+      "597": {
+       "ja": [
+        "花に心を",
+        "うつす"
+       ],
+       "en": [
+        "hearts",
+        "flowers"
+       ]
+      },
+      "598": {
+       "ja": [
+        "花",
+        "うつり"
+       ],
+       "en": [
+        "plum blossom",
+        "turn its heart"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6515,7 +11909,29 @@
       "flower",
       "lost",
       "spring"
-     ]
+     ],
+     "marks": {
+      "597": {
+       "ja": [
+        "花",
+        "まとふ"
+       ],
+       "en": [
+        "flowers",
+        "lost"
+       ]
+      },
+      "611": {
+       "ja": [
+        "花",
+        "まとは"
+       ],
+       "en": [
+        "flowers",
+        "lost"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6527,7 +11943,29 @@
      "hook_en": [
       "flower",
       "heart"
-     ]
+     ],
+     "marks": {
+      "597": {
+       "ja": [
+        "花に心を",
+        "うつす"
+       ],
+       "en": [
+        "hearts",
+        "flowers"
+       ]
+      },
+      "612": {
+       "ja": [
+        "花に心を",
+        "うつし"
+       ],
+       "en": [
+        "heart",
+        "flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6538,7 +11976,25 @@
      "hook_gloss": "to change / to turn",
      "hook_en": [
       "heart"
-     ]
+     ],
+     "marks": {
+      "598": {
+       "ja": [
+        "うつり"
+       ],
+       "en": [
+        "turn"
+       ]
+      },
+      "612": {
+       "ja": [
+        "うつし"
+       ],
+       "en": [
+        "turned"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6551,7 +12007,29 @@
       "flower",
       "gazing",
       "today"
-     ]
+     ],
+     "marks": {
+      "611": {
+       "ja": [
+        "花",
+        "けふ"
+       ],
+       "en": [
+        "flowers",
+        "today"
+       ]
+      },
+      "612": {
+       "ja": [
+        "けふ",
+        "花"
+       ],
+       "en": [
+        "Today",
+        "flowers"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6577,7 +12055,29 @@
       "bamboo",
       "phrase",
       "river"
-     ]
+     ],
+     "marks": {
+      "599": {
+       "ja": [
+        "竹かは",
+        "ふし"
+       ],
+       "en": [
+        "phrase",
+        "Bamboo River"
+       ]
+      },
+      "600": {
+       "ja": [
+        "竹河",
+        "ふし"
+       ],
+       "en": [
+        "Bamboo River",
+        "phrase"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6590,7 +12090,29 @@
       "bamboo",
       "phrase",
       "river"
-     ]
+     ],
+     "marks": {
+      "599": {
+       "ja": [
+        "竹かは",
+        "ふし"
+       ],
+       "en": [
+        "phrase",
+        "Bamboo River"
+       ]
+      },
+      "617": {
+       "ja": [
+        "竹かは",
+        "ふし"
+       ],
+       "en": [
+        "Bamboo River",
+        "phrase"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6602,7 +12124,25 @@
      "hook_en": [
       "bamboo",
       "river"
-     ]
+     ],
+     "marks": {
+      "599": {
+       "ja": [
+        "竹かは"
+       ],
+       "en": [
+        "Bamboo River"
+       ]
+      },
+      "618": {
+       "ja": [
+        "竹かは"
+       ],
+       "en": [
+        "Bamboo River"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6616,7 +12156,29 @@
       "night",
       "phrase",
       "river"
-     ]
+     ],
+     "marks": {
+      "600": {
+       "ja": [
+        "竹河",
+        "ふし"
+       ],
+       "en": [
+        "Bamboo River",
+        "phrase"
+       ]
+      },
+      "617": {
+       "ja": [
+        "竹かは",
+        "ふし"
+       ],
+       "en": [
+        "Bamboo River",
+        "phrase"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6628,7 +12190,25 @@
      "hook_en": [
       "bamboo",
       "river"
-     ]
+     ],
+     "marks": {
+      "600": {
+       "ja": [
+        "竹河"
+       ],
+       "en": [
+        "Bamboo River"
+       ]
+      },
+      "618": {
+       "ja": [
+        "竹かは"
+       ],
+       "en": [
+        "Bamboo River"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6640,7 +12220,25 @@
      "hook_en": [
       "bamboo",
       "river"
-     ]
+     ],
+     "marks": {
+      "617": {
+       "ja": [
+        "竹かは"
+       ],
+       "en": [
+        "Bamboo River"
+       ]
+      },
+      "618": {
+       "ja": [
+        "竹かは"
+       ],
+       "en": [
+        "Bamboo River"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6666,7 +12264,31 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "601": {
+       "ja": [
+        "桜",
+        "風",
+        "花"
+       ],
+       "en": [
+        "cherry",
+        "wind",
+        "flowers"
+       ]
+      },
+      "602": {
+       "ja": [
+        "ちり",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6678,7 +12300,33 @@
      "hook_en": [
       "flower",
       "wind"
-     ]
+     ],
+     "marks": {
+      "601": {
+       "ja": [
+        "桜",
+        "風",
+        "花"
+       ],
+       "en": [
+        "cherry",
+        "wind",
+        "flowers"
+       ]
+      },
+      "603": {
+       "ja": [
+        "風",
+        "ちる",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall",
+        "wind"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6689,7 +12337,31 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "601": {
+       "ja": [
+        "桜",
+        "風",
+        "花"
+       ],
+       "en": [
+        "cherry",
+        "wind",
+        "flowers"
+       ]
+      },
+      "604": {
+       "ja": [
+        "花",
+        "おつる"
+       ],
+       "en": [
+        "Flowers",
+        "falling"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6702,7 +12374,33 @@
       "cherry",
       "flower",
       "wind"
-     ]
+     ],
+     "marks": {
+      "601": {
+       "ja": [
+        "桜",
+        "風",
+        "花"
+       ],
+       "en": [
+        "cherry",
+        "wind",
+        "flowers"
+       ]
+      },
+      "605": {
+       "ja": [
+        "風",
+        "ちれ",
+        "さくら花"
+       ],
+       "en": [
+        "wind",
+        "scatters",
+        "cherry flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6714,7 +12412,31 @@
      "hook_en": [
       "cherry",
       "flower"
-     ]
+     ],
+     "marks": {
+      "601": {
+       "ja": [
+        "桜",
+        "風",
+        "花"
+       ],
+       "en": [
+        "cherry",
+        "wind",
+        "flowers"
+       ]
+      },
+      "606": {
+       "ja": [
+        "桜花",
+        "ちら"
+       ],
+       "en": [
+        "cherry flowers",
+        "scattered"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6726,7 +12448,31 @@
      "hook_en": [
       "fall",
       "flower"
-     ]
+     ],
+     "marks": {
+      "602": {
+       "ja": [
+        "ちり",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall"
+       ]
+      },
+      "603": {
+       "ja": [
+        "風",
+        "ちる",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall",
+        "wind"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6737,7 +12483,29 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "602": {
+       "ja": [
+        "ちり",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall"
+       ]
+      },
+      "604": {
+       "ja": [
+        "花",
+        "おつる"
+       ],
+       "en": [
+        "Flowers",
+        "falling"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6748,7 +12516,31 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "602": {
+       "ja": [
+        "ちり",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall"
+       ]
+      },
+      "605": {
+       "ja": [
+        "風",
+        "ちれ",
+        "さくら花"
+       ],
+       "en": [
+        "wind",
+        "scatters",
+        "cherry flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6759,7 +12551,29 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "602": {
+       "ja": [
+        "ちり",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall"
+       ]
+      },
+      "606": {
+       "ja": [
+        "桜花",
+        "ちら"
+       ],
+       "en": [
+        "cherry flowers",
+        "scattered"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6770,7 +12584,31 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "603": {
+       "ja": [
+        "風",
+        "ちる",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall",
+        "wind"
+       ]
+      },
+      "604": {
+       "ja": [
+        "花",
+        "おつる"
+       ],
+       "en": [
+        "Flowers",
+        "falling"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6782,7 +12620,33 @@
      "hook_en": [
       "flower",
       "wind"
-     ]
+     ],
+     "marks": {
+      "603": {
+       "ja": [
+        "風",
+        "ちる",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall",
+        "wind"
+       ]
+      },
+      "605": {
+       "ja": [
+        "風",
+        "ちれ",
+        "さくら花"
+       ],
+       "en": [
+        "wind",
+        "scatters",
+        "cherry flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6793,7 +12657,31 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "603": {
+       "ja": [
+        "風",
+        "ちる",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "fall",
+        "wind"
+       ]
+      },
+      "606": {
+       "ja": [
+        "桜花",
+        "ちら"
+       ],
+       "en": [
+        "cherry flowers",
+        "scattered"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6804,7 +12692,31 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "604": {
+       "ja": [
+        "花",
+        "おつる"
+       ],
+       "en": [
+        "Flowers",
+        "falling"
+       ]
+      },
+      "605": {
+       "ja": [
+        "風",
+        "ちれ",
+        "さくら花"
+       ],
+       "en": [
+        "wind",
+        "scatters",
+        "cherry flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6815,7 +12727,29 @@
      "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
-     ]
+     ],
+     "marks": {
+      "604": {
+       "ja": [
+        "花",
+        "おつる"
+       ],
+       "en": [
+        "Flowers",
+        "falling"
+       ]
+      },
+      "606": {
+       "ja": [
+        "桜花",
+        "ちら"
+       ],
+       "en": [
+        "cherry flowers",
+        "scattered"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6827,7 +12761,31 @@
      "hook_en": [
       "cherry",
       "flower"
-     ]
+     ],
+     "marks": {
+      "605": {
+       "ja": [
+        "風",
+        "ちれ",
+        "さくら花"
+       ],
+       "en": [
+        "wind",
+        "scatters",
+        "cherry flowers"
+       ]
+      },
+      "606": {
+       "ja": [
+        "桜花",
+        "ちら"
+       ],
+       "en": [
+        "cherry flowers",
+        "scattered"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6859,7 +12817,30 @@
      "hook_gloss": "winning and losing · heart",
      "hook_en": [
       "heart"
-     ]
+     ],
+     "marks": {
+      "608": {
+       "ja": [
+        "まけ",
+        "心"
+       ],
+       "en": [
+        "heart",
+        "lose"
+       ]
+      },
+      "609": {
+       "ja": [
+        "かちまけ",
+        "心"
+       ],
+       "en": [
+        "heart",
+        "winning",
+        "losing"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6870,7 +12851,25 @@
      "hook_gloss": "to leave it to",
      "hook_en": [
       "leave"
-     ]
+     ],
+     "marks": {
+      "609": {
+       "ja": [
+        "まかする"
+       ],
+       "en": [
+        "leave"
+       ]
+      },
+      "610": {
+       "ja": [
+        "まかする"
+       ],
+       "en": [
+        "leaves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6894,7 +12893,29 @@
       "single",
       "word",
       "world"
-     ]
+     ],
+     "marks": {
+      "613": {
+       "ja": [
+        "世",
+        "ひとこと"
+       ],
+       "en": [
+        "single word",
+        "world"
+       ]
+      },
+      "614": {
+       "ja": [
+        "世",
+        "ひとこと"
+       ],
+       "en": [
+        "world",
+        "single word"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6918,7 +12939,33 @@
       "color",
       "flower",
       "wisteria"
-     ]
+     ],
+     "marks": {
+      "615": {
+       "ja": [
+        "かく",
+        "藤の花",
+        "色"
+       ],
+       "en": [
+        "wisteria flowers",
+        "color",
+        "hold in my hand"
+       ]
+      },
+      "616": {
+       "ja": [
+        "色",
+        "藤の花",
+        "かゝ"
+       ],
+       "en": [
+        "colors",
+        "wisteria flower",
+        "hang"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6941,7 +12988,25 @@
      "hook_gloss": "waterbird",
      "hook_en": [
       "waterbird"
-     ]
+     ],
+     "marks": {
+      "619": {
+       "ja": [
+        "水とり"
+       ],
+       "en": [
+        "waterbird"
+       ]
+      },
+      "620": {
+       "ja": [
+        "水とり"
+       ],
+       "en": [
+        "waterbird"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -6952,7 +13017,26 @@
      "hook_gloss": "nest · to leave the nest",
      "hook_en": [
       "nest"
-     ]
+     ],
+     "marks": {
+      "620": {
+       "ja": [
+        "すたち"
+       ],
+       "en": [
+        "leave",
+        "nest"
+       ]
+      },
+      "621": {
+       "ja": [
+        "すもり"
+       ],
+       "en": [
+        "nest"
+       ]
+      }
+     }
     }
    ]
   },
@@ -6985,7 +13069,32 @@
       "heart",
       "mountain",
       "world"
-     ]
+     ],
+     "marks": {
+      "623": {
+       "ja": [
+        "世をいとふ",
+        "心",
+        "山"
+       ],
+       "en": [
+        "heart weary",
+        "world",
+        "mountains"
+       ]
+      },
+      "624": {
+       "ja": [
+        "心",
+        "世をうち山"
+       ],
+       "en": [
+        "heart",
+        "world",
+        "mountain of Uji"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7016,7 +13125,26 @@
      "hook_gloss": "mist · to divide",
      "hook_en": [
       "mist"
-     ]
+     ],
+     "marks": {
+      "626": {
+       "ja": [
+        "霧"
+       ],
+       "en": [
+        "mist"
+       ]
+      },
+      "627": {
+       "ja": [
+        "きり",
+        "へたつ"
+       ],
+       "en": [
+        "mist"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7039,7 +13167,33 @@
      "hook_en": [
       "drop",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "628": {
+       "ja": [
+        "さす",
+        "しつく",
+        "袖"
+       ],
+       "en": [
+        "pole",
+        "drops",
+        "sleeves"
+       ]
+      },
+      "629": {
+       "ja": [
+        "さし",
+        "しつく",
+        "袖"
+       ],
+       "en": [
+        "Pushing",
+        "drops",
+        "sleeves"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7073,7 +13227,37 @@
       "blowing",
       "wave",
       "wind"
-     ]
+     ],
+     "marks": {
+      "632": {
+       "ja": [
+        "ふき",
+        "へたて",
+        "をち",
+        "浪"
+       ],
+       "en": [
+        "blowing",
+        "waves",
+        "across the distance",
+        "keep us apart"
+       ]
+      },
+      "633": {
+       "ja": [
+        "をち",
+        "なみ",
+        "へたつ",
+        "ふき"
+       ],
+       "en": [
+        "waves",
+        "separate",
+        "shores",
+        "blowing"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7097,7 +13281,25 @@
      "hook_gloss": "hair ornament",
      "hook_en": [
       "hair"
-     ]
+     ],
+     "marks": {
+      "634": {
+       "ja": [
+        "かさし"
+       ],
+       "en": [
+        "hair"
+       ]
+      },
+      "635": {
+       "ja": [
+        "かさし"
+       ],
+       "en": [
+        "hair"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7109,7 +13311,29 @@
      "hook_en": [
       "cherry",
       "hair"
-     ]
+     ],
+     "marks": {
+      "634": {
+       "ja": [
+        "さくら",
+        "かさし"
+       ],
+       "en": [
+        "cherries",
+        "hair"
+       ]
+      },
+      "651": {
+       "ja": [
+        "さくら",
+        "かさゝ"
+       ],
+       "en": [
+        "hair",
+        "cherry"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7121,7 +13345,33 @@
      "hook_en": [
       "cherry",
       "search"
-     ]
+     ],
+     "marks": {
+      "634": {
+       "ja": [
+        "さくら",
+        "たつね",
+        "おり"
+       ],
+       "en": [
+        "search",
+        "cherries",
+        "picked"
+       ]
+      },
+      "652": {
+       "ja": [
+        "たつね",
+        "おら",
+        "桜"
+       ],
+       "en": [
+        "search",
+        "pick",
+        "cherry"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7134,7 +13384,28 @@
       "hair",
       "pick",
       "spring"
-     ]
+     ],
+     "marks": {
+      "635": {
+       "ja": [
+        "かさしおる"
+       ],
+       "en": [
+        "pick",
+        "hair"
+       ]
+      },
+      "651": {
+       "ja": [
+        "おり",
+        "かさゝ"
+       ],
+       "en": [
+        "pick",
+        "hair"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7145,7 +13416,27 @@
      "hook_gloss": "to pick · cherry",
      "hook_en": [
       "pick"
-     ]
+     ],
+     "marks": {
+      "635": {
+       "ja": [
+        "おる"
+       ],
+       "en": [
+        "pick"
+       ]
+      },
+      "652": {
+       "ja": [
+        "おら",
+        "桜"
+       ],
+       "en": [
+        "pick",
+        "cherry"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7159,7 +13450,31 @@
       "house",
       "mist",
       "pick"
-     ]
+     ],
+     "marks": {
+      "651": {
+       "ja": [
+        "やとのさくら",
+        "おり"
+       ],
+       "en": [
+        "pick",
+        "cherry",
+        "house"
+       ]
+      },
+      "652": {
+       "ja": [
+        "おら",
+        "やとの桜"
+       ],
+       "en": [
+        "pick",
+        "cherry",
+        "house"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7183,7 +13498,29 @@
       "grass",
       "hut",
       "wither"
-     ]
+     ],
+     "marks": {
+      "636": {
+       "ja": [
+        "草の庵",
+        "かれ"
+       ],
+       "en": [
+        "grass hut",
+        "wither"
+       ]
+      },
+      "637": {
+       "ja": [
+        "かれ",
+        "草のいほり"
+       ],
+       "en": [
+        "grass hut",
+        "wither"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7208,7 +13545,29 @@
       "deer",
       "mountain",
       "village"
-     ]
+     ],
+     "marks": {
+      "638": {
+       "ja": [
+        "しか",
+        "山さと"
+       ],
+       "en": [
+        "mountain village",
+        "deer"
+       ]
+      },
+      "639": {
+       "ja": [
+        "山里",
+        "鹿"
+       ],
+       "en": [
+        "mountain village",
+        "deer"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7219,7 +13578,25 @@
      "hook_gloss": "deer",
      "hook_en": [
       "deer"
-     ]
+     ],
+     "marks": {
+      "638": {
+       "ja": [
+        "しか"
+       ],
+       "en": [
+        "deer"
+       ]
+      },
+      "640": {
+       "ja": [
+        "鹿"
+       ],
+       "en": [
+        "deer"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7232,7 +13609,29 @@
       "cry",
       "deer",
       "mist"
-     ]
+     ],
+     "marks": {
+      "639": {
+       "ja": [
+        "きり",
+        "鹿"
+       ],
+       "en": [
+        "mist",
+        "deer"
+       ]
+      },
+      "640": {
+       "ja": [
+        "きり",
+        "鹿"
+       ],
+       "en": [
+        "deer",
+        "mist"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7255,7 +13654,30 @@
      "hook_en": [
       "color",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "641": {
+       "ja": [
+        "色かはる",
+        "袖"
+       ],
+       "en": [
+        "color change",
+        "sleeves"
+       ]
+      },
+      "642": {
+       "ja": [
+        "色かはる",
+        "袖"
+       ],
+       "en": [
+        "sleeves",
+        "changed",
+        "color"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7289,7 +13711,29 @@
      "hook_en": [
       "pine",
       "snow"
-     ]
+     ],
+     "marks": {
+      "644": {
+       "ja": [
+        "松",
+        "雪"
+       ],
+       "en": [
+        "snow",
+        "pine"
+       ]
+      },
+      "645": {
+       "ja": [
+        "松",
+        "雪"
+       ],
+       "en": [
+        "snow",
+        "pine"
+       ]
+      }
+     }
     }
    ],
    "merged_from": [
@@ -7315,7 +13759,29 @@
      "hook_gloss": "to tread · mountain",
      "hook_en": [
       "mountain"
-     ]
+     ],
+     "marks": {
+      "646": {
+       "ja": [
+        "山",
+        "ふみ"
+       ],
+       "en": [
+        "mountain",
+        "treading"
+       ]
+      },
+      "647": {
+       "ja": [
+        "ふみ",
+        "山"
+       ],
+       "en": [
+        "tramples",
+        "mountain"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7349,7 +13815,30 @@
       "promise",
       "tie",
       "together"
-     ]
+     ],
+     "marks": {
+      "653": {
+       "ja": [
+        "なかき契",
+        "むすひ"
+       ],
+       "en": [
+        "tie",
+        "long promise"
+       ]
+      },
+      "654": {
+       "ja": [
+        "なかき契",
+        "むすは"
+       ],
+       "en": [
+        "tie",
+        "promise",
+        "long"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7373,7 +13862,31 @@
       "mountain",
       "sorrow",
       "voice"
-     ]
+     ],
+     "marks": {
+      "655": {
+       "ja": [
+        "山",
+        "こゑ〱",
+        "とり"
+       ],
+       "en": [
+        "mountain",
+        "voice after voice"
+       ]
+      },
+      "656": {
+       "ja": [
+        "鳥のね",
+        "山"
+       ],
+       "en": [
+        "birds",
+        "voices",
+        "mountains"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7397,7 +13910,29 @@
       "deeper",
       "mountain",
       "princess"
-     ]
+     ],
+     "marks": {
+      "657": {
+       "ja": [
+        "そめ",
+        "山ひめ"
+       ],
+       "en": [
+        "dyed",
+        "mountain princess"
+       ]
+      },
+      "658": {
+       "ja": [
+        "山ひめ",
+        "そむる"
+       ],
+       "en": [
+        "mountain princess",
+        "dyes"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7419,7 +13954,25 @@
      "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
-     ]
+     ],
+     "marks": {
+      "659": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflowers"
+       ]
+      },
+      "660": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflower"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7443,7 +13996,33 @@
       "heart",
       "lost",
       "road"
-     ]
+     ],
+     "marks": {
+      "661": {
+       "ja": [
+        "まとふ",
+        "心",
+        "道"
+       ],
+       "en": [
+        "lost",
+        "road",
+        "heart"
+       ]
+      },
+      "662": {
+       "ja": [
+        "心",
+        "道",
+        "まとは"
+       ],
+       "en": [
+        "heart",
+        "lost",
+        "road"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7474,7 +14053,30 @@
      "hook_gloss": "grown close · to hang · robe / sleeves",
      "hook_en": [
       "close"
-     ]
+     ],
+     "marks": {
+      "664": {
+       "ja": [
+        "衣",
+        "なれ",
+        "かけ"
+       ],
+       "en": [
+        "night robe",
+        "grew close"
+       ]
+      },
+      "665": {
+       "ja": [
+        "なれ",
+        "袖",
+        "かけ"
+       ],
+       "en": [
+        "sleeves grown close"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7497,7 +14099,29 @@
      "hook_en": [
       "break",
       "bridge"
-     ]
+     ],
+     "marks": {
+      "666": {
+       "ja": [
+        "たえ",
+        "はしひめ"
+       ],
+       "en": [
+        "break",
+        "Lady of the Bridge"
+       ]
+      },
+      "667": {
+       "ja": [
+        "たえ",
+        "うちはし"
+       ],
+       "en": [
+        "break",
+        "Uji Bridge"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7523,7 +14147,25 @@
      "hook_en": [
       "autumn",
       "blossom"
-     ]
+     ],
+     "marks": {
+      "668": {
+       "ja": [
+        "花"
+       ],
+       "en": [
+        "blossom"
+       ]
+      },
+      "669": {
+       "ja": [
+        "花"
+       ],
+       "en": [
+        "blossoms"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7535,7 +14177,33 @@
      "hook_en": [
       "autumn",
       "tree"
-     ]
+     ],
+     "marks": {
+      "668": {
+       "ja": [
+        "木のもと",
+        "秋",
+        "さひし"
+       ],
+       "en": [
+        "trees",
+        "lonely",
+        "autumn"
+       ]
+      },
+      "672": {
+       "ja": [
+        "秋",
+        "さひし",
+        "木のもと"
+       ],
+       "en": [
+        "autumn",
+        "loneliness",
+        "trees"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7547,7 +14215,25 @@
      "hook_en": [
       "autumn",
       "leave"
-     ]
+     ],
+     "marks": {
+      "669": {
+       "ja": [
+        "もみち"
+       ],
+       "en": [
+        "autumn leaves"
+       ]
+      },
+      "670": {
+       "ja": [
+        "紅葉"
+       ],
+       "en": [
+        "autumn leaves"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7559,7 +14245,25 @@
      "hook_en": [
       "mountain",
       "village"
-     ]
+     ],
+     "marks": {
+      "670": {
+       "ja": [
+        "やまさと"
+       ],
+       "en": [
+        "mountain village"
+       ]
+      },
+      "671": {
+       "ja": [
+        "山さと"
+       ],
+       "en": [
+        "mountain village"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7591,7 +14295,29 @@
      "hook_en": [
       "gaze",
       "sky"
-     ]
+     ],
+     "marks": {
+      "674": {
+       "ja": [
+        "なかむ",
+        "雲井"
+       ],
+       "en": [
+        "gaze",
+        "clouded sky"
+       ]
+      },
+      "675": {
+       "ja": [
+        "なかむ",
+        "空"
+       ],
+       "en": [
+        "sky",
+        "gaze"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7615,7 +14341,31 @@
       "dawn",
       "frost",
       "plover"
-     ]
+     ],
+     "marks": {
+      "676": {
+       "ja": [
+        "霜",
+        "千鳥",
+        "なく"
+       ],
+       "en": [
+        "plovers",
+        "frost",
+        "cry"
+       ]
+      },
+      "677": {
+       "ja": [
+        "霜",
+        "鳴ちとり"
+       ],
+       "en": [
+        "plover",
+        "frost"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7665,7 +14415,25 @@
      "hook_gloss": "the future",
      "hook_en": [
       "future"
-     ]
+     ],
+     "marks": {
+      "682": {
+       "ja": [
+        "行すゑ"
+       ],
+       "en": [
+        "future"
+       ]
+      },
+      "683": {
+       "ja": [
+        "行すゑ"
+       ],
+       "en": [
+        "future"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7689,7 +14457,27 @@
       "bracken",
       "picked",
       "spring"
-     ]
+     ],
+     "marks": {
+      "684": {
+       "ja": [
+        "つみ",
+        "わらひ"
+       ],
+       "en": [
+        "bracken"
+       ]
+      },
+      "685": {
+       "ja": [
+        "つめ",
+        "わらひ"
+       ],
+       "en": [
+        "bracken"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7712,7 +14500,33 @@
      "hook_en": [
       "flower",
       "heart"
-     ]
+     ],
+     "marks": {
+      "686": {
+       "ja": [
+        "おる",
+        "心",
+        "はな"
+       ],
+       "en": [
+        "flower",
+        "heart",
+        "picks"
+       ]
+      },
+      "687": {
+       "ja": [
+        "花",
+        "心",
+        "おる"
+       ],
+       "en": [
+        "picked",
+        "heart",
+        "flower"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7743,7 +14557,27 @@
      "hook_gloss": "plum scent / fragrance",
      "hook_en": [
       "scent"
-     ]
+     ],
+     "marks": {
+      "689": {
+       "ja": [
+        "花のか"
+       ],
+       "en": [
+        "flower scent"
+       ]
+      },
+      "690": {
+       "ja": [
+        "むめ",
+        "にほひ"
+       ],
+       "en": [
+        "plum",
+        "scent"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7769,7 +14603,30 @@
       "myself",
       "river",
       "tear"
-     ]
+     ],
+     "marks": {
+      "691": {
+       "ja": [
+        "なみたのかは",
+        "みをなけ"
+       ],
+       "en": [
+        "threw",
+        "river of tears"
+       ]
+      },
+      "692": {
+       "ja": [
+        "身をなけ",
+        "なみたのかは"
+       ],
+       "en": [
+        "throw",
+        "river",
+        "tears"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7781,7 +14638,26 @@
      "hook_en": [
       "myself",
       "river"
-     ]
+     ],
+     "marks": {
+      "691": {
+       "ja": [
+        "みをなけ"
+       ],
+       "en": [
+        "threw"
+       ]
+      },
+      "695": {
+       "ja": [
+        "身を",
+        "なけて"
+       ],
+       "en": [
+        "thrown myself"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7794,7 +14670,30 @@
       "myself",
       "river",
       "shallow"
-     ]
+     ],
+     "marks": {
+      "692": {
+       "ja": [
+        "身をなけ",
+        "せゝ"
+       ],
+       "en": [
+        "throw",
+        "shallow"
+       ]
+      },
+      "695": {
+       "ja": [
+        "身を",
+        "なけて",
+        "せ"
+       ],
+       "en": [
+        "thrown myself",
+        "shallow"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7806,7 +14705,29 @@
      "hook_en": [
       "forget",
       "longing"
-     ]
+     ],
+     "marks": {
+      "692": {
+       "ja": [
+        "こひしき",
+        "わすれ"
+       ],
+       "en": [
+        "forget",
+        "longing"
+       ]
+      },
+      "696": {
+       "ja": [
+        "こひしき",
+        "わすれ"
+       ],
+       "en": [
+        "forget",
+        "longing"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7830,7 +14751,34 @@
       "brine",
       "fisher",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "693": {
+       "ja": [
+        "そて",
+        "しほを",
+        "たるゝあま"
+       ],
+       "en": [
+        "sleeve",
+        "fisher-nun",
+        "drips with brine"
+       ]
+      },
+      "694": {
+       "ja": [
+        "しほたるゝ",
+        "あま",
+        "そて"
+       ],
+       "en": [
+        "fisher",
+        "brine",
+        "sleeve",
+        "wet"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7882,7 +14830,31 @@
      "hook_en": [
       "dew",
       "morning"
-     ]
+     ],
+     "marks": {
+      "701": {
+       "ja": [
+        "露",
+        "きえ",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "dew",
+        "vanished"
+       ]
+      },
+      "702": {
+       "ja": [
+        "露",
+        "花"
+       ],
+       "en": [
+        "dew",
+        "morning glory"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7894,7 +14866,33 @@
      "hook_en": [
       "dew",
       "flower"
-     ]
+     ],
+     "marks": {
+      "701": {
+       "ja": [
+        "露",
+        "きえ",
+        "花"
+       ],
+       "en": [
+        "flowers",
+        "dew",
+        "vanished"
+       ]
+      },
+      "703": {
+       "ja": [
+        "きえ",
+        "花",
+        "露"
+       ],
+       "en": [
+        "flower",
+        "dew vanishes",
+        "dew"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -7905,7 +14903,30 @@
      "hook_gloss": "dew · morning glory / flower",
      "hook_en": [
       "dew"
-     ]
+     ],
+     "marks": {
+      "702": {
+       "ja": [
+        "露",
+        "あさかほ",
+        "花"
+       ],
+       "en": [
+        "morning glory",
+        "dew"
+       ]
+      },
+      "703": {
+       "ja": [
+        "花",
+        "露"
+       ],
+       "en": [
+        "flower",
+        "dew"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7956,7 +14977,25 @@
      "hook_en": [
       "barrier",
       "river"
-     ]
+     ],
+     "marks": {
+      "708": {
+       "ja": [
+        "せきかは"
+       ],
+       "en": [
+        "barrier river"
+       ]
+      },
+      "709": {
+       "ja": [
+        "せきかは"
+       ],
+       "en": [
+        "barrier river"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7990,7 +15029,28 @@
       "grown",
       "robe",
       "sleeve"
-     ]
+     ],
+     "marks": {
+      "711": {
+       "ja": [
+        "なれ",
+        "袖"
+       ],
+       "en": [
+        "sleeves grown close"
+       ]
+      },
+      "712": {
+       "ja": [
+        "みなれ",
+        "ころも"
+       ],
+       "en": [
+        "robe",
+        "grown close"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8025,7 +15085,27 @@
      "hook_en": [
       "mistletoe",
       "tree"
-     ]
+     ],
+     "marks": {
+      "714": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "lodging",
+        "mistletoe"
+       ]
+      },
+      "715": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "mistletoe",
+        "lodged"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8036,7 +15116,26 @@
      "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe"
-     ]
+     ],
+     "marks": {
+      "714": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "lodging",
+        "mistletoe"
+       ]
+      },
+      "732": {
+       "ja": [
+        "やとり木"
+       ],
+       "en": [
+        "mistletoe"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8047,7 +15146,27 @@
      "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe"
-     ]
+     ],
+     "marks": {
+      "714": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "lodging",
+        "mistletoe"
+       ]
+      },
+      "758": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "mistletoe",
+        "lodged"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8058,7 +15177,26 @@
      "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe"
-     ]
+     ],
+     "marks": {
+      "715": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "mistletoe",
+        "lodged"
+       ]
+      },
+      "732": {
+       "ja": [
+        "やとり木"
+       ],
+       "en": [
+        "mistletoe"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8070,7 +15208,29 @@
      "hook_en": [
       "lodged",
       "mistletoe"
-     ]
+     ],
+     "marks": {
+      "715": {
+       "ja": [
+        "あれはつ",
+        "やとりき"
+       ],
+       "en": [
+        "ruined",
+        "mistletoe"
+       ]
+      },
+      "758": {
+       "ja": [
+        "あれはて",
+        "やとりき"
+       ],
+       "en": [
+        "ruin",
+        "mistletoe"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8083,7 +15243,29 @@
       "changed",
       "moon",
       "old"
-     ]
+     ],
+     "marks": {
+      "732": {
+       "ja": [
+        "むかし",
+        "月"
+       ],
+       "en": [
+        "moon",
+        "old"
+       ]
+      },
+      "733": {
+       "ja": [
+        "むかし",
+        "月"
+       ],
+       "en": [
+        "old",
+        "moon"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8095,7 +15277,26 @@
      "hook_en": [
       "mistletoe",
       "old"
-     ]
+     ],
+     "marks": {
+      "732": {
+       "ja": [
+        "やとり木"
+       ],
+       "en": [
+        "mistletoe"
+       ]
+      },
+      "758": {
+       "ja": [
+        "やとりき"
+       ],
+       "en": [
+        "mistletoe",
+        "lodged"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8118,7 +15319,25 @@
      "hook_en": [
       "grass",
       "pampa"
-     ]
+     ],
+     "marks": {
+      "716": {
+       "ja": [
+        "すゝき"
+       ],
+       "en": [
+        "pampas grass"
+       ]
+      },
+      "717": {
+       "ja": [
+        "すゝき"
+       ],
+       "en": [
+        "pampas grass"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8143,7 +15362,31 @@
      "hook_en": [
       "hair",
       "ornament"
-     ]
+     ],
+     "marks": {
+      "718": {
+       "ja": [
+        "かさし",
+        "おる"
+       ],
+       "en": [
+        "Picking",
+        "ornament",
+        "hair"
+       ]
+      },
+      "720": {
+       "ja": [
+        "おれ",
+        "かさし"
+       ],
+       "en": [
+        "ornament",
+        "picked",
+        "hair"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8154,7 +15397,25 @@
      "hook_gloss": "wisteria flower",
      "hook_en": [
       "wisteria"
-     ]
+     ],
+     "marks": {
+      "718": {
+       "ja": [
+        "藤のはな"
+       ],
+       "en": [
+        "wisteria"
+       ]
+      },
+      "721": {
+       "ja": [
+        "ふちなみの花"
+       ],
+       "en": [
+        "wisteria flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8166,7 +15427,29 @@
      "hook_en": [
       "color",
       "flower"
-     ]
+     ],
+     "marks": {
+      "719": {
+       "ja": [
+        "花",
+        "色"
+       ],
+       "en": [
+        "flower",
+        "color"
+       ]
+      },
+      "721": {
+       "ja": [
+        "色",
+        "花"
+       ],
+       "en": [
+        "color",
+        "flowers"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8178,7 +15461,26 @@
      "hook_en": [
       "cloud",
       "flower"
-     ]
+     ],
+     "marks": {
+      "720": {
+       "ja": [
+        "むらさきの",
+        "くも"
+       ],
+       "en": [
+        "purple clouds"
+       ]
+      },
+      "721": {
+       "ja": [
+        "雲ゐ"
+       ],
+       "en": [
+        "clouds above"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8211,7 +15513,32 @@
       "cleansing",
       "doll",
       "shallow"
-     ]
+     ],
+     "marks": {
+      "723": {
+       "ja": [
+        "身にそへ",
+        "せゝ",
+        "なて物"
+       ],
+       "en": [
+        "cleansing doll",
+        "shallow"
+       ]
+      },
+      "724": {
+       "ja": [
+        "せゝ",
+        "なて物",
+        "身にそふ"
+       ],
+       "en": [
+        "side",
+        "cleansing doll",
+        "shallow"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8235,7 +15562,29 @@
       "bush",
       "clover",
       "dew"
-     ]
+     ],
+     "marks": {
+      "725": {
+       "ja": [
+        "こ萩",
+        "露"
+       ],
+       "en": [
+        "little bush clover",
+        "dew"
+       ]
+      },
+      "726": {
+       "ja": [
+        "こはき",
+        "露"
+       ],
+       "en": [
+        "bush clover",
+        "dew"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8258,7 +15607,27 @@
      "hook_en": [
       "place",
       "world"
-     ]
+     ],
+     "marks": {
+      "727": {
+       "ja": [
+        "あらぬ所"
+       ],
+       "en": [
+        "place",
+        "world"
+       ]
+      },
+      "728": {
+       "ja": [
+        "あらぬ所"
+       ],
+       "en": [
+        "place",
+        "world"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8316,7 +15685,25 @@
      "hook_gloss": "life",
      "hook_en": [
       "life"
-     ]
+     ],
+     "marks": {
+      "735": {
+       "ja": [
+        "いのち"
+       ],
+       "en": [
+        "life"
+       ]
+      },
+      "736": {
+       "ja": [
+        "いのち"
+       ],
+       "en": [
+        "life"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8350,7 +15737,29 @@
       "bridge",
       "decay",
       "uji"
-     ]
+     ],
+     "marks": {
+      "739": {
+       "ja": [
+        "うちはし",
+        "くちせ"
+       ],
+       "en": [
+        "Uji Bridge",
+        "will not decay"
+       ]
+      },
+      "740": {
+       "ja": [
+        "うちはし",
+        "くちせぬ"
+       ],
+       "en": [
+        "Uji Bridge",
+        "will not decay"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8374,7 +15783,27 @@
       "change",
       "islet",
       "orange"
-     ]
+     ],
+     "marks": {
+      "741": {
+       "ja": [
+        "たちはなの",
+        "こしま"
+       ],
+       "en": [
+        "Orange Islet"
+       ]
+      },
+      "742": {
+       "ja": [
+        "たちはなの",
+        "こしま"
+       ],
+       "en": [
+        "Orange Islet"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8397,7 +15826,31 @@
      "hook_en": [
       "shore",
       "snow"
-     ]
+     ],
+     "marks": {
+      "743": {
+       "ja": [
+        "ゆき",
+        "みきは",
+        "こほり"
+       ],
+       "en": [
+        "snow",
+        "ice",
+        "shore"
+       ]
+      },
+      "744": {
+       "ja": [
+        "みきは",
+        "ゆき"
+       ],
+       "en": [
+        "snow",
+        "shore"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8422,7 +15875,25 @@
      "hook_gloss": "gazing (also \"long rains\") · to darken",
      "hook_en": [
       "day"
-     ]
+     ],
+     "marks": {
+      "745": {
+       "ja": [
+        "なかめ"
+       ],
+       "en": []
+      },
+      "746": {
+       "ja": [
+        "なかめ",
+        "かきくらす"
+       ],
+       "en": [
+        "darkened",
+        "gazing"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8434,7 +15905,27 @@
      "hook_en": [
       "cloud",
       "dark"
-     ]
+     ],
+     "marks": {
+      "745": {
+       "ja": [
+        "雲"
+       ],
+       "en": [
+        "clouds"
+       ]
+      },
+      "748": {
+       "ja": [
+        "かきくらし",
+        "くも"
+       ],
+       "en": [
+        "cloud",
+        "dark"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8445,7 +15936,25 @@
      "hook_gloss": "village",
      "hook_en": [
       "village"
-     ]
+     ],
+     "marks": {
+      "746": {
+       "ja": [
+        "さと"
+       ],
+       "en": [
+        "village"
+       ]
+      },
+      "747": {
+       "ja": [
+        "さと"
+       ],
+       "en": [
+        "village"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8456,7 +15965,29 @@
      "hook_gloss": "darkening · not clearing",
      "hook_en": [
       "clear"
-     ]
+     ],
+     "marks": {
+      "746": {
+       "ja": [
+        "はれぬ",
+        "かきくらす"
+       ],
+       "en": [
+        "darkened",
+        "never clears"
+       ]
+      },
+      "748": {
+       "ja": [
+        "かきくらし",
+        "はれせぬ"
+       ],
+       "en": [
+        "dark",
+        "never clears"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8467,7 +15998,25 @@
      "hook_gloss": "waters swelling",
      "hook_en": [
       "water"
-     ]
+     ],
+     "marks": {
+      "746": {
+       "ja": [
+        "みつまさる"
+       ],
+       "en": [
+        "swelling waters"
+       ]
+      },
+      "749": {
+       "ja": [
+        "みかさまさり"
+       ],
+       "en": [
+        "swell with water"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8501,7 +16050,27 @@
       "away",
       "myself",
       "throw"
-     ]
+     ],
+     "marks": {
+      "751": {
+       "ja": [
+        "身をはすて"
+       ],
+       "en": [
+        "throw",
+        "away"
+       ]
+      },
+      "752": {
+       "ja": [
+        "身をはすつ"
+       ],
+       "en": [
+        "throw",
+        "away"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8534,7 +16103,30 @@
      "hook_en": [
       "cuckoo",
       "weep"
-     ]
+     ],
+     "marks": {
+      "756": {
+       "ja": [
+        "なく",
+        "してのたおさ"
+       ],
+       "en": [
+        "weep",
+        "cuckoo",
+        "bird of the Mountain of Death"
+       ]
+      },
+      "757": {
+       "ja": [
+        "郭公",
+        "なく"
+       ],
+       "en": [
+        "cuckoo",
+        "weeps"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8581,7 +16173,31 @@
       "maidenflower",
       "name",
       "sway"
-     ]
+     ],
+     "marks": {
+      "762": {
+       "ja": [
+        "女郎花",
+        "みたる",
+        "露"
+       ],
+       "en": [
+        "maidenflowers sway",
+        "dew"
+       ]
+      },
+      "763": {
+       "ja": [
+        "をみなへし",
+        "露",
+        "みたれ"
+       ],
+       "en": [
+        "maidenflower sway",
+        "dew"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8592,7 +16208,25 @@
      "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
-     ]
+     ],
+     "marks": {
+      "762": {
+       "ja": [
+        "女郎花"
+       ],
+       "en": [
+        "maidenflowers"
+       ]
+      },
+      "764": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflower"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8603,7 +16237,25 @@
      "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
-     ]
+     ],
+     "marks": {
+      "763": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflower"
+       ]
+      },
+      "764": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflower"
+       ]
+      }
+     }
     },
     {
      "poems": [
@@ -8614,7 +16266,26 @@
      "hook_gloss": "to change (also \"to turn one's heart\")",
      "hook_en": [
       "night"
-     ]
+     ],
+     "marks": {
+      "764": {
+       "ja": [
+        "うつりうつら"
+       ],
+       "en": [
+        "change"
+       ]
+      },
+      "765": {
+       "ja": [
+        "うつら"
+       ],
+       "en": [
+        "heart",
+        "turn"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8645,7 +16316,31 @@
      "hook_gloss": "tears · river · dam / weir",
      "hook_en": [
       "tear"
-     ]
+     ],
+     "marks": {
+      "767": {
+       "ja": [
+        "涙",
+        "河",
+        "しからみ"
+       ],
+       "en": [
+        "weir",
+        "river",
+        "tears"
+       ]
+      },
+      "793": {
+       "ja": [
+        "涙",
+        "せき"
+       ],
+       "en": [
+        "tears",
+        "dammed"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8676,7 +16371,25 @@
      "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
-     ]
+     ],
+     "marks": {
+      "769": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflower"
+       ]
+      },
+      "770": {
+       "ja": [
+        "をみなへし"
+       ],
+       "en": [
+        "maidenflower"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8699,7 +16412,29 @@
      "hook_en": [
       "dew",
       "field"
-     ]
+     ],
+     "marks": {
+      "771": {
+       "ja": [
+        "露",
+        "萩はら"
+       ],
+       "en": [
+        "dew",
+        "field"
+       ]
+      },
+      "772": {
+       "ja": [
+        "野ゝ",
+        "露"
+       ],
+       "en": [
+        "dew",
+        "fields"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8723,7 +16458,29 @@
       "moon",
       "mountain",
       "rim"
-     ]
+     ],
+     "marks": {
+      "773": {
+       "ja": [
+        "月",
+        "山のは"
+       ],
+       "en": [
+        "moon",
+        "mountain rim"
+       ]
+      },
+      "774": {
+       "ja": [
+        "山のは",
+        "月"
+       ],
+       "en": [
+        "moon",
+        "mountain rim"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8746,7 +16503,29 @@
      "hook_en": [
       "flute",
       "past"
-     ]
+     ],
+     "marks": {
+      "775": {
+       "ja": [
+        "昔のこと",
+        "ふえ竹"
+       ],
+       "en": [
+        "past",
+        "bamboo flute"
+       ]
+      },
+      "776": {
+       "ja": [
+        "笛",
+        "昔のこと"
+       ],
+       "en": [
+        "flute",
+        "past"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8770,7 +16549,29 @@
       "cedar",
       "furu",
       "river"
-     ]
+     ],
+     "marks": {
+      "777": {
+       "ja": [
+        "ふる河",
+        "杉"
+       ],
+       "en": [
+        "Furu River",
+        "cedars"
+       ]
+      },
+      "778": {
+       "ja": [
+        "ふる河",
+        "杉"
+       ],
+       "en": [
+        "cedar",
+        "Furu River"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8801,7 +16602,29 @@
      "hook_gloss": "one who broods · to know",
      "hook_en": [
       "brood"
-     ]
+     ],
+     "marks": {
+      "780": {
+       "ja": [
+        "ゝの思ふ人",
+        "しれ"
+       ],
+       "en": [
+        "one who broods",
+        "known"
+       ]
+      },
+      "781": {
+       "ja": [
+        "物おもふ人",
+        "しり"
+       ],
+       "en": [
+        "one who broods",
+        "knew"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8823,7 +16646,30 @@
      "hook_gloss": "to cast off / turn from the world",
      "hook_en": [
       "world"
-     ]
+     ],
+     "marks": {
+      "782": {
+       "ja": [
+        "捨て",
+        "世を",
+        "すて"
+       ],
+       "en": [
+        "cast",
+        "world"
+       ]
+      },
+      "783": {
+       "ja": [
+        "世間",
+        "そむき"
+       ],
+       "en": [
+        "world",
+        "turned from"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8846,7 +16692,32 @@
      "hook_en": [
       "fisher",
       "shore"
-     ]
+     ],
+     "marks": {
+      "784": {
+       "ja": [
+        "きし",
+        "はなる",
+        "あま舟"
+       ],
+       "en": [
+        "fisher's boat",
+        "far from shore"
+       ]
+      },
+      "785": {
+       "ja": [
+        "岸",
+        "はなる",
+        "あまのうき木"
+       ],
+       "en": [
+        "leaves",
+        "shore",
+        "fisher's floating log"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8868,7 +16739,29 @@
      "hook_gloss": "mountain trees · storm / winter wind",
      "hook_en": [
       "mountain"
-     ]
+     ],
+     "marks": {
+      "786": {
+       "ja": [
+        "木枯",
+        "山"
+       ],
+       "en": [
+        "winter wind",
+        "mountain"
+       ]
+      },
+      "787": {
+       "ja": [
+        "あらし",
+        "山"
+       ],
+       "en": [
+        "treetops",
+        "mountain"
+       ]
+      }
+     }
     }
    ]
   },
@@ -8909,7 +16802,32 @@
      "hook_en": [
       "herb",
       "young"
-     ]
+     ],
+     "marks": {
+      "790": {
+       "ja": [
+        "雪",
+        "わかな",
+        "つみ"
+       ],
+       "en": [
+        "young herbs",
+        "snow"
+       ]
+      },
+      "791": {
+       "ja": [
+        "雪",
+        "わかな",
+        "つむ"
+       ],
+       "en": [
+        "snowy",
+        "young herbs",
+        "gather"
+       ]
+      }
+     }
     }
    ]
   },

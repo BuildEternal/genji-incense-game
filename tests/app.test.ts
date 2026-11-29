@@ -4,7 +4,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { listed, mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
+import { listed, marksFor, mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
 import { correctLabels, generateRound } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
@@ -57,10 +57,18 @@ describe('game', () => {
     const expected = new Map(cards.flatMap(card => card.links).map(link => [link.hook, link.hook_gloss]));
     for (const [ja, en] of expected) expect(hooks).toContainEqual([ja, en]);
     expect(hooks).toHaveLength(expected.size); // each hook once, even when a group shares it across links
-    // Every poem shown with a partner has some of the shared wording marked in its Japanese.
-    for (const slip of root.querySelectorAll('.group-card')) {
-      if (slip.querySelectorAll('.revealed .slip').length > 1) expect(slip.querySelector('.ja mark')).not.toBeNull();
-      else expect(slip.querySelector('mark')).toBeNull();
+    // Each poem shown with a partner has its hand-chosen hook words marked, and nothing else.
+    for (const group of root.querySelectorAll('.group-card')) {
+      const slips = [...group.querySelectorAll('.revealed .slip')];
+      for (const slip of slips) {
+        const card = cards[Number(slip.querySelector('.slip-no')!.textContent) - 1];
+        const { ja, en } = marksFor(card.links, card.poem.poem_id);
+        const shown = (selector: string) => new Set([...slip.querySelectorAll(`${selector} mark`)].map(mark => mark.textContent));
+        if (slips.length === 1) expect(slip.querySelector('mark')).toBeNull();
+        else expect(shown('.ja').size).toBeGreaterThan(0);
+        for (const word of shown('.ja')) expect(ja).toContain(word);
+        for (const word of shown('.en')) expect(en).toContain(word);
+      }
     }
   });
 
