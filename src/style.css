@@ -271,9 +271,8 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 /* Chart of 52 */
 .chart { margin: 2rem 0 0; text-align: left; }
 .chart summary { cursor: pointer; color: var(--gold); }
-/* Wide enough for the longest English pattern name on one line; phones use three columns (below). */
-.chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .4rem; margin-top: 1rem; }
-.chart-cell { position: relative; display: grid; justify-items: center; gap: .1rem; padding: .55rem .2rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .4rem; margin-top: 1rem; }
+.chart-cell { position: relative; display: grid; justify-items: center; align-content: start; /* names line up across a row; a long English name wraps below */ gap: .1rem; padding: .55rem .2rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
 .chart-cell .genjiko { width: 2.4rem; height: 2.4rem; margin-bottom: .2rem; color: #5b4f45; }
 .chart-cell [lang="ja"] { color: var(--text-soft); }
 .chart-cell .romaji { font-size: .65rem; font-style: italic; color: rgba(181, 166, 144, .75); }
@@ -316,7 +315,6 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
   .slip .ja { max-height: 12em; }
   .compare { flex-direction: column; align-items: center; }
   .compare figure { width: min(16rem, 90%); }
-  .chart-grid { grid-template-columns: repeat(3, 1fr); }
   .record { padding-inline: 1.25rem; }
   .record-rounds li { gap: .6rem; }
 }
