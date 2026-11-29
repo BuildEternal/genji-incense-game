@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Schema for the linked-bucket database (data/genji_buckets.json + data/genji_poems_v2.jsonl).
+// Schema for the poem database (data/genji_buckets.json + data/genji_poems_v2.jsonl).
 // A bucket = poems that must never be shown as different groups in one round.
 // A link = a pair that may be shown together as a group; its hook is the shared wording.
 
@@ -44,12 +44,12 @@ const bucketFileSchema = z.object({
   buckets: z.array(bucketSchema).min(1),
 }).loose();
 
-export type LinkedPoem = z.infer<typeof poemSchema>;
+export type Poem = z.infer<typeof poemSchema>;
 export type Link = z.infer<typeof linkSchema>;
 export type Bucket = z.infer<typeof bucketSchema>;
 export type Gloss = { english: string; note?: string };
-export type LinkedDatabase = {
-  poems: Map<number, LinkedPoem>;
+export type Database = {
+  poems: Map<number, Poem>;
   buckets: Bucket[];
   bucketOf: Map<number, Bucket>;
   /** Provisional English glosses (data/genji_glosses.json). Empty when none were supplied. */
@@ -63,9 +63,9 @@ const glossFileSchema = z.object({
 
 const pairKey = ([a, b]: readonly [number, number]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 
-export function parseLinkedDatabase(poemsJsonl: string, bucketsJson: unknown, glossesJson?: unknown): LinkedDatabase {
+export function parseDatabase(poemsJsonl: string, bucketsJson: unknown, glossesJson?: unknown): Database {
   const poemList = poemsJsonl.split('\n').filter(line => line.trim()).map(line => poemSchema.parse(JSON.parse(line)));
-  const poems = new Map<number, LinkedPoem>();
+  const poems = new Map<number, Poem>();
   for (const poem of poemList) {
     if (poems.has(poem.poem_id)) throw new Error(`Duplicate poem ${poem.poem_id}`);
     poems.set(poem.poem_id, poem);
@@ -107,7 +107,7 @@ export function parseLinkedDatabase(poemsJsonl: string, bucketsJson: unknown, gl
 }
 
 /** True when the two poems may be shown together as one group. */
-export function areLinked(db: LinkedDatabase, a: number, b: number): boolean {
+export function areLinked(db: Database, a: number, b: number): boolean {
   const bucket = db.bucketOf.get(a);
   if (!bucket || bucket !== db.bucketOf.get(b)) return false;
   const key = pairKey([a, b]);

@@ -1,10 +1,10 @@
-import type { LinkedDatabase } from './buckets';
+import type { Database } from './buckets';
 import { PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
-import { correctLabels, generateLinkedRound, scoreLinkedRound, type LinkedCard } from './linkedRound';
+import { correctLabels, generateRound, scoreRound, type Card } from './round';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
-import './immersive.css';
+import './style.css';
 
-// Full-collection game: a game of five rounds, played like Genji-kō.
+// The game: five rounds, played like Genji-kō.
 // Each round's shape comes from the real draw (see genjiko.ts). Players answer by coloring
 // five buttons (right to left, like the diagram's lines); a round scores only if the whole
 // pattern is right (marked 玉, gyoku). English gloss first, Japanese original beside it.
@@ -67,9 +67,9 @@ export function groupFeedback(right: number): string {
 }
 
 type Popup = number | 'credits' | 'seed';
-type RoundRecord = { cards: LinkedCard[]; assignments: string[]; exact: boolean };
+type RoundRecord = { cards: Card[]; assignments: string[]; exact: boolean };
 
-export function tutorialCards(db: LinkedDatabase): LinkedCard[] {
+export function tutorialCards(db: Database): Card[] {
   const groupOf = new Map<number, number>();
   return TUTORIAL_IDS.map(id => {
     const bucket = db.bucketOf.get(id)!;
@@ -97,13 +97,13 @@ export function randomSeed(): string {
   return [...bytes].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 }
 
-export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
+export function mountGame(root: HTMLElement, db: Database) {
   let phase: 'intro' | 'reading' | 'grouping' | 'results' | 'summary' = 'intro';
   let mode: Mode = 'normal';
   let seed = '';
   let tutorial = false;
   let round = 0;
-  let cards: LinkedCard[] = [];
+  let cards: Card[] = [];
   let position = 0;
   let colors: (number | null)[] = Array(5).fill(null);
   let history: RoundRecord[] = [];
@@ -119,11 +119,11 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   const tip = (text: string) => tutorial ? `<aside class="tip"><span class="tip-mark">Practice</span> ${text}</aside>` : '';
 
   const japanese = (text: string) => `<p class="ja" lang="ja">${text.split('/').map(unit => `<span>${escape(unit)}</span>`).join('')}</p>`;
-  const slip = (poem: LinkedCard['poem'], extra = '') => {
+  const slip = (poem: Card['poem'], extra = '') => {
     const gloss = db.glosses.get(poem.poem_id);
     return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${escape(gloss.english)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese)}</div>${extra}`;
   };
-  const noteFor = (poem: LinkedCard['poem']) => {
+  const noteFor = (poem: Card['poem']) => {
     const note = db.glosses.get(poem.poem_id)?.note;
     return note ? `<p class="gloss-note"><strong>Note:</strong> ${escape(note)}</p>` : '';
   };
@@ -211,7 +211,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     }
 
     // Results
-    const result = scoreLinkedRound(cards, assignments());
+    const result = scoreRound(cards, assignments());
     const actual = patternFor(result.correct);
     const answered = patternFor(result.submitted);
     const groupIndexes = [...new Set(cards.map(card => card.groupIndex))];
@@ -363,7 +363,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   }
 
   function startRound() {
-    cards = tutorial ? tutorialCards(db) : generateLinkedRound(db, roundSeed(round));
+    cards = tutorial ? tutorialCards(db) : generateRound(db, roundSeed(round));
     colors = Array(5).fill(null);
     position = 0;
     readingHeight = 0;
@@ -429,7 +429,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     root.querySelector('#credits-button')?.addEventListener('click', () => openPopup('credits'));
     root.querySelector('#submit-answer')?.addEventListener('click', () => {
       if (!complete()) return;
-      const exact = scoreLinkedRound(cards, assignments()).exact;
+      const exact = scoreRound(cards, assignments()).exact;
       if (!tutorial) history.push({ cards, assignments: assignments(), exact });
       play(exact ? 'gyoku' : 'pluck');
       go('results');

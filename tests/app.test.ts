@@ -2,13 +2,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { parseLinkedDatabase } from '../src/buckets';
+import { parseDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountLinkedGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
-import { correctLabels, generateLinkedRound } from '../src/linkedRound';
+import { mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
+import { correctLabels, generateRound } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
-const db = parseLinkedDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(poemsJsonl, rawBuckets);
 let root: HTMLDivElement;
 const button = (id: string) => root.querySelector<HTMLButtonElement>(id)!;
 // Color each poem: label A = first dye (one click), B = second (two clicks), …
@@ -30,12 +30,12 @@ beforeEach(() => {
   document.body.innerHTML = '<div id="app"></div>';
   root = document.querySelector('#app')!;
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-  mountLinkedGame(root, db);
+  mountGame(root, db);
 });
 
-describe('full-collection game', () => {
+describe('game', () => {
   it('shows one poem at a time and hides answers until submission', () => {
-    const cards = generateLinkedRound(db, 'genji-game-1#1');
+    const cards = generateRound(db, 'genji-game-1#1');
     playSeed('genji-game-1');
     for (let i = 0; i < 5; i++) {
       expect(root.querySelectorAll('main .ja')).toHaveLength(1);
@@ -81,7 +81,7 @@ describe('full-collection game', () => {
     playSeed('genji-game-1');
     let expected = 0;
     for (let round = 0; round < ROUNDS_PER_GAME; round++) {
-      const cards = generateLinkedRound(db, `genji-game-1#${round + 1}`);
+      const cards = generateRound(db, `genji-game-1#${round + 1}`);
       expect(root.querySelector('.where')!.textContent).toContain(`Round ${round + 1} of ${ROUNDS_PER_GAME}`);
       readAll();
       const right = correctLabels(cards);
@@ -106,20 +106,20 @@ describe('full-collection game', () => {
     const firstPoem = () => root.querySelector('main .ja')!.textContent;
     const seen = new Set<string | null>();
     for (let i = 0; i < 4; i++) {
-      mountLinkedGame(root, db);
+      mountGame(root, db);
       button('#start-button').click();
       seen.add(firstPoem());
     }
     expect(seen.size).toBeGreaterThan(1);
-    mountLinkedGame(root, db);
+    mountGame(root, db);
     playSeed('genji-game-1');
-    expect(firstPoem()).toBe(generateLinkedRound(db, 'genji-game-1#1').map(c => c.poem.japanese.split('/').join(''))[0]);
+    expect(firstPoem()).toBe(generateRound(db, 'genji-game-1#1').map(c => c.poem.japanese.split('/').join(''))[0]);
   });
 
   it('easy mode lets the player reopen any poem in a popup while grouping', () => {
     chooseMode('easy');
     playSeed('genji-game-1');
-    const cards = generateLinkedRound(db, 'genji-game-1#1');
+    const cards = generateRound(db, 'genji-game-1#1');
     readAll();
     expect(root.querySelectorAll('.reread')).toHaveLength(5);
     root.querySelector<HTMLButtonElement>('.reread[data-poem="2"]')!.click();
@@ -166,7 +166,7 @@ describe('sound', () => {
     document.body.innerHTML = '<div id="app"></div>';
     const el = document.querySelector<HTMLDivElement>('#app')!;
     localStorage.removeItem('genji-ko-sound');
-    mountLinkedGame(el, db);
+    mountGame(el, db);
     const toggle = el.querySelector<HTMLButtonElement>('#sound-toggle')!;
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
     toggle.click();
@@ -186,7 +186,7 @@ describe('next poem', () => {
       document.body.innerHTML = '<div id="app"></div>';
       const el = document.querySelector<HTMLDivElement>('#app')!;
       localStorage.removeItem('genji-ko-sound');
-      mountLinkedGame(el, db);
+      mountGame(el, db);
       el.querySelector<HTMLButtonElement>('#start-button')!.click();
       const papers = () => played.mock.contexts.filter(audio => (audio as HTMLAudioElement).src.includes('paper')).length;
       for (let i = 0; i < 4; i++) el.querySelector<HTMLButtonElement>('#next')!.click(); // spam during the exit animation
@@ -211,7 +211,7 @@ describe('seed form', () => {
   it('opens from the intro, enables Play only with a seed, and cancels back', () => {
     document.body.innerHTML = '<div id="app"></div>';
     root = document.querySelector<HTMLDivElement>('#app')!;
-    mountLinkedGame(root, db);
+    mountGame(root, db);
     expect(root.textContent).not.toContain('Research prototype');
     button('#seed-button').click();
     const input = root.querySelector<HTMLInputElement>('#seed')!;

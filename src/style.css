@@ -1,9 +1,33 @@
-/* Immersive theme for the full-collection game. Everything here is CSS or code-drawn SVG;
+/* Styles for the game. Everything here is CSS or code-drawn SVG;
    fonts are bundled under the SIL Open Font License (src/assets/fonts, ASSETS.md). */
 @font-face { font-family: 'Noto Serif JP'; font-weight: 500; font-display: swap; src: url('./assets/fonts/noto-serif-jp-500.woff2') format('woff2'); }
 @font-face { font-family: 'Noto Serif JP'; font-weight: 700; font-display: swap; src: url('./assets/fonts/noto-serif-jp-700.woff2') format('woff2'); }
 @font-face { font-family: 'Newsreader'; font-weight: 400 700; font-display: swap; src: url('./assets/fonts/newsreader.woff2') format('woff2'); }
 @font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400 500; font-display: swap; src: url('./assets/fonts/newsreader-italic.woff2') format('woff2'); }
+
+/* Base element styles; the game's own rules below are scoped to .room. */
+:root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172b35; font-synthesis: none; line-height: 1.65; --line: #d4dddc; }
+* { box-sizing: border-box; }
+button, input { font: inherit; }
+a { color: #514060; text-underline-offset: 4px; }
+button { border: 1px solid transparent; border-radius: 4px; padding: .8rem 1.4rem; font-weight: 600; min-height: 48px; }
+.brand { text-decoration: none; color: var(--ink); font-size: 1.55rem; letter-spacing: .15em; white-space: nowrap; }
+.brand span { font-size: .85rem; letter-spacing: .18em; margin-left: .9rem; }
+main { max-width: 1080px; margin: 0 auto; padding: 4rem 2rem 5rem; min-height: calc(100vh - 180px); }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.16; letter-spacing: -.035em; margin: 1rem 0 1.6rem; }
+h2 { font-size: 1.65rem; line-height: 1.3; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 600; color: #665174; margin: 0 0 .75rem; }
+.lead { font-size: 1.12rem; color: #435962; max-width: 680px; }
+input:not([type="checkbox"]) { padding: .65rem; border: 1px solid #93a5a9; border-radius: 3px; background: white; color: var(--ink); max-width: 100%; }
+.reading { max-width: 850px; margin: 0 auto; }
+fieldset { border: none; padding: 0; margin: 2rem 0; min-width: 0; }
+legend { margin-bottom: 1rem; font-weight: 600; }
+details { margin: 1rem 0; overflow-wrap: anywhere; }
+.genjiko { width: 3rem; height: 3rem; color: #2c3e46; flex: none; }
+.reread { background: white; border: 1px solid var(--line); padding: 1rem 1.5rem; margin: 1rem 0; }
+@media (max-width: 650px) {
+  footer { flex-direction: column; gap: .25rem; }
+}
 
 /* Dark all the way out, so overscroll and rubber-band stretch show night, not white. */
 html:has(.room), body:has(.room) { background: #120d0b; margin: 0; overflow-x: clip; }
@@ -286,29 +310,4 @@ html:has(.room) { color-scheme: dark; }
   .room *, .room *::before, .room *::after { animation: none !important; transition: none !important; }
   .room .genjiko.draw .stroke { stroke-dashoffset: 0; }
   .room .smoke { display: none; }
-}
-
-/* Base element styles. These came from the retired pilot's stylesheet, which loaded after this
-   file, so they stay at the end to keep the cascade the game was tuned with. */
-:root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172b35; font-synthesis: none; line-height: 1.65; --line: #d4dddc; }
-* { box-sizing: border-box; }
-button, input, select { font: inherit; }
-a { color: #514060; text-underline-offset: 4px; }
-button { border: 1px solid transparent; border-radius: 4px; padding: .8rem 1.4rem; font-weight: 600; min-height: 48px; }
-.brand { text-decoration: none; color: var(--ink); font-size: 1.55rem; letter-spacing: .15em; white-space: nowrap; }
-.brand span { font-size: .85rem; letter-spacing: .18em; margin-left: .9rem; }
-main { max-width: 1080px; margin: 0 auto; padding: 4rem 2rem 5rem; min-height: calc(100vh - 180px); }
-h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.16; letter-spacing: -.035em; margin: 1rem 0 1.6rem; }
-h2 { font-size: 1.65rem; line-height: 1.3; }
-.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 600; color: #665174; margin: 0 0 .75rem; }
-.lead { font-size: 1.12rem; color: #435962; max-width: 680px; }
-input:not([type="checkbox"]), select { padding: .65rem; border: 1px solid #93a5a9; border-radius: 3px; background: white; color: var(--ink); max-width: 100%; }
-.reading { max-width: 850px; margin: 0 auto; }
-fieldset { border: none; padding: 0; margin: 2rem 0; min-width: 0; }
-legend { margin-bottom: 1rem; font-weight: 600; }
-details { margin: 1rem 0; overflow-wrap: anywhere; }
-.genjiko { width: 3rem; height: 3rem; color: #2c3e46; flex: none; }
-.reread { background: white; border: 1px solid var(--line); padding: 1rem 1.5rem; margin: 1rem 0; }
-@media (max-width: 650px) {
-  footer { flex-direction: column; gap: .25rem; }
 }

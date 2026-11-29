@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { areLinked, parseLinkedDatabase } from '../src/buckets';
-import { candidateGroups, generateLinkedRound, roundViolation, TEMPLATES } from '../src/linkedRound';
+import { areLinked, parseDatabase } from '../src/buckets';
+import { candidateGroups, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { hookTokens, normalizeText } from '../src/normalize';
 
-const db = parseLinkedDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(poemsJsonl, rawBuckets);
 const group = (...ids: number[]) => {
   const bucket = db.bucketOf.get(ids[0])!;
   return { bucket, poemIds: ids, links: bucket.links.filter(l => l.poems.every(id => ids.includes(id))) };
@@ -20,10 +20,10 @@ describe('normalization', () => {
   });
 });
 
-describe('linked round generator', () => {
+describe('round generator', () => {
   it.each(Object.entries(TEMPLATES))('builds fair %s rounds for many seeds', (_, template) => {
     for (let i = 0; i < 60; i++) {
-      const cards = generateLinkedRound(db, `seed-${i}`, { template });
+      const cards = generateRound(db, `seed-${i}`, { template });
       expect(cards).toHaveLength(5);
       expect(new Set(cards.map(card => card.poem.poem_id)).size).toBe(5);
       const sizes = [...new Set(cards.map(c => c.groupIndex))].map(g => cards.filter(c => c.groupIndex === g).length);
@@ -43,7 +43,7 @@ describe('linked round generator', () => {
   });
 
   it('reproduces a seed and varies across seeds', () => {
-    const ids = (seed: string) => generateLinkedRound(db, seed).map(card => card.poem.poem_id);
+    const ids = (seed: string) => generateRound(db, seed).map(card => card.poem.poem_id);
     expect(ids('repeat')).toEqual(ids('repeat'));
     expect(new Set(Array.from({ length: 20 }, (_, i) => ids(String(i)).join())).size).toBeGreaterThan(15);
   });

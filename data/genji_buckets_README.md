@@ -24,12 +24,12 @@ For any two poems shown in one round:
 1. Linked: they may be shown as one group.
 2. Same bucket, not linked: never in the same round.
 3. Echo check: if a poem repeats a hook word of a group shown in the round, it is never shown alongside that group. This is checked in Japanese (`hook`) and in English (`hook_en`).
-4. Same chapter: never in the same round unless they are a linked group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateLinkedRound` keeps a `sameChapterRule: false` option.)
+4. Same chapter: never in the same round unless they are a linked group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateRound` keeps a `sameChapterRule: false` option.)
 5. Otherwise: free.
 
 Rule 3 applies to every hook of every group actually shown, including common words such as 月 in a moon-viewing chorus. A pair that is not linked is never shown, so it never triggers the check.
 
-`src/linkedRound.ts` implements these rules. Each round's shape comes from the real
+`src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds. A group of
 3–5 poems must be connected through its links (for 3 poems: at least two of three pairs).
 The echo check matches hook words against normalized kana. It errs on the strict

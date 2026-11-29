@@ -72,13 +72,13 @@ and the full player flow in a simulated DOM.
 │   └── subset_fonts.py               # Rebuild the bundled font subsets
 ├── src/
 │   ├── main.ts                       # Validate the data and start the game
-│   ├── linkedApp.ts                  # The game: title, reading, coloring, reveal
-│   ├── linkedRound.ts                # Round generator and round rules
+│   ├── app.ts                        # The game: title, reading, coloring, reveal
+│   ├── round.ts                      # Round generator and round rules
 │   ├── genjiko.ts                    # The 52 patterns, draw odds, diagram SVG
 │   ├── buckets.ts                    # Bucket, link and gloss schemas and checks
 │   ├── normalize.ts                  # Kana and English normalization for the echo check
 │   ├── sound.ts                      # Sound playback and the on/off setting
-│   ├── immersive.css                 # Game styles and fonts
+│   ├── style.css                     # Game styles and fonts
 │   └── assets/                       # Fonts and sounds (see ASSETS.md)
 ├── tests/                            # Vitest tests
 ├── index.html
@@ -93,7 +93,7 @@ Start with the [project context](docs/PROJECT_CONTEXT.md), then the
 ## Current status and limits
 
 Built with **TypeScript, Vite, Zod, and Vitest** and plain HTML/CSS. The full collection
-(`data/genji_buckets.json`, 428 buckets) is the game, built by `src/linkedRound.ts` under
+(`data/genji_buckets.json`, 428 buckets) is the game, built by `src/round.ts` under
 the round rules in `data/genji_buckets_README.md`.
 
 There is no backend, persistence beyond the sound setting, telemetry, or public hosting.
