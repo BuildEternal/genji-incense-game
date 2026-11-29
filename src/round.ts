@@ -1,8 +1,8 @@
-import type { Bucket, Link, LinkedDatabase, LinkedPoem } from './buckets';
+import type { Bucket, Link, Database, Poem } from './buckets';
 import { drawPackets } from './genjiko';
 import { englishWords, hookTokens, normalizeText } from './normalize';
 
-// Round generator for the linked-bucket database. Round rules (data/genji_buckets_README.md):
+// Round generator for the poem database. Round rules (data/genji_buckets_README.md):
 // 1. Poems are grouped only through listed links (a 3-poem group must be connected by links).
 // 2. Each group, singletons included, comes from a different bucket.
 // 3. Echo check: no poem outside a group may contain one of that group's hook words
@@ -17,7 +17,7 @@ export const TEMPLATES: Record<string, Template> = {
   '3+2': [3, 2],
 };
 
-export type LinkedCard = { poem: LinkedPoem; bucket: Bucket; groupIndex: number; hooks: string[] };
+export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; hooks: string[] };
 export type RoundOptions = { template?: Template; sameChapterRule?: boolean; maxAttempts?: number };
 
 type Group = { bucket: Bucket; poemIds: number[]; links: Link[] };
@@ -43,7 +43,7 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 }
 
 /** Every showable group of a given size: one poem, or 2–5 poems of one bucket connected by its links. */
-export function candidateGroups(db: LinkedDatabase, size: number): Group[] {
+export function candidateGroups(db: Database, size: number): Group[] {
   if (size === 1) return [...db.poems.keys()].map(id => ({ bucket: db.bucketOf.get(id)!, poemIds: [id], links: [] }));
   const groups: Group[] = [];
   const choose = (ids: number[], k: number, start = 0, picked: number[] = []): number[][] =>
@@ -69,16 +69,16 @@ function connected(members: number[], links: Link[]): boolean {
   return seen.size === members.length;
 }
 
-const textCache = new WeakMap<LinkedDatabase, Map<number, string>>();
-function normalizedText(db: LinkedDatabase, id: number): string {
+const textCache = new WeakMap<Database, Map<number, string>>();
+function normalizedText(db: Database, id: number): string {
   let cache = textCache.get(db);
   if (!cache) textCache.set(db, (cache = new Map()));
   if (!cache.has(id)) cache.set(id, normalizeText(db.poems.get(id)!.japanese));
   return cache.get(id)!;
 }
 
-const englishCache = new WeakMap<LinkedDatabase, Map<number, Set<string>>>();
-function glossWords(db: LinkedDatabase, id: number): Set<string> | undefined {
+const englishCache = new WeakMap<Database, Map<number, Set<string>>>();
+function glossWords(db: Database, id: number): Set<string> | undefined {
   const gloss = db.glosses.get(id);
   if (!gloss) return undefined;
   let cache = englishCache.get(db);
@@ -88,7 +88,7 @@ function glossWords(db: LinkedDatabase, id: number): Set<string> | undefined {
 }
 
 /** Returns the first broken rule for a proposed set of groups, or null when the round is fair. */
-export function roundViolation(db: LinkedDatabase, groups: readonly Group[], sameChapterRule = true): string | null {
+export function roundViolation(db: Database, groups: readonly Group[], sameChapterRule = true): string | null {
   const buckets = new Set(groups.map(group => group.bucket.bucket_id));
   if (buckets.size !== groups.length) return 'two groups from one bucket';
   const all = groups.flatMap((group, index) => group.poemIds.map(id => ({ id, index })));
@@ -118,7 +118,7 @@ export function roundViolation(db: LinkedDatabase, groups: readonly Group[], sam
  * five drawn), so every one of the 52 patterns has its real-life odds, and poems are placed
  * in the drawn positions. Passing `template` instead fixes the group sizes and shuffles.
  */
-export function generateLinkedRound(db: LinkedDatabase, seed: string, options: RoundOptions = {}): LinkedCard[] {
+export function generateRound(db: Database, seed: string, options: RoundOptions = {}): Card[] {
   if (!seed.trim()) throw new Error('A round needs a nonempty seed');
   const random = seededRandom(seed);
   let positions: number[] | undefined; // incense label for each of the five positions
@@ -135,7 +135,7 @@ export function generateLinkedRound(db: LinkedDatabase, seed: string, options: R
   for (let attempt = 0; attempt < (options.maxAttempts ?? 4000); attempt++) {
     const groups = template.map(size => pick(pools.get(size)!, random));
     if (roundViolation(db, groups, options.sameChapterRule ?? true)) continue;
-    const card = (group: Group, groupIndex: number, id: number): LinkedCard => ({
+    const card = (group: Group, groupIndex: number, id: number): Card => ({
       poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, hooks: group.links.map(link => link.hook),
     });
     if (!positions) return shuffled(groups.flatMap((group, i) => group.poemIds.map(id => card(group, i, id))), random);
@@ -145,8 +145,8 @@ export function generateLinkedRound(db: LinkedDatabase, seed: string, options: R
   throw new Error('No fair round found for this seed');
 }
 
-const pools = new WeakMap<LinkedDatabase, Map<number, Group[]>>();
-function poolCache(db: LinkedDatabase, size: number): Group[] {
+const pools = new WeakMap<Database, Map<number, Group[]>>();
+function poolCache(db: Database, size: number): Group[] {
   let cache = pools.get(db);
   if (!cache) pools.set(db, (cache = new Map()));
   if (!cache.has(size)) cache.set(size, candidateGroups(db, size));
@@ -154,7 +154,7 @@ function poolCache(db: LinkedDatabase, size: number): Group[] {
 }
 
 /** Groups as canonical labels by first appearance, e.g. [A, B, A, C, B]. */
-export function correctLabels(cards: readonly LinkedCard[]): string[] {
+export function correctLabels(cards: readonly Card[]): string[] {
   const labels = new Map<number, string>();
   return cards.map(card => {
     if (!labels.has(card.groupIndex)) labels.set(card.groupIndex, String.fromCharCode(65 + labels.size));
@@ -162,7 +162,7 @@ export function correctLabels(cards: readonly LinkedCard[]): string[] {
   });
 }
 
-export function scoreLinkedRound(cards: readonly LinkedCard[], assignments: readonly string[]) {
+export function scoreRound(cards: readonly Card[], assignments: readonly string[]) {
   if (cards.length !== 5 || assignments.length !== 5 || assignments.some(value => !value.trim()))
     throw new Error('Assign a group to every poem');
   const canon = (values: readonly string[]) => {

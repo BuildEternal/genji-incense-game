@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { areLinked, parseLinkedDatabase } from '../src/buckets';
+import { areLinked, parseDatabase } from '../src/buckets';
 import { barLevels, canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjiko';
-import { correctLabels, generateLinkedRound } from '../src/linkedRound';
+import { correctLabels, generateRound } from '../src/round';
 
-const db = parseLinkedDatabase(poemsJsonl, rawBuckets, rawGlosses);
+const db = parseDatabase(poemsJsonl, rawBuckets, rawGlosses);
 const shape = (key: string) => [...new Set(key)].map(c => [...key].filter(x => x === c).length).sort((a, b) => b - a).join('+');
 
 // Exact odds of each shape under the real draw (5 incenses × 5 packets, draw 5).
@@ -61,7 +61,7 @@ describe('rounds built from the real draw', () => {
   it('fill every shape, put poems in the drawn positions, and keep rounds fair', () => {
     const seen = new Set<string>();
     for (let i = 0; i < 1500; i++) {
-      const cards = generateLinkedRound(db, `draw-${i}`);
+      const cards = generateRound(db, `draw-${i}`);
       const labels = correctLabels(cards);
       seen.add(shape(labels.join('')));
       expect(new Set(cards.map(c => c.poem.poem_id)).size).toBe(5);
@@ -76,8 +76,8 @@ describe('rounds built from the real draw', () => {
   });
 
   it('can build 4-poem and 5-poem groups', () => {
-    expect(generateLinkedRound(db, 'x', { template: [4, 1] })).toHaveLength(5);
-    expect(new Set(generateLinkedRound(db, 'x', { template: [5] }).map(c => c.groupIndex)).size).toBe(1);
+    expect(generateRound(db, 'x', { template: [4, 1] })).toHaveLength(5);
+    expect(new Set(generateRound(db, 'x', { template: [5] }).map(c => c.groupIndex)).size).toBe(1);
   });
 });
 

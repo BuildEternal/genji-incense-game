@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
-import { areLinked, parseLinkedDatabase } from '../src/buckets';
+import { areLinked, parseDatabase } from '../src/buckets';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 
-const db = parseLinkedDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(poemsJsonl, rawBuckets);
 
-describe('linked bucket database', () => {
+describe('bucket database', () => {
   it('covers all 795 poems exactly once', () => {
     expect(db.poems.size).toBe(795);
     expect(db.buckets.flatMap(bucket => bucket.poem_ids)).toHaveLength(795);
@@ -48,6 +48,6 @@ describe('linked bucket database', () => {
   it.each(mutations)('rejects %s', (_, mutate) => {
     const copy = structuredClone(rawBuckets);
     mutate(copy);
-    expect(() => parseLinkedDatabase(poemsJsonl, copy)).toThrow();
+    expect(() => parseDatabase(poemsJsonl, copy)).toThrow();
   });
 });

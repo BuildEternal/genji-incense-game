@@ -1,10 +1,8 @@
 # Linked buckets: how the full poem database decides groups
 
 `genji_buckets.json` groups all 795 waka in `genji_poems_v2.jsonl` into 428
-buckets. It replaces the v2 `exchanges` file (kept in `archive/` with its full
-research notes) as the game-facing source of truth. Edit it directly from now
-on. `scripts/build_buckets.py` was the one-time migration and overwrites edits
-if re-run.
+buckets. It was migrated once from the earlier v2 `exchanges` file and is now
+the source of truth: edit it directly.
 
 ## The three ideas
 
@@ -26,12 +24,12 @@ For any two poems shown in one round:
 1. Linked: they may be shown as one group.
 2. Same bucket, not linked: never in the same round.
 3. Echo check: if a poem repeats a hook word of a group shown in the round, it is never shown alongside that group. This is checked in Japanese (`hook`) and in English (`hook_en`).
-4. Same chapter: never in the same round unless they are a linked group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateLinkedRound` keeps a `sameChapterRule: false` option.)
+4. Same chapter: never in the same round unless they are a linked group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateRound` keeps a `sameChapterRule: false` option.)
 5. Otherwise: free.
 
 Rule 3 applies to every hook of every group actually shown, including common words such as 月 in a moon-viewing chorus. A pair that is not linked is never shown, so it never triggers the check.
 
-`src/linkedRound.ts` implements these rules. Each round's shape comes from the real
+`src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds. A group of
 3–5 poems must be connected through its links (for 3 poems: at least two of three pairs).
 The echo check matches hook words against normalized kana. It errs on the strict
@@ -57,22 +55,20 @@ are rejected, but no unfair round gets through on that account.
 
 ## Review status
 
-Links and hooks were drafted pair by pair by Claude on 2026-11-28 from the
-Japanese text (`archive/link_review_2026-11-28.json`). They are suggestions
-pending the owner's review. Pairs judged weak or without a hook were left unlinked;
-their suggested hooks remain in the review file if a pair is ever promoted. Hooks have not yet
-been checked against English glosses: a link is only fair in English if the
-gloss renders the hook with the same word in both poems.
+Links and hooks were drafted pair by pair from the Japanese text on 2026-11-28 and
+agreed with the owner. Pairs judged weak or without a hook were left unlinked; to
+promote one later, add a link with its hook here. A link is only fair in English if
+the gloss renders the hook with the same word in both poems (see `hook_en` below).
 
 ## English glosses (`genji_glosses.json`)
 
 - One provisional English gloss per poem (795), keyed by `poem_id`, with an optional
   `note` explaining a pun or allusion English cannot carry. Notes are shown only
   after the answer, so they never act as hints.
-- Glosses for the 30 pilot poems are copied verbatim from the pilot file.
+- Glosses for 30 poems were carried over verbatim from the earlier 15-exchange pilot.
 - Where two linked poems share a hook, both glosses try to use the same English
   word for it, so an English reader can hear the echo. A word-overlap check over
-  all links was run on 2026-11-28; the pilot pairs were left as written.
+  all links was run on 2026-11-28; the 30 carried-over glosses were left as written.
 - **English echo check:** each link also has `hook_en`, the content words both
   linked glosses share (filled by `scripts/derive_hook_en.py`, using
   `scripts/english_stopwords.txt` and a light plural strip; three links were set by

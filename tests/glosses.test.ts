@@ -2,14 +2,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
-import pilot from '../data/genji_poetry_exchanges_pilot.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { parseLinkedDatabase } from '../src/buckets';
-import { mountLinkedGame } from '../src/linkedApp';
-import { candidateGroups, correctLabels, generateLinkedRound, roundViolation, TEMPLATES } from '../src/linkedRound';
+import { parseDatabase } from '../src/buckets';
+import { mountGame } from '../src/app';
+import { candidateGroups, correctLabels, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords } from '../src/normalize';
 
-const db = parseLinkedDatabase(poemsJsonl, rawBuckets, rawGlosses);
+const db = parseDatabase(poemsJsonl, rawBuckets, rawGlosses);
 
 describe('English glosses', () => {
   it('cover every poem exactly once', () => {
@@ -17,24 +16,18 @@ describe('English glosses', () => {
     expect(db.poems.size).toBe(795);
   });
 
-  it('reuse the pilot glosses verbatim', () => {
-    for (const exchange of pilot.exchanges)
-      for (const poem of exchange.poems)
-        expect(db.glosses.get(poem.poem_id)?.english).toBe(poem.english_game_gloss);
-  });
-
   it('reject glosses for unknown or duplicated poems', () => {
     const base = { translation_credits: 'test' };
-    expect(() => parseLinkedDatabase(poemsJsonl, rawBuckets, { ...base, glosses: [{ poem_id: 9999, english: 'x' }] })).toThrow(/unknown poem/);
-    expect(() => parseLinkedDatabase(poemsJsonl, rawBuckets, { ...base, glosses: [{ poem_id: 1, english: 'x' }, { poem_id: 1, english: 'y' }] })).toThrow(/Duplicate gloss/);
+    expect(() => parseDatabase(poemsJsonl, rawBuckets, { ...base, glosses: [{ poem_id: 9999, english: 'x' }] })).toThrow(/unknown poem/);
+    expect(() => parseDatabase(poemsJsonl, rawBuckets, { ...base, glosses: [{ poem_id: 1, english: 'x' }, { poem_id: 1, english: 'y' }] })).toThrow(/Duplicate gloss/);
   });
 
   it('show English with the Japanese original, and notes only after submission', () => {
     document.body.innerHTML = '<div id="app"></div>';
     const root = document.querySelector<HTMLDivElement>('#app')!;
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-    mountLinkedGame(root, db);
-    const cards = generateLinkedRound(db, 'genji-game-1#1');
+    mountGame(root, db);
+    const cards = generateRound(db, 'genji-game-1#1');
     root.querySelector<HTMLButtonElement>('#seed-button')!.click();
     root.querySelector<HTMLInputElement>('#seed')!.value = 'genji-game-1';
     root.querySelector<HTMLInputElement>('#seed')!.dispatchEvent(new Event('input'));
@@ -77,7 +70,7 @@ describe('English echo check', () => {
 
   it('generated rounds never show a group\'s English hook word in another group', () => {
     for (let i = 0; i < 100; i++) {
-      const cards = generateLinkedRound(db, `en-echo-${i}`, { template: TEMPLATES['2+2+1'] });
+      const cards = generateRound(db, `en-echo-${i}`, { template: TEMPLATES['2+2+1'] });
       for (const card of cards) {
         const words = card.bucket.links.filter(link => link.poems.every(id => cards.some(c => c.poem.poem_id === id && c.groupIndex === card.groupIndex)))
           .flatMap(link => link.hook_en!);

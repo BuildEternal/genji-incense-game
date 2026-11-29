@@ -32,6 +32,6 @@ texts sit next to the font files.
 
 ## Images
 
-None yet. Candidates (public domain, see the redesign proposal): Ogata Gekkō's *Genji gojūyon-jō*
+None yet. Candidates (public domain): Ogata Gekkō's *Genji gojūyon-jō*
 (NDL Image Bank, credit required) and Hiroshige's 1852 *Fifty-four Chapters of the Tale of Genji*
 (Art Institute of Chicago, CC0).
