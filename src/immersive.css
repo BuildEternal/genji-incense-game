@@ -150,6 +150,7 @@ html:has(.room) { color-scheme: dark; }
 .room .tray li { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; border: 1px dashed rgba(200, 163, 90, .4); color: var(--text-soft); font-size: .9rem; transition: all .3s; }
 .room .tray li.done { border-style: solid; background: rgba(200, 163, 90, .18); color: var(--text); }
 .room .tray li.now { border: 1px solid var(--gold); color: var(--night); background: var(--gold); box-shadow: 0 0 18px rgba(200, 163, 90, .6); }
+.room .tray li span { text-box: trim-both cap alphabetic; font-variant-numeric: lining-nums tabular-nums; } /* digits centered on their height, like the buttons */
 
 /* Answer board: live diagram over five dye buttons */
 .room .grouping { text-align: center; }
