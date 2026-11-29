@@ -64,7 +64,7 @@ describe('full-collection game', () => {
     expect([...root.querySelectorAll<HTMLButtonElement>('.dye')].map(b => b.dataset.poem)).toEqual(['4', '3', '2', '1', '0']);
     answer(['A', 'B', 'C', 'B']);
     expect(button('#submit-answer').disabled).toBe(true);
-    expect(root.querySelector('.live-name')!.textContent).toContain('1 poem still to color');
+    expect(root.querySelector('.live-name')!.textContent).toContain('Color 1 more poem.');
     root.querySelector<HTMLButtonElement>('.dye[data-poem="4"]')!.click(); // poem 5 → first color
     expect(root.querySelector('.live-name')!.textContent).toContain('真木柱');
     expect(button('#submit-answer').disabled).toBe(false);

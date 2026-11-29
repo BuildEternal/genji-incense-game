@@ -138,7 +138,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <button id="sound-toggle" class="icon-button sound" type="button" aria-pressed="${soundEnabled()}" aria-label="Sound" title="${soundEnabled() ? 'Sound on' : 'Sound off'}">${SOUND_ICON}</button>
       </header>
       <main id="main" class="stage stage-${phase}" tabindex="-1">${content()}</main>
-      <footer class="foot"><span>795 waka from the Tale of Genji</span><button type="button" class="link-button" id="credits-button">Credits</button></footer>`;
+      <footer class="foot"><span>795 Waka from the Tale of Genji</span><button type="button" class="link-button" id="credits-button">Credits</button></footer>`;
     bind();
     if (phase === 'reading' && !readingHeight) measureReading();
     if (focus) root.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
@@ -179,7 +179,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both speak of a towing rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
         <p class="lead">Tap a poem's circle to give it a color; tap again for the next color. Poems of one color are one group. Right-click or long-press to step back.</p>
         <div class="answer-board">
-          <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length} poem${empty.length === 1 ? '' : 's'} still to color</span>`}</p></div>
+          <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length === 5 ? 'Color all 5 poems.' : `Color ${empty.length} more poem${empty.length === 1 ? '' : 's'}.`}</span>`}</p></div>
           <div class="dye-row">${RIGHT_TO_LEFT.map(i => dyeButton(i)).join('')}</div>
           ${mode === 'easy' ? `<div class="reread-row">${RIGHT_TO_LEFT.map(i => `<button type="button" class="reread" data-poem="${i}">Reread ${i + 1}</button>`).join('')}</div>` : ''}
         </div>
@@ -235,7 +235,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
             <h2><span lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">Chapter ${first.chapter_number}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
             ${hooks.length ? `<p class="hook-line"><span>Shared wording</span> <span class="hook" lang="ja">${[...new Set(hooks)].map(escape).join(' ／ ')}</span></p>` : '<p class="fine">No other poem in this round belongs with this one.</p>'}
-            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source text</a> · Poem ${card.poem.poem_id}</p>`)}</div>`).join('')}</div>
+            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`)}</div>`).join('')}</div>
           </article>`;
         }).join('')}</div>
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {
@@ -252,7 +252,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
 
   // The game seed with a Copy button, shown the same way after each round and on the final record.
   function seedLine() {
-    return `<p class="fine seed-line">Game seed <code>${escape(seed)}</code> <button type="button" class="link-button" id="copy-seed">Copy</button></p>`;
+    return `<p class="fine seed-line">Game Seed <code>${escape(seed)}</code> <button type="button" class="link-button" id="copy-seed">Copy</button></p>`;
   }
 
   function tray() {
