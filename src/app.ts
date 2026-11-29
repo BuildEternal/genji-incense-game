@@ -52,6 +52,14 @@ const escape = (value: string | number) => String(value).replace(/[&<>"']/g, cha
 const kindLabel = { single: 'A single poem', exchange: 'A poetic exchange', chorus: 'Poems from one gathering', solo: 'Private poems' } as const;
 /** "1", "1 & 2", "1, 2 & 4". */
 export const listed = (items: readonly (string | number)[]) => items.length < 3 ? items.join(' & ') : `${items.slice(0, -1).join(', ')} & ${items.at(-1)}`;
+/**
+ * Pieces of HTML joined with a separator, each in a .keep span: a line may break between pieces
+ * but never inside one, so a title or "Chapter 14" is never split across lines.
+ */
+const keep = (pieces: readonly string[], separator = ' ·') =>
+  pieces.map((piece, i) => `<span class="keep">${piece}${i < pieces.length - 1 ? separator : ''}</span>`).join(separator.startsWith(' ') ? ' ' : '');
+/** Plain text with " · " between its parts (or "・" in Japanese), kept whole part by part. */
+const keepText = (text: string, separator = ' · ') => keep(text.split(separator).map(escape), separator.trimEnd());
 /** The hand-chosen hook words of one poem in a group, from every shown link that includes it. */
 export const marksFor = (links: Card['links'], poemId: number) => ({
   ja: links.flatMap(link => link.marks?.[poemId]?.ja ?? []),
@@ -146,16 +154,16 @@ export function mountGame(root: HTMLElement, db: Database) {
   const sharedWording = (links: Card['links']) => {
     const hooks = new Map(links.map(link => [link.hook, link.hook_gloss]));
     return `<div class="hook-line"><p class="hook-label">Shared wording</p><ul class="hooks">${[...hooks].map(([ja, en]) =>
-      `<li><span class="hook" lang="ja">${escape(ja)}</span>${en ? `<span class="hook-en">${escape(en)}</span>` : ''}</li>`).join('')}</ul></div>`;
+      `<li><span class="hook" lang="ja">${keepText(ja, '・')}</span>${en ? `<span class="hook-en">${keepText(en)}</span>` : ''}</li>`).join('')}</ul></div>`;
   };
-  const patternName = (p: GenjiPattern) => `<span class="pname"><span lang="ja">${p.ja}</span> <span class="romaji">${escape(p.romaji)}</span></span><span class="pgloss">${escape(p.english)} · Chapter ${p.chapter}</span>`;
+  const patternName = (p: GenjiPattern) => `<span class="pname"><span class="keep" lang="ja">${p.ja}</span> <span class="romaji keep">${escape(p.romaji)}</span></span><span class="pgloss">${keepText(`${p.english} · Chapter ${p.chapter}`)}</span>`;
 
   function render(focus = true) {
     popup = null; // a full render never keeps a popup; popups open on top without re-rendering
     root.innerHTML = `
       <header class="bar">
         <a class="brand" href="./" aria-label="Genji-kō home"><span lang="ja">源氏香</span><span class="brand-en">Genji-kō</span></a>
-        <span class="where">${phase === 'intro' ? '' : `${escape(roundLabel())} · ${MODES[mode].name}${tutorial ? '' : ` · ${score()} <span lang="ja">玉</span>`}`}</span>
+        <span class="where">${phase === 'intro' ? '' : keep([escape(roundLabel()), MODES[mode].name, ...(tutorial ? [] : [`${score()} <span lang="ja">玉</span>`])])}</span>
         <button id="sound-toggle" class="icon-button sound" type="button" aria-pressed="${soundEnabled()}" aria-label="Sound" title="${soundEnabled() ? 'Sound on' : 'Sound off'}">${SOUND_ICON}</button>
       </header>
       <main id="main" class="stage stage-${phase}" tabindex="-1">${content()}</main>
@@ -253,7 +261,7 @@ export function mountGame(root: HTMLElement, db: Database) {
           const first = selected[0].card.poem;
           return `<article class="group-card">
             <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1))}</p>
-            <h2><span lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">${escape(chapterEnglish(first.chapter_number))} · Chapter ${first.chapter_number}</span></h2>
+            <h2><span class="keep" lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">${keepText(`${chapterEnglish(first.chapter_number)} · Chapter ${first.chapter_number}`)}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
             ${links.length ? sharedWording(links) : '<p class="fine">No other poem in this round belongs with this one.</p>'}
             <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`, marksFor(links, card.poem.poem_id))}</div>`).join('')}</div>
