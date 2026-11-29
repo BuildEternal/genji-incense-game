@@ -4,14 +4,14 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseLinkedDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountLinkedGame, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
+import { mountLinkedGame, pairFeedback, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
 import { correctLabels, generateLinkedRound } from '../src/linkedRound';
 
 // Japanese-only database (no glosses): the fallback display.
 const db = parseLinkedDatabase(poemsJsonl, rawBuckets);
 let root: HTMLDivElement;
 const button = (id: string) => root.querySelector<HTMLButtonElement>(id)!;
-// Colour each poem: label A = first dye (one click), B = second (two clicks), …
+// Color each poem: label A = first dye (one click), B = second (two clicks), …
 const answer = (labels: string[]) => labels.forEach((label, i) => {
   for (let k = 0; k <= label.charCodeAt(0) - 65; k++) root.querySelector<HTMLButtonElement>(`.dye[data-poem="${i}"]`)!.click();
 });
@@ -50,7 +50,7 @@ describe('full-collection game', () => {
     for (const hook of cards.flatMap(card => card.hooks)) expect(hookText).toContain(hook);
   });
 
-  it('cycles colour buttons, draws the pattern live, and enables submit only when all are coloured', () => {
+  it('cycles color buttons, draws the pattern live, and enables submit only when all are colored', () => {
     useSeed('genji-game-1');
     button('#start-button').click();
     readAll();
@@ -59,11 +59,11 @@ describe('full-collection game', () => {
     expect([...root.querySelectorAll<HTMLButtonElement>('.dye')].map(b => b.dataset.poem)).toEqual(['4', '3', '2', '1', '0']);
     answer(['A', 'B', 'C', 'B']);
     expect(button('#submit-answer').disabled).toBe(true);
-    expect(root.querySelector('.live-name')!.textContent).toContain('1 poem still to colour');
-    root.querySelector<HTMLButtonElement>('.dye[data-poem="4"]')!.click(); // poem 5 → first colour
+    expect(root.querySelector('.live-name')!.textContent).toContain('1 poem still to color');
+    root.querySelector<HTMLButtonElement>('.dye[data-poem="4"]')!.click(); // poem 5 → first color
     expect(root.querySelector('.live-name')!.textContent).toContain('真木柱');
     expect(button('#submit-answer').disabled).toBe(false);
-    // Cycling past the fifth colour wraps to the first; right-click steps back.
+    // Cycling past the fifth color wraps to the first; right-click steps back.
     const first = root.querySelector<HTMLButtonElement>('.dye[data-poem="0"]')!;
     expect(first.className).toContain('dye-ai');
     for (let k = 0; k < 5; k++) root.querySelector<HTMLButtonElement>('.dye[data-poem="0"]')!.click();
@@ -87,7 +87,8 @@ describe('full-collection game', () => {
       if (round % 2 === 0) expected++;
       answer(labels);
       button('#submit-answer').click();
-      expect(root.textContent).toContain('Feedback only');
+      expect(root.querySelector('.pairs')!.textContent).toContain('pair');
+      expect(root.textContent!.includes('does not change your score')).toBe(round % 2 !== 0);
       button('#next-round').click();
     }
     expect(root.querySelector('h1')!.textContent).toContain(`${expected} 玉`);
@@ -185,5 +186,16 @@ describe('credits', () => {
     button('#close-popup').click();
     expect(root.querySelector('.popup')).toBeNull();
     expect(root.textContent).not.toContain('English pilot');
+  });
+});
+
+describe('pair feedback', () => {
+  it('says how many pairs that belong together were joined, and any wrong joins', () => {
+    expect(pairFeedback({ actualPairs: 2, matchingPairsFound: 1, falseMatches: 1 }))
+      .toBe('You put together 1 of the 2 pairs of poems that belong together. You also joined 1 pair that does not belong together.');
+    expect(pairFeedback({ actualPairs: 2, matchingPairsFound: 2, falseMatches: 0 })).toBe('You put together both pairs of poems that belong together.');
+    expect(pairFeedback({ actualPairs: 1, matchingPairsFound: 1, falseMatches: 0 })).toBe('You put together the one pair of poems that belong together.');
+    expect(pairFeedback({ actualPairs: 0, matchingPairsFound: 0, falseMatches: 3 }))
+      .toBe('No two poems in this round belonged together. You also joined 3 pairs that do not belong together.');
   });
 });

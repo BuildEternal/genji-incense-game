@@ -5,7 +5,7 @@ import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from '
 import './immersive.css';
 
 // Full-collection game: a game of five rounds, played like Genji-kō.
-// Each round's shape comes from the real draw (see genjiko.ts). Players answer by colouring
+// Each round's shape comes from the real draw (see genjiko.ts). Players answer by coloring
 // five buttons (right to left, like the diagram's lines); a round scores only if the whole
 // pattern is right (marked 玉, gyoku). English gloss first, Japanese original beside it.
 // Visuals are CSS and code-drawn SVG; sounds are found recordings (ASSETS.md).
@@ -15,7 +15,7 @@ export const ROUNDS_PER_GAME = 5;
 const MODES: Record<Mode, { name: string; text: string }> = {
   easy: { name: 'Easy', text: 'Reopen any poem while you group them.' },
   normal: { name: 'Normal', text: 'Each poem is gone once you move on.' },
-  hard: { name: 'Hard', text: 'As normal, with unrelated poems from the same chapter.' },
+  hard: { name: 'Hard', text: 'Like Normal, but unrelated poems can come from the same chapter, so a shared setting may mislead you.' },
 };
 // Code-drawn speaker; the waves hide and a cross shows when sound is off (CSS, by aria-pressed).
 const SOUND_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke-width="1.2"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`;
@@ -34,7 +34,7 @@ const CREDITS = `<h2>Credits</h2>
 <p><a href="https://github.com/productiontype/Newsreader" target="_blank" rel="noopener noreferrer">Newsreader</a> by Production Type and <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener noreferrer">Noto Serif JP</a> by Google, both under the SIL Open Font License 1.1.</p>
 <p>The Genji-kō patterns, smoke and seals are drawn in code.</p>`;
 
-/** The five dye colours of the answer buttons, with a numeral mark so colour is never the only cue. */
+/** The five dye colors of the answer buttons, with a numeral mark so color is never the only cue. */
 export const DYES = [
   { id: 'ai', name: 'Indigo', mark: '一' },
   { id: 'beni', name: 'Safflower', mark: '二' },
@@ -52,6 +52,18 @@ const escape = (value: string | number) => String(value).replace(/[&<>"']/g, cha
 const kindLabel = { single: 'A single poem', exchange: 'A poetic exchange', chorus: 'Poems from one gathering', solo: 'Private poems' } as const;
 const RIGHT_TO_LEFT = [4, 3, 2, 1, 0]; // display order: poem 1 on the right
 
+/** Plain-language feedback on pairs of poems, e.g. "You put together 1 of the 2 pairs that belong together." */
+export function pairFeedback({ actualPairs, matchingPairsFound, falseMatches }: { actualPairs: number; matchingPairsFound: number; falseMatches: number }): string {
+  const pairs = (n: number) => `${n} pair${n === 1 ? '' : 's'}`;
+  const found = actualPairs === 0
+    ? 'No two poems in this round belonged together.'
+    : matchingPairsFound === actualPairs
+      ? `You put together ${actualPairs === 1 ? 'the one pair' : actualPairs === 2 ? 'both pairs' : `all ${pairs(actualPairs)}`} of poems that belong together.`
+      : `You put together ${matchingPairsFound} of the ${pairs(actualPairs)} of poems that belong together.`;
+  const wrong = falseMatches ? ` You also joined ${pairs(falseMatches)} that ${falseMatches === 1 ? 'does' : 'do'} not belong together.` : '';
+  return found + wrong;
+}
+
 type RoundRecord = { cards: LinkedCard[]; assignments: string[]; exact: boolean };
 
 export function tutorialCards(db: LinkedDatabase): LinkedCard[] {
@@ -65,11 +77,11 @@ export function tutorialCards(db: LinkedDatabase): LinkedCard[] {
   });
 }
 
-/** Groups of positions (1–5) from colour indexes; uncoloured positions stand alone. */
-function groupsFrom(colours: readonly (number | null)[]): number[][] {
+/** Groups of positions (1–5) from color indexes; uncolored positions stand alone. */
+function groupsFrom(colors: readonly (number | null)[]): number[][] {
   const groups = new Map<string, number[]>();
-  colours.forEach((colour, i) => {
-    const key = colour === null ? `empty-${i}` : `c${colour}`;
+  colors.forEach((color, i) => {
+    const key = color === null ? `empty-${i}` : `c${color}`;
     groups.set(key, [...(groups.get(key) ?? []), i + 1]);
   });
   return [...groups.values()];
@@ -91,15 +103,15 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   let round = 0;
   let cards: LinkedCard[] = [];
   let position = 0;
-  let colours: (number | null)[] = Array(5).fill(null);
+  let colors: (number | null)[] = Array(5).fill(null);
   let history: RoundRecord[] = [];
   let readingHeight = 0; // reserved height of the reading slip for this round (0 = not measured yet)
   let popup: number | 'credits' | null = null; // poem index for the easy-mode reread popup, or the credits
 
   root.classList.add('room');
 
-  const assignments = () => colours.map(c => (c === null ? '' : String.fromCharCode(65 + c)));
-  const complete = () => colours.every(c => c !== null);
+  const assignments = () => colors.map(c => (c === null ? '' : String.fromCharCode(65 + c)));
+  const complete = () => colors.every(c => c !== null);
   const score = () => history.filter(record => record.exact).length;
   const roundLabel = () => tutorial ? 'Practice' : phase === 'summary' ? 'Evening complete' : `Round ${round + 1} of ${ROUNDS_PER_GAME}`;
   const tip = (text: string) => tutorial ? `<aside class="tip"><span class="tip-mark">Practice</span> ${text}</aside>` : '';
@@ -138,8 +150,8 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <p class="lead">In Genji-kō, guests smell five incenses and say which were the same, answering with one of fifty-two patterns named for the chapters of the Tale. Tonight the incense is poetry.</p>
         <ol class="steps">
           <li><strong>Listen</strong> Five poems arrive one by one. Poems that belong together share an image; some stand alone.</li>
-          <li><strong>Remember</strong> Each poem is folded away once you move on.</li>
-          <li><strong>Answer</strong> Colour the five poems into groups to form the pattern. Only an exact pattern earns a 玉.</li>
+          <li><strong>Remember</strong> On Normal and Hard, each poem is folded away once you move on.</li>
+          <li><strong>Answer</strong> Color the five poems into groups to form the pattern. Only an exact pattern earns a 玉.</li>
         </ol>
         <fieldset class="modes"><legend>Difficulty</legend>${(Object.keys(MODES) as Mode[]).map(m =>
           `<label class="mode${m === mode ? ' chosen' : ''}"><input type="radio" name="mode" value="${m}" ${m === mode ? 'checked' : ''}><strong>${MODES[m].name}</strong><span>${MODES[m].text}</span></label>`).join('')}</fieldset>
@@ -157,16 +169,16 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       </section>`;
 
     if (phase === 'grouping') {
-      const groups = groupsFrom(colours);
-      const empty = colours.flatMap((c, i) => (c === null ? [i + 1] : []));
+      const groups = groupsFrom(colors);
+      const empty = colors.flatMap((c, i) => (c === null ? [i + 1] : []));
       const pattern = complete() ? patternFor(assignments()) : null;
       return `
       <section class="grouping">
         <h1 tabindex="-1">Which poems <em>belong together?</em></h1>
-        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both pull on a rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one colour, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
-        <p class="lead">Tap a poem to give it a colour; tap again for the next. Poems of one colour are one group. Right-click or long-press to step back.</p>
+        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both pull on a rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
+        <p class="lead">Tap a poem to give it a color; tap again for the next. Poems of one color are one group. Right-click or long-press to step back.</p>
         <div class="answer-board">
-          <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length} poem${empty.length === 1 ? '' : 's'} still to colour</span>`}</p></div>
+          <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length} poem${empty.length === 1 ? '' : 's'} still to color</span>`}</p></div>
           <div class="dye-row">${RIGHT_TO_LEFT.map(i => dyeButton(i)).join('')}</div>
           ${mode === 'easy' ? `<div class="reread-row">${RIGHT_TO_LEFT.map(i => `<button type="button" class="reread" data-poem="${i}">Reread ${i + 1}</button>`).join('')}</div>` : ''}
         </div>
@@ -212,7 +224,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
           <figure><figcaption>Your answer</figcaption>${patternSvg(answered.groups, `${answered.ja} ${answered.romaji}`, { wide: true, className: 'mine' })}<p>${patternName(answered)}</p></figure>
           ${result.exact ? '' : `<figure><figcaption>The incense was</figcaption>${patternSvg(actual.groups, `${actual.ja} ${actual.romaji}`, { wide: true, className: 'draw' })}<p>${patternName(actual)}</p></figure>`}
         </div>
-        <p class="pairs">${result.actualPairs ? `You found ${result.matchingPairsFound} of ${result.actualPairs} matching pair${result.actualPairs === 1 ? '' : 's'}` : 'No poems in this round belonged together'}${result.falseMatches ? `, and joined ${result.falseMatches} pair${result.falseMatches === 1 ? '' : 's'} that do not match` : ''}. <span class="fine">Feedback only; the score counts exact patterns.</span></p>
+        <div class="pairs"><p>${escape(pairFeedback(result))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a 玉 needs the exact pattern.</p>'}</div>
         <div class="groups">${groupIndexes.map(groupIndex => {
           const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
           const { bucket, hooks } = selected[0].card;
@@ -243,16 +255,16 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   }
 
   function dyeButton(i: number) {
-    const colour = colours[i];
-    const dye = colour === null ? null : DYES[colour];
-    const label = `Poem ${i + 1}: ${dye ? dye.name : 'no colour yet'}`;
+    const color = colors[i];
+    const dye = color === null ? null : DYES[color];
+    const label = `Poem ${i + 1}: ${dye ? dye.name : 'no color yet'}`;
     return `<div class="dye-slot"><button type="button" class="dye${dye ? ` dye-${dye.id}` : ' empty'}" data-poem="${i}" aria-label="${label}" title="${label}">${dye ? `<span lang="ja">${dye.mark}</span>` : ''}</button><span class="dye-no">${i + 1}</span></div>`;
   }
 
   // The tip and slip for one reading position. All five are measured off-screen at the start of
   // a round so the space below can be reserved for the tallest, keeping the controls still.
   function readingSlip(i: number, animate: boolean) {
-    const tipText = i === 0 ? 'Read the poem and notice its images. In a real round it folds away for good when you continue.' : i === 4 ? 'Last poem. Next you colour all five from memory.' : 'Does this poem share an image with one you have read? Some poems match nothing.';
+    const tipText = i === 0 ? 'Read the poem and notice its images. In a real round it folds away for good when you continue.' : i === 4 ? 'Last poem. Next you color all five from memory.' : 'Does this poem share an image with one you have read? Some poems match nothing.';
     return `${tip(tipText)}<article class="slip${animate ? ' unfold' : ''}"><p class="slip-no">${i + 1}</p>${slip(cards[i].poem)}</article>`;
   }
 
@@ -324,7 +336,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
 
   function startRound() {
     cards = tutorial ? tutorialCards(db) : generateLinkedRound(db, roundSeed(round), { sameChapterRule: mode !== 'hard' });
-    colours = Array(5).fill(null);
+    colors = Array(5).fill(null);
     position = 0;
     readingHeight = 0;
     play('begin');
@@ -345,9 +357,9 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   }
 
   function cycle(i: number, step: 1 | -1) {
-    const current = colours[i];
-    colours[i] = current === null ? (step === 1 ? 0 : DYES.length - 1) : (current + step + DYES.length) % DYES.length;
-    const joined = colours.some((c, j) => j !== i && c === colours[i]);
+    const current = colors[i];
+    colors[i] = current === null ? (step === 1 ? 0 : DYES.length - 1) : (current + step + DYES.length) % DYES.length;
+    const joined = colors.some((c, j) => j !== i && c === colors[i]);
     play(joined ? 'pluck' : 'click');
     render(false);
     root.querySelector<HTMLButtonElement>(`.dye[data-poem="${i}"]`)?.focus();

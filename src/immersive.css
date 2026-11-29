@@ -211,6 +211,8 @@ html:has(.room) { color-scheme: dark; }
   to { opacity: 1; transform: scale(1) rotate(-4deg); }
 }
 .room .pairs { color: var(--text-soft); max-width: 40rem; margin: 1rem auto 2rem; }
+.room .pairs p { margin: 0; }
+.room .pairs p + p { margin-top: .5rem; }
 .room .groups { display: grid; gap: 1.5rem; text-align: left; }
 .room .group-card { padding: 1.5rem; background: rgba(42, 30, 25, .6); border: 1px solid rgba(200, 163, 90, .2); animation: fade-up .5s ease both; }
 .room .group-card:nth-child(2) { animation-delay: .12s; }
