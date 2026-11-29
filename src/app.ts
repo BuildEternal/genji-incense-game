@@ -1,5 +1,5 @@
 import type { Database } from './buckets';
-import { PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
+import { chapterEnglish, PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
 import { correctLabels, generateRound, scoreRound, type Card } from './round';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
 import './style.css';
@@ -214,7 +214,7 @@ export function mountGame(root: HTMLElement, db: Database) {
       return `
       <section class="summary">
         <div class="record">
-          <p class="record-head" lang="ja">香之記</p>
+          <p class="record-head"><span lang="ja">香之記</span><span class="record-en">Record of the Incense</span></p>
           <h1 tabindex="-1">${score()} <span lang="ja">玉</span> <em>of ${ROUNDS_PER_GAME}</em></h1>
           <p class="lead">${score() === ROUNDS_PER_GAME ? 'Every pattern named. A perfect evening.' : score() ? 'Each <span lang="ja">玉</span> is a pattern named exactly.' : 'No <span lang="ja">玉</span> tonight. The patterns grow easier to hear with practice.'}</p>
           <ol class="record-rounds">${history.map((record, i) => {
@@ -224,7 +224,7 @@ export function mountGame(root: HTMLElement, db: Database) {
         </div>
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: patterns that came up tonight. Sealed <span lang="ja">玉</span>: the ones you named exactly.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
-          return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
+          return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span><span class="chart-en">${escape(p.english)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions"><button class="primary" id="new-game" type="button">New Game</button><button class="secondary" id="replay-game" type="button">Replay</button></div>
         ${seedLine()}
@@ -253,7 +253,7 @@ export function mountGame(root: HTMLElement, db: Database) {
           const first = selected[0].card.poem;
           return `<article class="group-card">
             <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1))}</p>
-            <h2><span lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">Chapter ${first.chapter_number}</span></h2>
+            <h2><span lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">${escape(chapterEnglish(first.chapter_number))} · Chapter ${first.chapter_number}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
             ${links.length ? sharedWording(links) : '<p class="fine">No other poem in this round belongs with this one.</p>'}
             <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`, marksFor(links, card.poem.poem_id))}</div>`).join('')}</div>
@@ -262,7 +262,7 @@ export function mountGame(root: HTMLElement, db: Database) {
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
           const cls = key === patternKey(actual) ? ' seen' : key === patternKey(answered) ? ' guess' : '';
-          return `<div class="chart-cell${cls}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
+          return `<div class="chart-cell${cls}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span><span class="chart-en">${escape(p.english)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions">${tutorial
           ? '<button class="primary" id="start-after-tutorial" type="button">Begin Game</button>'

@@ -72,8 +72,8 @@ describe('English shared wording', () => {
 
 describe('Hook marks', () => {
   const links = db.buckets.flatMap(bucket => bucket.links);
-  const wholeWord = (text: string, phrase: string) =>
-    new RegExp(`(?<![A-Za-z])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`).test(text);
+  const wordPattern = (phrase: string) =>
+    new RegExp(`(?<![A-Za-z])${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`, 'g');
 
   it('mark the hook in both poems of every link, in words each poem really has', () => {
     for (const link of links) {
@@ -84,14 +84,26 @@ describe('Hook marks', () => {
         const english = db.glosses.get(id)!.english;
         expect(ja.length, `${id} ${link.hook}`).toBeGreaterThan(0);
         for (const word of ja) expect(japanese.includes(word) && !word.includes('/'), `${id} ${word}`).toBe(true);
-        for (const word of en) expect(wholeWord(english, word), `${id} ${word}`).toBe(true);
+        for (const word of en) expect(english.match(wordPattern(word)), `${id} ${word}`).not.toBeNull();
       }
     }
   });
 
-  it('keep a single kana mark to one place in its poem', () => {
-    for (const link of links) for (const id of link.poems) for (const word of link.marks![id].ja) {
-      if (/^[\u3041-\u309f]$/.test(word)) expect(db.poems.get(id)!.japanese.split(word).length - 1, `${id} ${word}`).toBe(1);
+  it('match each mark only once in its poem, unless every match was checked by hand', () => {
+    // Every occurrence of a mark is marked, so a mark found twice must mean the same word both
+    // times. These were each read and are right (おやのおや, ふちもまことのふち, a repeated word).
+    // "moon" in 294 also occurs inside "moon-laurel", which is marked whole.
+    const checked = new Set(['225 なかむ', '314 おや', '396 から衣', '472 ふち', '60 dream', '161 world', '294 moon',
+      '302 pine', '314 parent', '396 Chinese robe', '472 pool', '479 flower', '703 dew', '782 cast']);
+    for (const link of links) for (const id of link.poems) {
+      const { ja, en } = link.marks![id];
+      const japanese = db.poems.get(id)!.japanese;
+      const english = db.glosses.get(id)!.english;
+      for (const word of ja) if (japanese.split(word).length > 2) expect(checked, `${id} ${word}`).toContain(`${id} ${word}`);
+      for (const word of en) {
+        const count = english.match(wordPattern(word))!.length;
+        if (count > 1) expect(checked, `${id} ${word}`).toContain(`${id} ${word}`);
+      }
     }
   });
 

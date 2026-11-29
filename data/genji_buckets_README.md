@@ -93,8 +93,9 @@ the gloss renders the hook with the same word in both poems (see `hook_en` below
   `住吉` can be `すみのえ`, `塩焼く煙` can be `たくも`, and one side of an A/B hook
   appears in only one poem. English is marked only where the gloss renders something
   present in that poem's Japanese. Drafted by a matcher and then reviewed by hand,
-  link by link, on 2026-11-29; tests check that every mark is found in its poem and
-  that every linked poem has at least one Japanese mark. Display only: the echo
+  link by link, on 2026-11-29. Tests check that every mark is found in its poem,
+  that every linked poem has at least one Japanese mark, and that a mark found more
+  than once in its poem is on a short list of repeats checked by hand (おやのおや). Display only: the echo
   check does not use them.
 - Not reviewed by a specialist. Corrections are welcome and need only an edit to
   this file.
