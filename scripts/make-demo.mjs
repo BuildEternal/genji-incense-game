@@ -13,5 +13,5 @@ const js = await readFile(asset(script[1]), 'utf8');
 const css = await readFile(asset(stylesheet[1]), 'utf8');
 html = html.replace(script[0], () => `<script type="module">${js.replace(/<\/script/gi, '<\\/script')}</script>`);
 html = html.replace(stylesheet[0], () => `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`);
-await writeFile(resolve(directory, 'genji-poetry-demo.html'), html);
-console.log('Offline demo: dist/genji-poetry-demo.html');
+await writeFile(resolve(directory, 'genji-ko.html'), html);
+console.log('Offline demo: dist/genji-ko.html');

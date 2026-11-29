@@ -110,8 +110,6 @@ export function mountGame(root: HTMLElement, db: Database) {
   let readingHeight = 0; // reserved height of the reading slip for this round (0 = not measured yet)
   let popup: Popup | null = null; // poem index for the easy-mode reread popup, the credits, or the seed form
 
-  root.classList.add('room');
-
   const assignments = () => colors.map(c => (c === null ? '' : String.fromCharCode(65 + c)));
   const complete = () => colors.every(c => c !== null);
   const score = () => history.filter(record => record.exact).length;

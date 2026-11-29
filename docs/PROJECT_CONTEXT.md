@@ -1,4 +1,4 @@
-# PROJECT_CONTEXT.md — Genji-kō Poetry Exchange Game
+# PROJECT_CONTEXT.md — 源氏香 Genji-kō
 
 **Project owner:** Aaron Epshteyn (Boston University; Computer Science, Linguistics, and Japanese)  
 **Origin:** Creative final project for a course on *The Tale of Genji*, Fall 2026  
@@ -26,7 +26,8 @@ difficulty. Sound uses found CC0/CC BY recordings and the fonts are OFL subsets
 The 15-exchange pilot (`genji_poetry_exchanges_pilot.json`, its README, and the
 small prototype that played it), the v2 exchange files, and the one-time
 migration script were removed on 29 November 2026; they remain in git history.
-Their 30 English glosses live on in `../data/genji_glosses.json`. Sections below
+Their 30 English glosses live on in `../data/genji_glosses.json`. The working title "Genji-kō Poetry Exchange" was retired at the same time;
+the game is titled 源氏香 Genji-kō. Sections below
 that name those files, the `GK-` exchange IDs, or `exchange_id` describe that
 earlier stage. The 22 November follow-up below describes the pilot prototype.
 

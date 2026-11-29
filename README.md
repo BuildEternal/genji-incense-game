@@ -1,4 +1,4 @@
-# Genji-kō Poetry Exchange
+# 源氏香 Genji-kō
 
 A small browser game modeled on **Genji-kō (源氏香)**, the incense game named after
 *The Tale of Genji*. In Genji-kō, guests smell five incenses and answer with one of
@@ -41,7 +41,7 @@ npm run dev       # local dev server; open the Local URL Vite prints
 npm test          # Vitest logic and interface tests
 npm run build     # type-check and build static files into dist/
 npm run preview   # serve the build locally
-npm run demo      # build, then package dist/genji-poetry-demo.html
+npm run demo      # build, then package dist/genji-ko.html
 ```
 
 `npm run demo` writes a single self-contained HTML file with the app, data, fonts and
