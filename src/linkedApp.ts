@@ -149,17 +149,17 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       <section class="title">
         <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
         <h1 tabindex="-1"><span class="title-ja" lang="ja">源氏香</span><span class="title-en">Genji-kō</span></h1>
-        <p class="lead">In Genji-kō, guests smell five incenses and say which were the same, answering with one of fifty-two patterns named for the chapters of the Tale. Tonight the incense is poetry, across five rounds.</p>
+        <p class="lead">In Genji-kō, guests smell five incenses and say which were the same, answering with one of fifty-two patterns named after chapters of the Tale. Tonight the incense is poetry, across five rounds.</p>
         <ol class="steps">
-          <li><strong>Listen</strong> Five poems arrive one by one. Poems that belong together share an image; some stand alone.</li>
+          <li><strong>Listen</strong> Five poems arrive one by one. Poems that belong together come from one moment in the Tale and echo each other's wording or imagery. Some stand alone.</li>
           <li><strong>Remember</strong> On Normal and Hard, each poem is folded away once you move on.</li>
           <li><strong>Answer</strong> Color the five poems into groups to form the pattern. Only an exact pattern earns a <span lang="ja">玉</span>.</li>
         </ol>
         <fieldset class="modes"><legend>Difficulty</legend>${(Object.keys(MODES) as Mode[]).map(m =>
           `<label class="mode${m === mode ? ' chosen' : ''}"><input type="radio" name="mode" value="${m}" ${m === mode ? 'checked' : ''}><strong>${MODES[m].name}</strong><span>${MODES[m].text}</span></label>`).join('')}</fieldset>
         <div class="actions"><button id="start-button" class="primary" type="button">Begin</button><button id="tutorial-button" class="secondary" type="button">Practice Round</button></div>
-        <details class="seed"><summary>Replay a Game</summary><label for="seed">Game seed</label><input id="seed" maxlength="100" value="${escape(typedSeed)}" placeholder="Blank for a new game" autocomplete="off" spellcheck="false"><p>Leave it blank for a new game each time. Enter a seed from a record sheet, with the same difficulty, to replay those five rounds.</p></details>
-        <p class="fine">Research prototype · English glosses, groupings, and hooks are provisional.</p>
+        <details class="seed"><summary>Replay a Game</summary><label for="seed">Game seed</label><input id="seed" maxlength="100" value="${escape(typedSeed)}" placeholder="Blank for a new game" autocomplete="off" spellcheck="false"><p>Leave it blank for a new game each time. Enter a seed from a final record, with the same difficulty, to replay those five rounds.</p></details>
+        <p class="fine">Research prototype · English glosses, groupings, and shared wording are provisional.</p>
       </section>`;
 
     if (phase === 'reading') return `
@@ -177,8 +177,8 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       return `
       <section class="grouping">
         <h1 tabindex="-1">Which poems <em>belong together?</em></h1>
-        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both pull on a rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
-        <p class="lead">Tap a poem to give it a color; tap again for the next. Poems of one color are one group. Right-click or long-press to step back.</p>
+        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both speak of a towing rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
+        <p class="lead">Tap a poem's circle to give it a color; tap again for the next color. Poems of one color are one group. Right-click or long-press to step back.</p>
         <div class="answer-board">
           <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length} poem${empty.length === 1 ? '' : 's'} still to color</span>`}</p></div>
           <div class="dye-row">${RIGHT_TO_LEFT.map(i => dyeButton(i)).join('')}</div>
@@ -266,7 +266,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   // The tip and slip for one reading position. All five are measured off-screen at the start of
   // a round so the space below can be reserved for the tallest, keeping the controls still.
   function readingSlip(i: number, animate: boolean) {
-    const tipText = i === 0 ? 'Read the poem and notice its images. In a real round it folds away for good when you continue.' : i === 4 ? 'Last poem. Next you color all five from memory.' : 'Does this poem share an image with one you have read? Some poems match nothing.';
+    const tipText = i === 0 ? `Read the poem and notice its wording and imagery. ${mode === 'easy' ? 'On Easy you can reopen it while grouping.' : 'Once you continue, you will not see it again until the answer.'}` : i === 4 ? `Last poem. Next you color all five${mode === 'easy' ? '' : ' from memory'}.` : 'Does this poem echo the wording or imagery of one you have read? Some poems match nothing.';
     return `${tip(tipText)}<article class="slip${animate ? ' unfold' : ''}"><p class="slip-no">${i + 1}</p>${slip(cards[i].poem)}</article>`;
   }
 
