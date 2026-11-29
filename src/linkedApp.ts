@@ -10,12 +10,11 @@ import './immersive.css';
 // pattern is right (marked 玉, gyoku). English gloss first, Japanese original beside it.
 // Visuals are CSS and code-drawn SVG; sounds are found recordings (ASSETS.md).
 
-export type Mode = 'easy' | 'normal' | 'hard';
+export type Mode = 'easy' | 'normal';
 export const ROUNDS_PER_GAME = 5;
 const MODES: Record<Mode, { name: string; text: string }> = {
   easy: { name: 'Easy', text: 'Reopen any poem while you group them.' },
   normal: { name: 'Normal', text: 'Each poem is gone once you move on.' },
-  hard: { name: 'Hard', text: 'Like Normal, but unrelated poems can come from the same chapter.' },
 };
 // Code-drawn speaker; the waves hide and a cross shows when sound is off (CSS, by aria-pressed).
 const SOUND_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke-width="1.2"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`;
@@ -152,7 +151,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <p class="lead">In Genji-kō, guests smell five incenses and say which were the same, answering with one of fifty-two patterns named after chapters of the Tale. Tonight the incense is poetry, across five rounds.</p>
         <ol class="steps">
           <li><strong>Listen</strong> Five poems arrive one by one. Poems that belong together come from one moment in the Tale and echo each other's wording or imagery. Some stand alone.</li>
-          <li><strong>Remember</strong> On Normal and Hard, each poem is folded away once you move on.</li>
+          <li><strong>Remember</strong> Each poem folds away once you move on. On Easy you can reopen them while grouping.</li>
           <li><strong>Answer</strong> Color the five poems into groups to form the pattern. Only an exact pattern earns a <span lang="ja">玉</span>.</li>
         </ol>
         <fieldset class="modes"><legend>Difficulty</legend>${(Object.keys(MODES) as Mode[]).map(m =>
@@ -337,7 +336,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   }
 
   function startRound() {
-    cards = tutorial ? tutorialCards(db) : generateLinkedRound(db, roundSeed(round), { sameChapterRule: mode !== 'hard' });
+    cards = tutorial ? tutorialCards(db) : generateLinkedRound(db, roundSeed(round));
     colors = Array(5).fill(null);
     position = 0;
     readingHeight = 0;

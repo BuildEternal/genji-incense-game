@@ -75,7 +75,7 @@ Group poems according to **documented exchanges**, not shared chapter, speaker i
 | English text | **[WORKING BASELINE]** | Provisional in-house glosses for all 795 poems in `data/genji_glosses.json` (pilot glosses reused verbatim). The full game shows English first with the Japanese original beneath; pun notes appear only at the reveal. |
 | Difficulty must be controlled statistically | **[DECIDED as a goal]** | Randomness cannot be completely uncontrolled. Specific thresholds/features are not yet fixed. |
 | Traditional Genji-kō diagram presentation | **[TENTATIVE]** | Potentially elegant and culturally relevant; no UI specification or implementation yet. |
-| A hard mode with broader motif clusters | **[DEFERRED]** | Only if explicitly separated from 'true historical exchange' grouping; it changes the ground-truth definition. |
+| A hard mode with broader motif clusters | **[DEFERRED]** | Only if explicitly separated from 'true historical exchange' grouping; it changes the ground-truth definition. A first Hard mode that only lifted the same-chapter rule was removed on 2026-11-29: about 10% of its rounds differed from Normal, and players cannot see chapters during play. |
 
 ### Example answer semantics
 

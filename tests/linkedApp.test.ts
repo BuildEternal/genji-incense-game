@@ -73,12 +73,11 @@ describe('full-collection game', () => {
   });
 
   it('plays five rounds, counts only exact patterns, and summarizes', () => {
-    chooseMode('hard');
     useSeed('genji-game-1');
     button('#start-button').click();
     let expected = 0;
     for (let round = 0; round < ROUNDS_PER_GAME; round++) {
-      const cards = generateLinkedRound(db, `genji-game-1#${round + 1}`, { sameChapterRule: false });
+      const cards = generateLinkedRound(db, `genji-game-1#${round + 1}`);
       expect(root.querySelector('.where')!.textContent).toContain(`Round ${round + 1} of ${ROUNDS_PER_GAME}`);
       readAll();
       const right = correctLabels(cards);

@@ -31,7 +31,7 @@ to your computer. Previews may need restarting after the environment resumes;
 
 1. The game opens on the **full collection** (795 waka), each shown as a provisional
    English gloss with the Japanese original beneath it (`data/genji_glosses.json`).
-   Choose easy (reread while grouping), normal, or hard (unrelated poems may share a chapter), and
+   Choose easy (reread while grouping) or normal, and
    optionally play an unscored practice round first.
 2. A game is five rounds. Each round's shape comes from the real Genji-kō draw
    (25 packets, 5 drawn; `src/genjiko.ts`), so every pattern has its real odds.
