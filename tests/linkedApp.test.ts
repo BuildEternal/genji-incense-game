@@ -4,7 +4,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseLinkedDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountLinkedGame, groupFeedback, poemsInRightGroup, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
+import { mountLinkedGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/linkedApp';
 import { correctLabels, generateLinkedRound } from '../src/linkedRound';
 
 // Japanese-only database (no glosses): the fallback display.
@@ -204,6 +204,10 @@ describe('next poem', () => {
 });
 
 describe('seed form', () => {
+  it('makes short random seeds without a prefix or look-alike characters', () => {
+    for (let i = 0; i < 50; i++) expect(randomSeed()).toMatch(/^[a-hjkmnp-z2-9]{6}$/);
+  });
+
   it('opens from the intro, enables Play only with a seed, and cancels back', () => {
     document.body.innerHTML = '<div id="app"></div>';
     root = document.querySelector<HTMLDivElement>('#app')!;

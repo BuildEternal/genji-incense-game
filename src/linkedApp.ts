@@ -90,11 +90,11 @@ function groupsFrom(colors: readonly (number | null)[]): number[][] {
   return [...groups.values()];
 }
 
-/** A short, shareable seed such as "genji-4f7k2q". */
+/** A short, shareable seed such as "4f7k2q": six characters from an alphabet without look-alikes (no i, l, o, 0, 1). */
 export function randomSeed(): string {
   const bytes = new Uint8Array(6);
   crypto.getRandomValues(bytes);
-  return `genji-${[...bytes].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('')}`;
+  return [...bytes].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 }
 
 export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
@@ -246,7 +246,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <div class="actions">${tutorial
           ? '<button class="primary" id="start-after-tutorial" type="button">Begin Game</button>'
           : `<button class="primary" id="next-round" type="button">${last ? 'Final Record' : 'Next Round'}</button>`}</div>
-        ${tutorial ? '' : `<p class="fine">Round seed: <code>${escape(roundSeed(round))}</code></p>`}
+        ${tutorial ? '' : `<p class="fine">Game seed <code>${escape(seed)}</code></p>`}
       </section>`;
   }
 
@@ -327,13 +327,14 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   function popupHtml(i: Popup) {
     if (i === 'seed') return `<div class="veil"></div><div class="popup slip seed-popup" role="dialog" aria-modal="true" aria-labelledby="seed-title" tabindex="-1">
       <h2 id="seed-title">Replay a Game</h2>
-      <p>Every game has a seed, shown on its final record. Enter one to play the same five rounds again, on either difficulty.</p>
-      <form id="seed-form" autocomplete="off"><label for="seed" class="sr-only">Game seed</label><input id="seed" maxlength="100" placeholder="genji-…" spellcheck="false" autocapitalize="off">
+      <p>Every game has a seed, shown after each round and on the final record. Enter one to play the same five rounds again, on either difficulty.</p>
+      <form id="seed-form" autocomplete="off"><label for="seed" class="sr-only">Game seed</label><input id="seed" maxlength="100" placeholder="e.g. 4f7k2q" spellcheck="false" autocapitalize="off">
       <div class="actions"><button type="button" class="secondary" id="close-popup">Cancel</button><button type="submit" class="primary" id="play-seed" disabled>Play</button></div></form></div>`;
     if (i === 'credits') return `<div class="veil"></div><div class="popup slip credits" role="dialog" aria-modal="true" aria-label="Credits" tabindex="-1">${CREDITS}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
     return `<div class="veil"></div><div class="popup slip" role="dialog" aria-modal="true" aria-label="Poem ${i + 1}" tabindex="-1"><p class="slip-no">${i + 1}</p>${slip(cards[i].poem)}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
   }
 
+  // Each round's generator seed is the game seed plus its number, e.g. "4f7k2q#3".
   const roundSeed = (index: number) => `${seed}#${index + 1}`;
 
   // Play a short exit animation on the matched elements, then continue. Skipped where motion
