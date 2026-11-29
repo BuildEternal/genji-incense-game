@@ -1,7 +1,7 @@
 {
  "version": "0.1.0",
  "status": "provisional",
- "translation_credits": "Provisional English game glosses drafted in-house for this class project with AI assistance (Claude), 2026-11-28. Glosses for the 30 pilot poems are reused verbatim from data/genji_poetry_exchanges_pilot.json. Not taken from any published translation. Not reviewed by a specialist.",
+ "translation_credits": "Provisional English game glosses drafted in-house for this class project with AI assistance (Claude), 2026-11-28. Glosses for 30 poems are reused verbatim from the earlier 15-exchange pilot. Not taken from any published translation. Not reviewed by a specialist.",
  "style": "One plain prose sentence per poem. Keeps the poem's images, and where a linked partner shares a hook word, uses the same English word in both. Notes explain puns that English cannot carry; they are shown only after the answer.",
  "glosses": [
   {

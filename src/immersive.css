@@ -287,3 +287,28 @@ html:has(.room) { color-scheme: dark; }
   .room .genjiko.draw .stroke { stroke-dashoffset: 0; }
   .room .smoke { display: none; }
 }
+
+/* Base element styles. These came from the retired pilot's stylesheet, which loaded after this
+   file, so they stay at the end to keep the cascade the game was tuned with. */
+:root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172b35; font-synthesis: none; line-height: 1.65; --line: #d4dddc; }
+* { box-sizing: border-box; }
+button, input, select { font: inherit; }
+a { color: #514060; text-underline-offset: 4px; }
+button { border: 1px solid transparent; border-radius: 4px; padding: .8rem 1.4rem; font-weight: 600; min-height: 48px; }
+.brand { text-decoration: none; color: var(--ink); font-size: 1.55rem; letter-spacing: .15em; white-space: nowrap; }
+.brand span { font-size: .85rem; letter-spacing: .18em; margin-left: .9rem; }
+main { max-width: 1080px; margin: 0 auto; padding: 4rem 2rem 5rem; min-height: calc(100vh - 180px); }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.16; letter-spacing: -.035em; margin: 1rem 0 1.6rem; }
+h2 { font-size: 1.65rem; line-height: 1.3; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 600; color: #665174; margin: 0 0 .75rem; }
+.lead { font-size: 1.12rem; color: #435962; max-width: 680px; }
+input:not([type="checkbox"]), select { padding: .65rem; border: 1px solid #93a5a9; border-radius: 3px; background: white; color: var(--ink); max-width: 100%; }
+.reading { max-width: 850px; margin: 0 auto; }
+fieldset { border: none; padding: 0; margin: 2rem 0; min-width: 0; }
+legend { margin-bottom: 1rem; font-weight: 600; }
+details { margin: 1rem 0; overflow-wrap: anywhere; }
+.genjiko { width: 3rem; height: 3rem; color: #2c3e46; flex: none; }
+.reread { background: white; border: 1px solid var(--line); padding: 1rem 1.5rem; margin: 1rem 0; }
+@media (max-width: 650px) {
+  footer { flex-direction: column; gap: .25rem; }
+}

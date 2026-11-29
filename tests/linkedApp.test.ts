@@ -236,7 +236,6 @@ describe('credits', () => {
     expect(popup.textContent).toContain('CC BY 4.0');
     button('#close-popup').click();
     expect(root.querySelector('.popup')).toBeNull();
-    expect(root.textContent).not.toContain('English pilot');
   });
 });
 

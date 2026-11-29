@@ -2,7 +2,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
-import pilot from '../data/genji_poetry_exchanges_pilot.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseLinkedDatabase } from '../src/buckets';
 import { mountLinkedGame } from '../src/linkedApp';
@@ -15,12 +14,6 @@ describe('English glosses', () => {
   it('cover every poem exactly once', () => {
     expect(db.glosses.size).toBe(db.poems.size);
     expect(db.poems.size).toBe(795);
-  });
-
-  it('reuse the pilot glosses verbatim', () => {
-    for (const exchange of pilot.exchanges)
-      for (const poem of exchange.poems)
-        expect(db.glosses.get(poem.poem_id)?.english).toBe(poem.english_game_gloss);
   });
 
   it('reject glosses for unknown or duplicated poems', () => {

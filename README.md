@@ -30,9 +30,6 @@ Sound is on by default and can be turned off from the header; the choice is reme
 Sound and font credits are in `ASSETS.md` and the in-game **Credits**. The page icon is
 the 真木柱 pattern, drawn in code in `index.html`.
 
-Adding `?pilot` to the URL plays the older 15-exchange pilot (`2+2+1` rounds from
-`data/genji_poetry_exchanges_pilot.json`), which is kept for reference.
-
 ## Running it
 
 Install **Node.js 24 LTS** (24.15 or newer; 22.22.2 or newer in the 22.x line also
@@ -66,17 +63,13 @@ and the full player flow in a simulated DOM.
 │   ├── genji_poems_v2.jsonl          # All 795 waka (text, speaker, sources)
 │   ├── genji_buckets.json            # 428 buckets with links and hooks
 │   ├── genji_buckets_README.md       # How buckets, links, hooks and glosses work
-│   ├── genji_glosses.json            # Provisional English gloss per poem
-│   ├── genji_poetry_exchanges_pilot.json  # Curated 15-exchange pilot (?pilot)
-│   ├── genji_poetry_exchanges_README.md   # Pilot editorial notes
-│   └── archive/                      # v2 exchange notes and the 2026-11-28 link review
+│   └── genji_glosses.json            # Provisional English gloss per poem
 ├── docs/PROJECT_CONTEXT.md           # Design rationale, trials, decisions
 ├── scripts/
 │   ├── make-demo.mjs                 # Package the single-file offline demo
 │   ├── derive_hook_en.py             # Fill English hook words for each link
 │   ├── english_stopwords.txt         # Stopwords for derive_hook_en.py
-│   ├── subset_fonts.py               # Rebuild the bundled font subsets
-│   └── build_buckets.py              # One-time v2 → buckets migration (do not re-run)
+│   └── subset_fonts.py               # Rebuild the bundled font subsets
 ├── src/
 │   ├── main.ts                       # Validate the data and start the game
 │   ├── linkedApp.ts                  # The game: title, reading, coloring, reveal
@@ -86,7 +79,6 @@ and the full player flow in a simulated DOM.
 │   ├── normalize.ts                  # Kana and English normalization for the echo check
 │   ├── sound.ts                      # Sound playback and the on/off setting
 │   ├── immersive.css                 # Game styles and fonts
-│   ├── app.ts, game.ts, style.css    # The ?pilot game
 │   └── assets/                       # Fonts and sounds (see ASSETS.md)
 ├── tests/                            # Vitest tests
 ├── index.html
@@ -102,8 +94,7 @@ Start with the [project context](docs/PROJECT_CONTEXT.md), then the
 
 Built with **TypeScript, Vite, Zod, and Vitest** and plain HTML/CSS. The full collection
 (`data/genji_buckets.json`, 428 buckets) is the game, built by `src/linkedRound.ts` under
-the round rules in `data/genji_buckets_README.md`. Links and hooks were drafted on
-2026-11-28 and still await the owner's review.
+the round rules in `data/genji_buckets_README.md`.
 
 There is no backend, persistence beyond the sound setting, telemetry, or public hosting.
 Reloading starts over. Round difficulty is not calibrated, so do not treat scores as a
