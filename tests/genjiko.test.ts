@@ -80,3 +80,17 @@ describe('rounds built from the real draw', () => {
     expect(new Set(generateLinkedRound(db, 'x', { template: [5] }).map(c => c.groupIndex)).size).toBe(1);
   });
 });
+
+describe('orientation (first incense = rightmost line)', () => {
+  // Same-incense positions as Japanese sources number them, from the right
+  // (kazz921.sakura.ne.jp/kumiko/genjiko, www5a.biglobe.ne.jp/~sunomono/genziko.html, ja.wikipedia 香の図).
+  const fromSources: Record<string, number[][]> = {
+    空蝉: [[1, 2]], 夕顔: [[2, 3]], 若紫: [[1, 2], [3, 4]], 末摘花: [[2, 3, 4, 5]], 葵: [[4, 5]],
+    花散里: [[1, 3], [2, 4]], 初音: [[2, 4], [3, 5]], 薄雲: [[1, 2, 3, 4]], 梅枝: [[1, 3, 4, 5]],
+    橋姫: [[1, 2, 3, 5]], 藤袴: [[2, 5]],
+  };
+  it.each(Object.entries(fromSources))('%s joins the documented incenses', (ja, joined) => {
+    const pattern = PATTERNS.find(p => p.ja === ja)!;
+    expect(pattern.groups.filter(g => g.length > 1)).toEqual(joined);
+  });
+});
