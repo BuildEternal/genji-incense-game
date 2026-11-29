@@ -102,6 +102,44 @@ export function drawPackets(random: () => number): number[] {
   return packets.slice(0, 5);
 }
 
+// Traditional bar heights where the general rule below does not reproduce the chart: which of two
+// interleaved groups sits lower is a matter of each diagram's design, not a rule. From Oran Looney's
+// layouts checked against the traditional chart (github.com/olooney/genjiko, src/genjiko.py,
+// including its four hand-set special cases), mirrored to number the lines from the right.
+// Keys list the joined groups; values give each group's level (0 = top).
+const TRADITIONAL_LEVELS: Record<string, number[]> = {
+  '1,3|2,4': [1, 0], // 花散里
+  '1,3,4|2,5': [1, 0], // 胡蝶
+  '1,2,4|3,5': [1, 0], // 行幸
+  '1,3|2,5': [0, 1], // 夕霧
+  '1,4|2,5': [1, 0], // 御法
+  '1,3|2,4,5': [0, 1], // 匂宮
+};
+
+/**
+ * Crossbar level for each joined group (0 = top), keyed by the group's sorted positions.
+ * General rule: a group sits below any group with a line inside its span, wider groups first.
+ */
+export function barLevels(groups: readonly (readonly number[])[]): Map<string, number> {
+  const multi = groups.filter(g => g.length > 1).map(g => [...g].sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
+  const traditional = TRADITIONAL_LEVELS[multi.map(g => g.join()).join('|')];
+  if (traditional) return new Map(multi.map((g, i) => [g.join(), traditional[i]]));
+  const level = new Map<string, number>();
+  const sorted = [...multi].sort((a, b) => (b[b.length - 1] - b[0]) - (a[a.length - 1] - a[0]) || a[0] - b[0]);
+  for (const g of sorted) {
+    const [lo, hi] = [g[0], g[g.length - 1]];
+    let lvl = 0;
+    for (const h of sorted) {
+      if (h === g || !level.has(h.join())) continue;
+      const [hlo, hhi] = [h[0], h[h.length - 1]];
+      const overlaps = h.some(p => p > lo && p < hi) || g.some(p => p > hlo && p < hhi);
+      if (overlaps) lvl = Math.max(lvl, level.get(h.join())! + 1);
+    }
+    level.set(g.join(), lvl);
+  }
+  return level;
+}
+
 /**
  * SVG of a Genji-kō diagram: five vertical lines, the first position on the right.
  * Lines of one group are joined by a bar across their tops. A bar that spans a line of
@@ -123,20 +161,7 @@ export function patternSvg(groups: readonly (readonly number[])[], label = '', o
   const S = 100, T = 14, pitch = 21.5, barT = 16, step = 20, half = T / 2;
   const x = (p: number) => S - half - (p - 1) * pitch;
   const multi = groups.filter(g => g.length > 1).map(g => [...g].sort((a, b) => a - b));
-  // Level 0 is the top. A group sits below any group with a line inside its span, wider groups first.
-  const level = new Map<readonly number[], number>();
-  const sorted = [...multi].sort((a, b) => (b[b.length - 1] - b[0]) - (a[a.length - 1] - a[0]) || a[0] - b[0]);
-  for (const g of sorted) {
-    const [lo, hi] = [g[0], g[g.length - 1]];
-    let lvl = 0;
-    for (const h of sorted) {
-      if (h === g || !level.has(h)) continue;
-      const [hlo, hhi] = [h[0], h[h.length - 1]];
-      const overlaps = h.some(p => p > lo && p < hi) || g.some(p => p > hlo && p < hhi);
-      if (overlaps) lvl = Math.max(lvl, level.get(h)! + 1);
-    }
-    level.set(g, lvl);
-  }
+  const level = barLevels(multi);
   const top = (lvl: number) => lvl * step; // top edge of a crossbar
   const faint = new Set(options.faint ?? []);
   const parts: string[] = [];
@@ -144,12 +169,12 @@ export function patternSvg(groups: readonly (readonly number[])[], label = '', o
     const own = multi.find(g => g.includes(p));
     // A grouped line hangs from its own beam and runs straight down, through any lower beam.
     // A lone line starts just below the lowest beam that spans it.
-    let start = own ? top(level.get(own)!) : 0;
-    if (!own) for (const g of multi) if (p > g[0] && p < g[g.length - 1]) start = Math.max(start, top(level.get(g)!) + step);
+    let start = own ? top(level.get(own.join())!) : 0;
+    if (!own) for (const g of multi) if (p > g[0] && p < g[g.length - 1]) start = Math.max(start, top(level.get(g.join())!) + step);
     parts.push(`<line class="stroke${faint.has(p) ? ' faint' : ''}" x1="${x(p)}" y1="${start}" x2="${x(p)}" y2="${S}" stroke-width="${T}"/>`);
   }
   for (const g of multi) {
-    const yy = top(level.get(g)!) + barT / 2;
+    const yy = top(level.get(g.join())!) + barT / 2;
     parts.push(`<line class="stroke bar" x1="${x(g[g.length - 1]) - half}" y1="${yy}" x2="${x(g[0]) + half}" y2="${yy}" stroke-width="${barT}"/>`);
   }
   const title = label ? `<title>${label}</title>` : '';

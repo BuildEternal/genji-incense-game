@@ -3,7 +3,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { areLinked, parseLinkedDatabase } from '../src/buckets';
-import { canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjiko';
+import { barLevels, canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjiko';
 import { correctLabels, generateLinkedRound } from '../src/linkedRound';
 
 const db = parseLinkedDatabase(poemsJsonl, rawBuckets, rawGlosses);
@@ -50,10 +50,10 @@ describe('Genji-kō patterns', () => {
   });
 
   it('runs a grouped line from its own beam straight through a lower beam', () => {
-    // 絵合: (1 3) (2 5) 4. The 2–5 beam is on top; line 2 crosses the lower 1–3 beam.
-    const svg = patternSvg([[1, 3], [2, 5], [4]]);
+    // 絵合: (1 4) 2 (3 5). The 1–4 beam is on top; line 4 crosses the lower 3–5 beam.
+    const svg = patternSvg([[1, 4], [2], [3, 5]]);
     const starts = [...svg.matchAll(/<line class="stroke[^"]*" x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="100"/g)].map(m => Number(m[2]));
-    expect(starts).toEqual([20, 0, 20, 20, 0]); // positions 1–5: 1 and 3 hang from the lower beam, 4 sits under the top one
+    expect(starts).toEqual([0, 20, 20, 0, 20]); // positions 1–5: 3 and 5 hang from the lower beam, 2 sits under the top one
   });
 });
 
@@ -92,5 +92,22 @@ describe('orientation (first incense = rightmost line)', () => {
   it.each(Object.entries(fromSources))('%s joins the documented incenses', (ja, joined) => {
     const pattern = PATTERNS.find(p => p.ja === ja)!;
     expect(pattern.groups.filter(g => g.length > 1)).toEqual(joined);
+  });
+});
+
+describe('bar heights (traditional chart)', () => {
+  // Every pattern with a lowered bar, as group:level (0 = top), from Looney's chart-checked layouts
+  // mirrored to number from the right. All other patterns keep every bar at the top.
+  const lowered: Record<string, string> = {
+    花散里: '1,3:1 2,4:0', 須磨: '1,4:0 2,3,5:1', 絵合: '1,4:0 3,5:1', 初音: '2,4:0 3,5:1', 胡蝶: '1,3,4:1 2,5:0',
+    行幸: '1,2,4:1 3,5:0', 真木柱: '1,5:0 2,4:1', 藤裏葉: '1,4:0 2,3:1', 若菜上: '1,4,5:0 2,3:1', 鈴虫: '1,5:0 2,3:1',
+    夕霧: '1,3:0 2,5:1', 御法: '1,4:1 2,5:0', 匂宮: '1,3:0 2,4,5:1', 竹河: '1,5:0 2,3,4:1', 椎本: '2,5:0 3,4:1',
+    総角: '1,2,5:0 3,4:1', 浮舟: '1,5:0 3,4:1', 蜻蛉: '1,3,5:0 2,4:1',
+  };
+  it.each(PATTERNS.map(p => [p.ja, p] as const))('%s', (ja, pattern) => {
+    const levels = barLevels(pattern.groups);
+    const multi = pattern.groups.filter(g => g.length > 1);
+    const expected = lowered[ja] ?? multi.map(g => `${g.join()}:0`).join(' ');
+    expect(multi.map(g => `${g.join()}:${levels.get(g.join())}`).sort().join(' ')).toBe(expected.split(' ').sort().join(' '));
   });
 });
