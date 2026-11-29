@@ -20,8 +20,9 @@ const MODES: Record<Mode, { name: string; text: string }> = {
 const SOUND_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke-width="1.2"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`;
 
 const CREDITS = `<h2>Credits</h2>
+<p>A research prototype, made for a class project.</p>
 <h3>Poems</h3>
-<p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>. The English glosses are provisional, written for this class project (not a published translation).</p>
+<p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>. The English glosses (written for this project, not a published translation), the groupings, and the shared wording that links poems are all provisional.</p>
 <h3>Sounds</h3>
 <ul>
 <li>Wood block: “Fischtrommel_Muyu.mp3” by the_very_Real_Horst (<a href="https://freesound.org/s/205999/" target="_blank" rel="noopener noreferrer">freesound</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, trimmed and level-adjusted.</li>
@@ -65,6 +66,7 @@ export function groupFeedback(right: number): string {
   return right === 5 ? 'All 5 poems are in exactly the right group.' : `${right} of 5 poems ${right === 1 ? 'is' : 'are'} in exactly the right group.`;
 }
 
+type Popup = number | 'credits' | 'seed';
 type RoundRecord = { cards: LinkedCard[]; assignments: string[]; exact: boolean };
 
 export function tutorialCards(db: LinkedDatabase): LinkedCard[] {
@@ -88,7 +90,7 @@ function groupsFrom(colors: readonly (number | null)[]): number[][] {
   return [...groups.values()];
 }
 
-/** A short, shareable seed such as "kiri-4f7k2q". */
+/** A short, shareable seed such as "genji-4f7k2q". */
 export function randomSeed(): string {
   const bytes = new Uint8Array(6);
   crypto.getRandomValues(bytes);
@@ -98,7 +100,6 @@ export function randomSeed(): string {
 export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   let phase: 'intro' | 'reading' | 'grouping' | 'results' | 'summary' = 'intro';
   let mode: Mode = 'normal';
-  let typedSeed = ''; // what the player entered; blank means a fresh random game
   let seed = '';
   let tutorial = false;
   let round = 0;
@@ -107,7 +108,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
   let colors: (number | null)[] = Array(5).fill(null);
   let history: RoundRecord[] = [];
   let readingHeight = 0; // reserved height of the reading slip for this round (0 = not measured yet)
-  let popup: number | 'credits' | null = null; // poem index for the easy-mode reread popup, or the credits
+  let popup: Popup | null = null; // poem index for the easy-mode reread popup, the credits, or the seed form
 
   root.classList.add('room');
 
@@ -157,8 +158,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
         <fieldset class="modes"><legend>Difficulty</legend>${(Object.keys(MODES) as Mode[]).map(m =>
           `<label class="mode${m === mode ? ' chosen' : ''}"><input type="radio" name="mode" value="${m}" ${m === mode ? 'checked' : ''}><strong>${MODES[m].name}</strong><span>${MODES[m].text}</span></label>`).join('')}</fieldset>
         <div class="actions"><button id="start-button" class="primary" type="button">Begin</button><button id="tutorial-button" class="secondary" type="button">Practice Round</button></div>
-        <details class="seed"><summary>Replay a Game</summary><label for="seed">Game seed</label><input id="seed" maxlength="100" value="${escape(typedSeed)}" placeholder="Blank for a new game" autocomplete="off" spellcheck="false"><p>Leave it blank for a new game each time. Enter a seed from a final record, with the same difficulty, to replay those five rounds.</p></details>
-        <p class="fine">Research prototype · English glosses, groupings, and shared wording are provisional.</p>
+        <button type="button" class="link-button seed-link" id="seed-button">Replay a Game</button>
       </section>`;
 
     if (phase === 'reading') return `
@@ -206,7 +206,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
           return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions"><button class="primary" id="new-game" type="button">New Game</button><button class="secondary" id="replay-game" type="button">Replay</button></div>
-        <p class="fine">Game seed: <code>${escape(seed)}</code> · ${MODES[mode].name}</p>
+        <p class="fine seed-line">Game seed <code>${escape(seed)}</code> <button type="button" class="link-button" id="copy-seed">Copy</button></p>
       </section>`;
     }
 
@@ -288,7 +288,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
 
   // Popups are laid over the page as extra elements; the page underneath is left untouched,
   // so nothing behind them re-animates when they open or close.
-  function openPopup(which: number | 'credits') {
+  function openPopup(which: Popup) {
     if (popup !== null) return;
     popup = which;
     root.insertAdjacentHTML('beforeend', popupHtml(which));
@@ -296,7 +296,22 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     root.querySelector('#close-popup')!.addEventListener('click', closePopup);
     root.querySelector('.veil')!.addEventListener('click', closePopup);
     dialog.addEventListener('keydown', event => { if (event.key === 'Escape') closePopup(); });
-    dialog.focus({ preventScroll: true });
+    if (which === 'seed') bindSeedForm();
+    else dialog.focus({ preventScroll: true });
+  }
+
+  function bindSeedForm() {
+    const input = root.querySelector<HTMLInputElement>('#seed')!;
+    const play = root.querySelector<HTMLButtonElement>('#play-seed')!;
+    input.addEventListener('input', () => { play.disabled = !input.value.trim(); });
+    root.querySelector('#seed-form')!.addEventListener('submit', event => {
+      event.preventDefault();
+      const typed = input.value.trim();
+      if (!typed) return;
+      readSettings(typed);
+      startGame();
+    });
+    input.focus({ preventScroll: true });
   }
 
   function closePopup() {
@@ -304,11 +319,17 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       const last = popup;
       popup = null;
       root.querySelectorAll('.popup, .veil').forEach(el => el.remove());
-      root.querySelector<HTMLButtonElement>(last === 'credits' ? '#credits-button' : `.reread[data-poem="${last}"]`)?.focus({ preventScroll: true });
+      const opener = last === 'credits' ? '#credits-button' : last === 'seed' ? '#seed-button' : `.reread[data-poem="${last}"]`;
+      root.querySelector<HTMLButtonElement>(opener)?.focus({ preventScroll: true });
     });
   }
 
-  function popupHtml(i: number | 'credits') {
+  function popupHtml(i: Popup) {
+    if (i === 'seed') return `<div class="veil"></div><div class="popup slip seed-popup" role="dialog" aria-modal="true" aria-labelledby="seed-title" tabindex="-1">
+      <h2 id="seed-title">Replay a Game</h2>
+      <p>Every game has a seed, shown on its final record. Enter one to play the same five rounds again, on either difficulty.</p>
+      <form id="seed-form" autocomplete="off"><label for="seed" class="sr-only">Game seed</label><input id="seed" maxlength="100" placeholder="genji-…" spellcheck="false" autocapitalize="off">
+      <div class="actions"><button type="button" class="secondary" id="close-popup">Cancel</button><button type="submit" class="primary" id="play-seed" disabled>Play</button></div></form></div>`;
     if (i === 'credits') return `<div class="veil"></div><div class="popup slip credits" role="dialog" aria-modal="true" aria-label="Credits" tabindex="-1">${CREDITS}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
     return `<div class="veil"></div><div class="popup slip" role="dialog" aria-modal="true" aria-label="Poem ${i + 1}" tabindex="-1"><p class="slip-no">${i + 1}</p>${slip(cards[i].poem)}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
   }
@@ -351,8 +372,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     startRound();
   }
 
-  function readSettings() {
-    typedSeed = root.querySelector<HTMLInputElement>('#seed')?.value.trim() ?? '';
+  function readSettings(typedSeed = '') {
     seed = typedSeed || randomSeed();
     mode = (root.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value as Mode) ?? 'normal';
   }
@@ -415,9 +435,11 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
       go('summary');
     });
     root.querySelector('#replay-game')?.addEventListener('click', startGame);
-    root.querySelector('#new-game')?.addEventListener('click', () => {
-      typedSeed = '';
-      go('intro');
+    root.querySelector('#new-game')?.addEventListener('click', () => go('intro'));
+    root.querySelector('#seed-button')?.addEventListener('click', () => openPopup('seed'));
+    root.querySelector('#copy-seed')?.addEventListener('click', () => {
+      const copy = root.querySelector<HTMLButtonElement>('#copy-seed')!;
+      void navigator.clipboard?.writeText(seed).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Copy failed'; });
     });
   }
 

@@ -96,9 +96,14 @@ html:has(.room) { color-scheme: dark; }
 .room .mode span { font-size: .9rem; color: var(--text-soft); }
 .room .mode.chosen, .room .mode:has(input:checked) { border-color: var(--gold); background: rgba(200, 163, 90, .1); }
 .room .mode:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
-.room .seed { margin-top: 1rem; font-size: .9rem; color: var(--text-soft); }
-.room .seed summary { cursor: pointer; color: var(--text-soft); }
-.room .seed input { display: block; margin: .4rem auto; padding: .4rem .6rem; font: inherit; color: var(--text); background: var(--lacquer); border: 1px solid rgba(200, 163, 90, .3); }
+.room .seed-link { margin-top: 1.25rem; font-size: .95rem; }
+.room .popup.seed-popup { width: min(28rem, 100% - 2rem); text-align: center; }
+.room .seed-popup h2 { margin: 0 0 .5rem; font-size: 1.6rem; }
+.room .seed-popup p { margin: 0 0 1.25rem; font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+.room .seed-popup input { display: block; width: 100%; box-sizing: border-box; padding: .5rem .25rem; font: 500 1.35rem/1.2 var(--serif); letter-spacing: .06em; text-align: center; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--gold-soft); border-radius: 0; outline: none; }
+.room .seed-popup input::placeholder { color: rgba(93, 77, 66, .45); }
+.room .seed-popup input:focus { border-bottom-color: var(--ink); }
+.room .seed-line code { margin: 0 .35rem; }
 
 /* Incense smoke: three soft wisps, drawn in CSS */
 .room .smoke { position: absolute; top: -1rem; left: 50%; width: 10rem; height: 14rem; transform: translateX(-50%); pointer-events: none; animation: fade-in 2s ease both; }
