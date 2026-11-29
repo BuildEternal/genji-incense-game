@@ -44,9 +44,9 @@ html:has(.room) { color-scheme: dark; }
 
 /* Header and footer */
 .room .bar { display: flex; align-items: center; gap: 1rem; padding: .9rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid rgba(200, 163, 90, .18); }
-.room .brand { display: flex; align-items: baseline; gap: .6rem; color: var(--text); text-decoration: none; }
-.room .brand [lang="ja"] { display: inline; margin: 0; font-size: 1.35rem; letter-spacing: .15em; }
-.room .brand-en { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-soft); }
+.room .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; }
+.room .brand [lang="ja"] { display: block; margin: 0; font-size: 1.35rem; line-height: 1; letter-spacing: .15em; text-box: trim-both text; }
+.room .brand-en { display: block; font-size: .8rem; line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: var(--text-soft); text-box: trim-both cap alphabetic; translate: 0 .16em; } /* caps centered on the kanji ink, which sits low in its em box */
 .room .where { margin-left: auto; font-size: .9rem; color: var(--text-soft); letter-spacing: .05em; }
 .room .icon-button { font: inherit; font-size: .85rem; color: var(--text-soft); background: transparent; border: 1px solid rgba(200, 163, 90, .35); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
 .room .icon-button.sound { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; color: var(--gold); border-radius: 50%; transition: background .3s, color .3s, border-color .3s; }
