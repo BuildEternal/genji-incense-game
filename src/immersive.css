@@ -75,7 +75,7 @@ html:has(.room) { color-scheme: dark; }
 .room button.secondary { color: var(--text); background: transparent; border: 1px solid rgba(200, 163, 90, .45); }
 .room button.secondary:hover { background: rgba(200, 163, 90, .1); }
 /* Title-case labels: trim the text box to cap height and baseline so the capitals sit centered
-   (Newsreader's line box puts more room above the letters than below). Browsers without
+   (in Newsreader's full line box the capitals sit about a pixel high). Browsers without
    text-box keep the untrimmed look. */
 .room button.primary, .room button.secondary, .room .reread { text-box: trim-both cap alphabetic; }
 .room .tip { max-width: 40rem; margin: 0 auto 1.5rem; padding: .8rem 1.1rem; font-size: .95rem; color: var(--text); background: rgba(200, 163, 90, .08); border-left: 2px solid var(--gold); }
