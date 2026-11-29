@@ -177,6 +177,32 @@ describe('sound', () => {
   });
 });
 
+describe('next poem', () => {
+  it('plays the paper sound only for presses that advance the poem', () => {
+    vi.useFakeTimers();
+    window.matchMedia = (() => ({ matches: false })) as unknown as typeof window.matchMedia; // motion allowed
+    const played = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
+    try {
+      document.body.innerHTML = '<div id="app"></div>';
+      const el = document.querySelector<HTMLDivElement>('#app')!;
+      localStorage.removeItem('genji-ko-sound');
+      mountLinkedGame(el, db);
+      el.querySelector<HTMLButtonElement>('#start-button')!.click();
+      const papers = () => played.mock.contexts.filter(audio => (audio as HTMLAudioElement).src.includes('paper')).length;
+      for (let i = 0; i < 4; i++) el.querySelector<HTMLButtonElement>('#next')!.click(); // spam during the exit animation
+      expect(papers()).toBe(1);
+      vi.advanceTimersByTime(300);
+      expect(el.querySelector('.reading h1')!.textContent).toBe('Poem 2 of 5');
+      el.querySelector<HTMLButtonElement>('#next')!.click();
+      expect(papers()).toBe(2);
+    } finally {
+      delete (window as { matchMedia?: unknown }).matchMedia;
+      played.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe('credits', () => {
   it('opens from the footer, credits the CC BY sound, and closes', () => {
     button('#credits-button').click();

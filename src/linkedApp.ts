@@ -381,6 +381,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     root.querySelector('#start-button')?.addEventListener('click', () => { readSettings(); startGame(); });
     root.querySelector('#tutorial-button')?.addEventListener('click', () => { readSettings(); tutorial = true; startRound(); });
     root.querySelector('#next')?.addEventListener('click', () => {
+      if (leaving) return; // mid-animation: this press does not advance, so it makes no sound
       play('paper');
       leave('.stage-reading .slip', () => { if (position < 4) { position++; go('reading'); } else go('grouping'); });
     });
