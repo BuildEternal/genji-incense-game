@@ -7,7 +7,7 @@ import { englishWords, hookTokens, normalizeText } from './normalize';
 // 2. Each group, singletons included, comes from a different bucket.
 // 3. Echo check: no poem outside a group may contain one of that group's hook words
 //    (Japanese hook in the Japanese text; hook_en words in the English gloss, when glosses are loaded).
-// 4. Normal mode: no two poems from the same chapter unless they are in one group.
+// 4. No two poems from the same chapter unless they are in one group (option sameChapterRule).
 
 export type Template = readonly number[]; // group sizes, e.g. [2, 2, 1]; must sum to 5
 export const TEMPLATES: Record<string, Template> = {
@@ -17,7 +17,8 @@ export const TEMPLATES: Record<string, Template> = {
   '3+2': [3, 2],
 };
 
-export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; hooks: string[] };
+/** One poem in a round. `links` are the links among the poems of its group that are shown (empty for a singleton). */
+export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; links: Link[] };
 export type RoundOptions = { template?: Template; sameChapterRule?: boolean; maxAttempts?: number };
 
 type Group = { bucket: Bucket; poemIds: number[]; links: Link[] };
@@ -136,7 +137,7 @@ export function generateRound(db: Database, seed: string, options: RoundOptions 
     const groups = template.map(size => pick(pools.get(size)!, random));
     if (roundViolation(db, groups, options.sameChapterRule ?? true)) continue;
     const card = (group: Group, groupIndex: number, id: number): Card => ({
-      poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, hooks: group.links.map(link => link.hook),
+      poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, links: group.links,
     });
     if (!positions) return shuffled(groups.flatMap((group, i) => group.poemIds.map(id => card(group, i, id))), random);
     const queues = groups.map(group => shuffled(group.poemIds, random));

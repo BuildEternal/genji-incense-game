@@ -31,6 +31,7 @@
       5
      ],
      "hook": "こはぎ・風",
+     "hook_gloss": "young bush clover · wind",
      "hook_en": [
       "bush",
       "clover",
@@ -55,6 +56,7 @@
       4
      ],
      "hook": "虫・露/涙",
+     "hook_gloss": "insects · dew / tears",
      "hook_en": [
       "insect",
       "tear"
@@ -95,6 +97,7 @@
       9
      ],
      "hook": "もとゆひ・むすぶ",
+     "hook_gloss": "hair cord · to tie",
      "hook_en": [
       "cord",
       "hair"
@@ -117,6 +120,7 @@
       11
      ],
      "hook": "うきふし・かぞふ",
+     "hook_gloss": "painful turns · to count",
      "hook_en": [
       "painful",
       "turn"
@@ -139,6 +143,7 @@
       13
      ],
      "hook": "ひきとむ・こと",
+     "hook_gloss": "to hold back · koto (also \"word\")",
      "hook_en": [
       "back",
       "cold",
@@ -164,6 +169,7 @@
       15
      ],
      "hook": "なでしこ/とこなつ",
+     "hook_gloss": "little pink / everlasting pink",
      "hook_en": [
       "pink"
      ]
@@ -174,6 +180,7 @@
       16
      ],
      "hook": "なでしこ/とこなつ・露",
+     "hook_gloss": "little pink / everlasting pink · dew",
      "hook_en": [
       "dew",
       "pink"
@@ -185,6 +192,7 @@
       16
      ],
      "hook": "とこなつ",
+     "hook_gloss": "everlasting pink",
      "hook_en": [
       "everlasting",
       "pink"
@@ -207,6 +215,7 @@
       18
      ],
      "hook": "ひるま",
+     "hook_gloss": "daytime (also \"garlic-reeking\")",
      "hook_en": [
       "daytime",
       "garlic",
@@ -230,6 +239,7 @@
       20
      ],
      "hook": "とり",
+     "hook_gloss": "cock's crow (also \"to take\")",
      "hook_en": [
       "cock",
       "crow"
@@ -261,6 +271,7 @@
       23
      ],
      "hook": "ははき木",
+     "hook_gloss": "broom tree",
      "hook_en": [
       "broom",
       "tree"
@@ -283,6 +294,7 @@
       25
      ],
      "hook": "うつせみ",
+     "hook_gloss": "cicada shell",
      "hook_en": [
       "cicada",
       "tree"
@@ -305,6 +317,7 @@
       27
      ],
      "hook": "それかと・ゆふがほ",
+     "hook_gloss": "\"is it you?\" · evening face",
      "hook_en": [
       "evening",
       "face"
@@ -337,6 +350,7 @@
       31
      ],
      "hook": "契・前世/来世",
+     "hook_gloss": "vow · past life / next life",
      "hook_en": [
       "life",
       "vow"
@@ -369,6 +383,7 @@
       35
      ],
      "hook": "夕露/上露・夕顔",
+     "hook_gloss": "evening dew / dew on top · evening face",
      "hook_en": [
       "dew",
       "evening"
@@ -410,6 +425,7 @@
       40
      ],
      "hook": "荻・むすぶ・ほの",
+     "hook_gloss": "reeds · to tie · faintly",
      "hook_en": [
       "eave",
       "reed"
@@ -460,6 +476,7 @@
       46
      ],
      "hook": "わか草/はつ草・露きえん",
+     "hook_gloss": "young grass / new grass · dew about to vanish",
      "hook_en": [
       "dew",
       "grass",
@@ -493,6 +510,7 @@
       50
      ],
      "hook": "山の水/滝",
+     "hook_gloss": "mountain water / falls",
      "hook_en": [
       "fall",
       "mountain"
@@ -516,6 +534,7 @@
       52
      ],
      "hook": "山桜",
+     "hook_gloss": "mountain cherry",
      "hook_en": [
       "cherry",
       "mountain"
@@ -538,6 +557,7 @@
       55
      ],
      "hook": "花・かすみ・たつ",
+     "hook_gloss": "flower · mist · to rise (also \"to leave\")",
      "hook_en": [
       "flower",
       "rise"
@@ -560,6 +580,7 @@
       57
      ],
      "hook": "山桜・心とむ",
+     "hook_gloss": "mountain cherry · to leave one's heart",
      "hook_en": [
       "cherry",
       "heart",
@@ -584,6 +605,7 @@
       59
      ],
      "hook": "山の井・あさ",
+     "hook_gloss": "mountain well · shallow (Asaka)",
      "hook_en": [
       "mountain",
       "reflection",
@@ -608,6 +630,7 @@
       61
      ],
      "hook": "夢",
+     "hook_gloss": "dream",
      "hook_en": [
       "dream"
      ]
@@ -647,6 +670,7 @@
       65
      ],
      "hook": "わかのうら・なみ",
+     "hook_gloss": "Waka Bay (also \"young\") · waves",
      "hook_en": [
       "bay",
       "seaweed",
@@ -671,6 +695,7 @@
       67
      ],
      "hook": "霧・すぎがて/すぎう",
+     "hook_gloss": "mist · hard to pass / loath to pass",
      "hook_en": [
       "hard",
       "misty",
@@ -694,6 +719,7 @@
       69
      ],
      "hook": "草のゆかり",
+     "hook_gloss": "kin of the grass",
      "hook_en": [
       "grass",
       "kin"
@@ -716,6 +742,7 @@
       71
      ],
      "hook": "いる（月）・山",
+     "hook_gloss": "setting (moon) · mountain",
      "hook_en": [
       "moon",
       "set"
@@ -739,6 +766,7 @@
       74
      ],
      "hook": "いはぬ",
+     "hook_gloss": "not speaking",
      "hook_en": [
       "silence"
      ]
@@ -760,6 +788,7 @@
       76
      ],
      "hook": "はれぬ",
+     "hook_gloss": "not clearing",
      "hook_en": [
       "clear",
       "night"
@@ -800,6 +829,7 @@
       82
      ],
      "hook": "から衣/ころも",
+     "hook_gloss": "Chinese robe / robe",
      "hook_en": [
       "robe"
      ]
@@ -821,6 +851,7 @@
       81
      ],
      "hook": "末摘花/紅の花衣",
+     "hook_gloss": "safflower / red safflower robe",
      "hook_en": [
       "safflower"
      ]
@@ -851,6 +882,7 @@
       85
      ],
      "hook": "袖ふる・たち",
+     "hook_gloss": "waving sleeves · rising (to dance)",
      "hook_en": [
       "sleeve"
      ]
@@ -882,6 +914,7 @@
       89
      ],
      "hook": "なでしこ・露",
+     "hook_gloss": "little pink · dew",
      "hook_en": [
       "dew",
       "pink"
@@ -904,6 +937,7 @@
       91
      ],
      "hook": "こま",
+     "hook_gloss": "colt",
      "hook_en": [
       "colt",
       "grass"
@@ -926,6 +960,7 @@
       93
      ],
      "hook": "あづまや",
+     "hook_gloss": "eastern cottage",
      "hook_en": [
       "cottage",
       "eastern"
@@ -948,6 +983,7 @@
       95
      ],
      "hook": "中の衣/夏衣",
+     "hook_gloss": "robe between us / summer robe",
      "hook_en": [
       "robe"
      ]
@@ -969,6 +1005,7 @@
       97
      ],
      "hook": "浪・うらみ・たつ",
+     "hook_gloss": "waves · resentment (also \"shore\") · to rise",
      "hook_en": [
       "rose",
       "wave"
@@ -991,6 +1028,7 @@
       99
      ],
      "hook": "帯・なか絶え",
+     "hook_gloss": "sash · a broken tie",
      "hook_en": [
       "broken",
       "sash",
@@ -1041,6 +1079,7 @@
       104
      ],
      "hook": "草のはら・露",
+     "hook_gloss": "grassy moor · dew",
      "hook_en": [
       "moor"
      ]
@@ -1080,6 +1119,7 @@
       108
      ],
      "hook": "弓/いる・月・まどふ",
+     "hook_gloss": "bow / to shoot (also \"to set\") · moon · to lose one's way",
      "hook_en": [
       "moon"
      ]
@@ -1110,6 +1150,7 @@
       111
      ],
      "hook": "ちひろ",
+     "hook_gloss": "a thousand fathoms",
      "hook_en": [
       "fathom",
       "thousand"
@@ -1133,6 +1174,7 @@
       113
      ],
      "hook": "あふひ",
+     "hook_gloss": "aoi leaves (also \"day of meeting\")",
      "hook_en": [
       "aoi",
       "day",
@@ -1146,6 +1188,7 @@
       114
      ],
      "hook": "かざす",
+     "hook_gloss": "to wear in the hair",
      "hook_en": [
       "leave",
       "meeting"
@@ -1157,6 +1200,7 @@
       114
      ],
      "hook": "かざしける",
+     "hook_gloss": "wore in the hair",
      "hook_en": [
       "hair",
       "leave",
@@ -1180,6 +1224,7 @@
       116
      ],
      "hook": "おりたつ・恋ぢ",
+     "hook_gloss": "to step down into · path of love (also \"muddy field\")",
      "hook_en": [
       "love",
       "path",
@@ -1230,6 +1275,7 @@
       121
      ],
      "hook": "露・おくる/おく",
+     "hook_gloss": "dew · left behind / to settle",
      "hook_en": [
       "behind",
       "dew",
@@ -1254,6 +1300,7 @@
       123
      ],
      "hook": "雨となり・雲",
+     "hook_gloss": "becoming rain · clouds",
      "hook_en": [
       "cloud",
       "rain",
@@ -1277,6 +1324,7 @@
       125
      ],
      "hook": "なでしこ",
+     "hook_gloss": "little pink",
      "hook_en": [
       "hedge",
       "pink"
@@ -1336,6 +1384,7 @@
       132
      ],
      "hook": "涙ふる・あらた/あたらし",
+     "hook_gloss": "falling tears (also \"growing old\") · renewed / new",
      "hook_en": [
       "fall",
       "old",
@@ -1360,6 +1409,7 @@
       134
      ],
      "hook": "榊・神・をる",
+     "hook_gloss": "sakaki branch · god · to break off",
      "hook_en": [
       "branch",
       "sakaki"
@@ -1382,6 +1432,7 @@
       136
      ],
      "hook": "秋のわかれ",
+     "hook_gloss": "autumn parting",
      "hook_en": [
       "autumn",
       "parting"
@@ -1404,6 +1455,7 @@
       138
      ],
      "hook": "くにつ神・ことわる",
+     "hook_gloss": "gods of the land · to judge",
      "hook_en": [
       "between",
       "god",
@@ -1437,6 +1489,7 @@
       141
      ],
      "hook": "すずか河・やそせ",
+     "hook_gloss": "Suzuka River · eighty shallows",
      "hook_en": [
       "eighty",
       "river",
@@ -1473,6 +1526,7 @@
       145
      ],
      "hook": "年の暮",
+     "hook_gloss": "year's end",
      "hook_en": [
       "end",
       "year"
@@ -1484,6 +1538,7 @@
       145
      ],
      "hook": "影・池/水",
+     "hook_gloss": "reflection · pond / water",
      "hook_en": [
       "reflection"
      ]
@@ -1505,6 +1560,7 @@
       147
      ],
      "hook": "あく（明く/飽く）",
+     "hook_gloss": "to dawn / to tire of",
      "hook_en": [
       "dawn"
      ]
@@ -1536,6 +1592,7 @@
       151
      ],
      "hook": "浅茅・露",
+     "hook_gloss": "low reeds · dew",
      "hook_en": [
       "reed",
       "wind"
@@ -1558,6 +1615,7 @@
       153
      ],
      "hook": "ゆふだすき・その神",
+     "hook_gloss": "ritual shoulder cord · that god (also \"that time\")",
      "hook_en": [
       "cord",
       "god"
@@ -1580,6 +1638,7 @@
       155
      ],
      "hook": "霧へだつ・月",
+     "hook_gloss": "mist that divides · moon",
      "hook_en": [
       "divide",
       "mist"
@@ -1612,6 +1671,7 @@
       159
      ],
      "hook": "けふ・ゆきあふ/ゆきめぐり",
+     "hook_gloss": "today · to meet / to come round again",
      "hook_en": [
       "meet",
       "today"
@@ -1634,6 +1694,7 @@
       161
      ],
      "hook": "この世",
+     "hook_gloss": "this world",
      "hook_en": [
       "world"
      ]
@@ -1655,6 +1716,7 @@
       163
      ],
      "hook": "うらしま",
+     "hook_gloss": "island bay",
      "hook_en": [
       "island"
      ]
@@ -1676,6 +1738,7 @@
       165
      ],
      "hook": "けさ・花・にほふ",
+     "hook_gloss": "this morning · flower · to be fragrant",
      "hook_en": [
       "flower",
       "morning"
@@ -1698,6 +1761,7 @@
       167
      ],
      "hook": "ほととぎす",
+     "hook_gloss": "cuckoo",
      "hook_en": [
       "cuckoo"
      ]
@@ -1719,6 +1783,7 @@
       169
      ],
      "hook": "たちばな",
+     "hook_gloss": "orange blossom",
      "hook_en": [
       "blossom",
       "orange"
@@ -1741,6 +1806,7 @@
       171
      ],
      "hook": "煙",
+     "hook_gloss": "smoke",
      "hook_en": [
       "smoke"
      ]
@@ -1762,6 +1828,7 @@
       173
      ],
      "hook": "鏡・影",
+     "hook_gloss": "mirror · reflection",
      "hook_en": [
       "mirror",
       "reflection",
@@ -1785,6 +1852,7 @@
       175
      ],
      "hook": "月影",
+     "hook_gloss": "moonlight",
      "hook_en": [
       "moonlight"
      ]
@@ -1806,6 +1874,7 @@
       177
      ],
      "hook": "涙の河・みを/みなは",
+     "hook_gloss": "river of tears · channel / foam",
      "hook_en": [
       "meet",
       "river",
@@ -1867,6 +1936,7 @@
       184
      ],
      "hook": "花の都・春",
+     "hook_gloss": "flower capital · spring",
      "hook_en": [
       "capital",
       "flower",
@@ -1890,6 +1960,7 @@
       186
      ],
      "hook": "別れ・命",
+     "hook_gloss": "parting · life",
      "hook_en": [
       "life",
       "parting"
@@ -1930,6 +2001,7 @@
       191
      ],
      "hook": "しほたるる・松島・あま",
+     "hook_gloss": "dripping brine · Matsushima · fisher-nun",
      "hook_en": [
       "brine",
       "fisher",
@@ -1954,6 +2026,7 @@
       192
      ],
      "hook": "あま・しほ焼く/たく・浦",
+     "hook_gloss": "fisher · salt-burning / fires · bay",
      "hook_en": [
       "bay",
       "fisher"
@@ -1987,6 +2060,7 @@
       195
      ],
      "hook": "伊勢・あま",
+     "hook_gloss": "Ise · fisher",
      "hook_en": [
       "brine",
       "ise"
@@ -1998,6 +2072,7 @@
       196
      ],
      "hook": "うきめ",
+     "hook_gloss": "wretched seaweed",
      "hook_en": [
       "ise",
       "seaweed",
@@ -2010,6 +2085,7 @@
       197
      ],
      "hook": "須磨の浦・しほたる",
+     "hook_gloss": "Suma Bay · dripping brine",
      "hook_en": [
       "bay",
       "brine",
@@ -2023,6 +2099,7 @@
       196
      ],
      "hook": "伊勢",
+     "hook_gloss": "Ise",
      "hook_en": [
       "ise"
      ]
@@ -2033,6 +2110,7 @@
       197
      ],
      "hook": "しほ",
+     "hook_gloss": "brine",
      "hook_en": [
       "brine"
      ]
@@ -2074,6 +2152,7 @@
       201
      ],
      "hook": "雁",
+     "hook_gloss": "wild geese",
      "hook_en": [
       "geese",
       "wild"
@@ -2085,6 +2164,7 @@
       202
      ],
      "hook": "雁",
+     "hook_gloss": "wild geese",
      "hook_en": [
       "geese",
       "wild"
@@ -2096,6 +2176,7 @@
       203
      ],
      "hook": "雁・旅の空",
+     "hook_gloss": "wild geese · traveler's sky",
      "hook_en": [
       "geese",
       "sky",
@@ -2109,6 +2190,7 @@
       202
      ],
      "hook": "雁",
+     "hook_gloss": "wild geese",
      "hook_en": [
       "geese",
       "wild"
@@ -2120,6 +2202,7 @@
       203
      ],
      "hook": "雁",
+     "hook_gloss": "wild geese",
      "hook_en": [
       "geese",
       "line",
@@ -2132,6 +2215,7 @@
       203
      ],
      "hook": "雁・常世",
+     "hook_gloss": "wild geese · eternal land",
      "hook_en": [
       "eternal",
       "geese",
@@ -2174,6 +2258,7 @@
       207
      ],
      "hook": "綱・たゆたふ・ひく",
+     "hook_gloss": "towrope · to waver · to pull",
      "hook_en": [
       "towline",
       "rope"
@@ -2232,6 +2317,7 @@
       213
      ],
      "hook": "雁・ふるさと/都",
+     "hook_gloss": "wild geese · old home / capital",
      "hook_en": [
       "geese",
       "home",
@@ -2255,6 +2341,7 @@
       215
      ],
      "hook": "鶴・雲",
+     "hook_gloss": "crane · clouds",
      "hook_en": [
       "cloud",
       "crane"
@@ -2331,6 +2418,7 @@
       223
      ],
      "hook": "明石・うら",
+     "hook_gloss": "Akashi · shore (also \"sad at heart\")",
      "hook_en": [
       "akashi",
       "shore"
@@ -2353,6 +2441,7 @@
       225
      ],
      "hook": "雲居・ながむ",
+     "hook_gloss": "distant sky · to gaze",
      "hook_en": [
       "distant",
       "sky"
@@ -2376,6 +2465,7 @@
       227
      ],
      "hook": "やよいかに・なやむ",
+     "hook_gloss": "\"well, how are you?\" · troubled",
      "hook_en": [
       "troubled",
       "well"
@@ -2408,6 +2498,7 @@
       230
      ],
      "hook": "夢・かたる",
+     "hook_gloss": "dream · to speak of",
      "hook_en": [
       "dream",
       "word"
@@ -2430,6 +2521,7 @@
       232
      ],
      "hook": "まつ（待つ/松）・波",
+     "hook_gloss": "to wait / pine · waves",
      "hook_en": [
       "cross",
       "pine",
@@ -2453,6 +2545,7 @@
       234
      ],
      "hook": "塩焼く煙",
+     "hook_gloss": "salt-burning smoke",
      "hook_en": [
       "burning",
       "salt"
@@ -2485,6 +2578,7 @@
       238
      ],
      "hook": "波・なごり",
+     "hook_gloss": "waves · what remains",
      "hook_en": [
       "sad",
       "wave"
@@ -2507,6 +2601,7 @@
       240
      ],
      "hook": "衣・かさね/かふ",
+     "hook_gloss": "robe · to layer / to exchange",
      "hook_en": [
       "robe"
      ]
@@ -2557,6 +2652,7 @@
       247
      ],
      "hook": "袖・よせ",
+     "hook_gloss": "sleeves · to draw near",
      "hook_en": [
       "drew",
       "near",
@@ -2580,6 +2676,7 @@
       249
      ],
      "hook": "別れ惜し",
+     "hook_gloss": "sorry to part",
      "hook_en": [
       "parting"
      ]
@@ -2601,6 +2698,7 @@
       251
      ],
      "hook": "なづる・袖・おひさき",
+     "hook_gloss": "to stroke · sleeves · future growth",
      "hook_en": [
       "cover",
       "sleeve"
@@ -2643,6 +2741,7 @@
       257
      ],
      "hook": "くひな・おどろか・月をいれ",
+     "hook_gloss": "water rail · to rouse · to let the moon in",
      "hook_en": [
       "moon",
       "rail",
@@ -2666,6 +2765,7 @@
       259
      ],
      "hook": "住吉・神・かけて",
+     "hook_gloss": "Sumiyoshi · god · to call upon",
      "hook_en": [
       "god",
       "sumiyoshi"
@@ -2688,6 +2788,7 @@
       261
      ],
      "hook": "みをつくし",
+     "hook_gloss": "channel post (also \"to give one's all\")",
      "hook_en": [
       "channel",
       "post"
@@ -2719,6 +2820,7 @@
       264
      ],
      "hook": "ふる・かなしき・空",
+     "hook_gloss": "falling · sad · sky",
      "hook_en": [
       "falling",
       "sad"
@@ -2741,6 +2843,7 @@
       266
      ],
      "hook": "玉かづら",
+     "hook_gloss": "jeweled vine",
      "hook_en": [
       "break",
       "jeweled",
@@ -2782,6 +2885,7 @@
       270
      ],
      "hook": "松/待つ・しるし・宿",
+     "hook_gloss": "pine / to wait · sign · house",
      "hook_en": [
       "house",
       "sign",
@@ -2814,6 +2918,7 @@
       273
      ],
      "hook": "わくらば/わくら・あふ",
+     "hook_gloss": "by rare chance / to divide · to meet",
      "hook_en": [
       "meeting"
      ]
@@ -2835,6 +2940,7 @@
       275
      ],
      "hook": "はるか・別れ",
+     "hook_gloss": "far away · parting",
      "hook_en": [
       "far"
      ]
@@ -2867,6 +2973,7 @@
       280
      ],
      "hook": "伊勢・あま",
+     "hook_gloss": "Ise · fisher",
      "hook_en": [
       "ise",
       "old"
@@ -2889,6 +2996,7 @@
       282
      ],
      "hook": "しめ・神",
+     "hook_gloss": "sacred rope · god",
      "hook_en": [
       "god",
       "rope",
@@ -2923,6 +3031,7 @@
       287
      ],
      "hook": "かへる・舟/浮木",
+     "hook_gloss": "to row back · boat / drifting log",
      "hook_en": [
       "back",
       "row"
@@ -2955,6 +3064,7 @@
       291
      ],
      "hook": "清水/いさらゐ・あるじ",
+     "hook_gloss": "clear spring / little spring · master of the house",
      "hook_en": [
       "master",
       "old",
@@ -2978,6 +3088,7 @@
       293
      ],
      "hook": "かはらぬ・契・しらべ/ね",
+     "hook_gloss": "unchanged · vow · tuning / tone",
      "hook_en": [
       "vow"
      ]
@@ -2999,6 +3110,7 @@
       295
      ],
      "hook": "月・桂・里",
+     "hook_gloss": "moon · moon-laurel (Katsura) · village",
      "hook_en": [
       "light",
       "village"
@@ -3022,6 +3134,7 @@
       297
      ],
      "hook": "月",
+     "hook_gloss": "moon",
      "hook_en": [
       "clear"
      ]
@@ -3032,6 +3145,7 @@
       298
      ],
      "hook": "月",
+     "hook_gloss": "moon",
      "hook_en": [
       "moon"
      ]
@@ -3042,6 +3156,7 @@
       298
      ],
      "hook": "月・雲",
+     "hook_gloss": "moon · clouds",
      "hook_en": [
       "cloud"
      ]
@@ -3063,6 +3178,7 @@
       300
      ],
      "hook": "雪・山・跡絶え・かよふ",
+     "hook_gloss": "snow · mountain · tracks lost · to keep coming",
      "hook_en": [
       "lost",
       "mountain",
@@ -3086,6 +3202,7 @@
       302
      ],
      "hook": "松・根",
+     "hook_gloss": "pine · roots",
      "hook_en": [
       "pine"
      ]
@@ -3107,6 +3224,7 @@
       304
      ],
      "hook": "をちかた人・あす",
+     "hook_gloss": "one on the far shore · tomorrow",
      "hook_en": [
       "far",
       "shore",
@@ -3148,6 +3266,7 @@
       308
      ],
      "hook": "かがり火",
+     "hook_gloss": "flares",
      "hook_en": [
       "flare"
      ]
@@ -3169,6 +3288,7 @@
       310
      ],
      "hook": "神・ゆるし/いさめ",
+     "hook_gloss": "god · permission / rebuke",
      "hook_en": [
       "god"
      ]
@@ -3190,6 +3310,7 @@
       312
      ],
      "hook": "あさがほ",
+     "hook_gloss": "morning glory",
      "hook_en": [
       "glory",
       "morning"
@@ -3221,6 +3342,7 @@
       315
      ],
      "hook": "親",
+     "hook_gloss": "parent",
      "hook_en": [
       "parent"
      ]
@@ -3288,6 +3410,7 @@
       323
      ],
      "hook": "藤衣・みそぎ",
+     "hook_gloss": "wisteria robe of mourning · purification",
      "hook_en": [
       "mourning",
       "purification",
@@ -3321,6 +3444,7 @@
       326
      ],
      "hook": "色・染め・衣/袖",
+     "hook_gloss": "color · dyed · robe / sleeves",
      "hook_en": [
       "dyed"
      ]
@@ -3360,6 +3484,7 @@
       330
      ],
      "hook": "袖（舞姫）",
+     "hook_gloss": "sleeves (of the dancing maiden)",
      "hook_en": [
       "sleeve"
      ]
@@ -3392,6 +3517,7 @@
       333
      ],
      "hook": "鴬",
+     "hook_gloss": "warbler",
      "hook_en": [
       "warbler"
      ]
@@ -3402,6 +3528,7 @@
       334
      ],
      "hook": "さへづる・むかし/いにしへ",
+     "hook_gloss": "singing · of old / the past",
      "hook_en": [
       "singing"
      ]
@@ -3412,6 +3539,7 @@
       335
      ],
      "hook": "鴬・むかし・花",
+     "hook_gloss": "warbler · of old · blossoms",
      "hook_en": [
       "blossom",
       "warbler"
@@ -3423,6 +3551,7 @@
       335
      ],
      "hook": "鴬",
+     "hook_gloss": "warbler",
      "hook_en": [
       "warbler"
      ]
@@ -3433,6 +3562,7 @@
       335
      ],
      "hook": "さへづる",
+     "hook_gloss": "singing",
      "hook_en": [
       "past"
      ]
@@ -3456,6 +3586,7 @@
       337
      ],
      "hook": "紅葉・風・春",
+     "hook_gloss": "autumn leaves · wind · spring",
      "hook_en": [
       "autumn",
       "leave",
@@ -3469,6 +3600,7 @@
       364
      ],
      "hook": "春待つ/秋待つ",
+     "hook_gloss": "waiting for spring / waiting for autumn",
      "hook_en": [
       "autumn",
       "garden"
@@ -3480,6 +3612,7 @@
       365
      ],
      "hook": "こてふ",
+     "hook_gloss": "butterfly",
      "hook_en": [
       "butterfly"
      ]
@@ -3501,6 +3634,7 @@
       339
      ],
      "hook": "恋ふ",
+     "hook_gloss": "to long for",
      "hook_en": [
       "long"
      ]
@@ -3522,6 +3656,7 @@
       341
      ],
      "hook": "鏡の神",
+     "hook_gloss": "mirror god",
      "hook_en": [
       "god",
       "mirror"
@@ -3544,6 +3679,7 @@
       343
      ],
      "hook": "うき・ゆく・舟",
+     "hook_gloss": "sorrow · going · boat",
      "hook_en": [
       "away",
       "rowing"
@@ -3575,6 +3711,7 @@
       346
      ],
      "hook": "河（布留川/初瀬川）",
+     "hook_gloss": "river (Old River / Hatsuse River)",
      "hook_en": [
       "hatsuse",
       "old",
@@ -3598,6 +3735,7 @@
       348
      ],
      "hook": "みくり・すぢ",
+     "hook_gloss": "bur-reed · line",
      "hook_en": [
       "bur",
       "line",
@@ -3630,6 +3768,7 @@
       351
      ],
      "hook": "から衣・かへす",
+     "hook_gloss": "Chinese robe · to send back",
      "hook_en": [
       "back",
       "robe"
@@ -3652,6 +3791,7 @@
       353
      ],
      "hook": "池の鏡・影",
+     "hook_gloss": "mirror of the pond · reflection",
      "hook_en": [
       "mirror",
       "pond",
@@ -3676,6 +3816,7 @@
       355
      ],
      "hook": "松・ね・鴬",
+     "hook_gloss": "pine · song (also \"roots\") · warbler",
      "hook_en": [
       "pine",
       "song",
@@ -3689,6 +3830,7 @@
       356
      ],
      "hook": "鴬・ふる",
+     "hook_gloss": "warbler · old",
      "hook_en": [
       "warbler"
      ]
@@ -3699,6 +3841,7 @@
       356
      ],
      "hook": "鴬・巣",
+     "hook_gloss": "warbler · nest",
      "hook_en": [
       "nest",
       "warbler"
@@ -3732,6 +3875,7 @@
       359
      ],
      "hook": "山吹",
+     "hook_gloss": "kerria",
      "hook_en": [
       "kerria"
      ]
@@ -3742,6 +3886,7 @@
       361
      ],
      "hook": "舟",
+     "hook_gloss": "boat",
      "hook_en": [
       "boat"
      ]
@@ -3763,6 +3908,7 @@
       363
      ],
      "hook": "淵に身投げ",
+     "hook_gloss": "to throw oneself into a pool",
      "hook_en": [
       "flower",
       "pool",
@@ -3795,6 +3941,7 @@
       368
      ],
      "hook": "竹・根・おひ",
+     "hook_gloss": "bamboo · roots · to grow",
      "hook_en": [
       "bamboo"
      ]
@@ -3816,6 +3963,7 @@
       370
      ],
      "hook": "橘・袖・よそふ",
+     "hook_gloss": "orange blossom · sleeves · to liken",
      "hook_en": [
       "blossom",
       "liken",
@@ -3850,6 +3998,7 @@
       373
      ],
      "hook": "おもひ（思ひ/火）・虫/蛍",
+     "hook_gloss": "longing (also \"fire\") · insect / firefly",
      "hook_en": [
       "fire",
       "longing"
@@ -3872,6 +4021,7 @@
       375
      ],
      "hook": "あやめ・ね（根/音）・なかれ",
+     "hook_gloss": "iris · roots / weeping · to flow",
      "hook_en": [
       "iri",
       "root"
@@ -3894,6 +4044,7 @@
       377
      ],
      "hook": "こま・あやめ・ひく",
+     "hook_gloss": "colt · iris · to pull",
      "hook_en": [
       "colt",
       "iri"
@@ -3916,6 +4067,7 @@
       379
      ],
      "hook": "昔の跡をたづぬ・親",
+     "hook_gloss": "to search old stories · parent",
      "hook_en": [
       "none",
       "old",
@@ -3941,6 +4093,7 @@
       381
      ],
      "hook": "なでしこ",
+     "hook_gloss": "little pink",
      "hook_en": [
       "grew",
       "hedge",
@@ -3965,6 +4118,7 @@
       383
      ],
      "hook": "常陸",
+     "hook_gloss": "Hitachi",
      "hook_en": [
       "bay",
       "hitachi",
@@ -3988,6 +4142,7 @@
       385
      ],
      "hook": "かがり火・煙",
+     "hook_gloss": "cresset flames · smoke",
      "hook_en": [
       "cresset",
       "flame",
@@ -4020,6 +4175,7 @@
       388
      ],
      "hook": "をみなへし・風・しほれ",
+     "hook_gloss": "maidenflower · wind · to wither",
      "hook_en": [
       "maidenflower",
       "wild",
@@ -4053,6 +4209,7 @@
       391
      ],
      "hook": "小塩山・雪・跡",
+     "hook_gloss": "Mount Oshio · snow · tracks",
      "hook_en": [
       "mount",
       "oshio",
@@ -4077,6 +4234,7 @@
       393
      ],
      "hook": "み雪・光・空",
+     "hook_gloss": "snow · light · sky",
      "hook_en": [
       "light",
       "sky",
@@ -4109,6 +4267,7 @@
       396
      ],
      "hook": "から衣",
+     "hook_gloss": "Chinese robe",
      "hook_en": [
       "chinese",
       "robe"
@@ -4131,6 +4290,7 @@
       398
      ],
      "hook": "あま・よる/なぎさ",
+     "hook_gloss": "fisher · to wash up / beach",
      "hook_en": [
       "fisher"
      ]
@@ -4152,6 +4312,7 @@
       400
      ],
      "hook": "露・かこと・野",
+     "hook_gloss": "dew · pretext · moor",
      "hook_en": [
       "dew",
       "moor",
@@ -4176,6 +4337,7 @@
       402
      ],
      "hook": "妹背山・ふみまよふ",
+     "hook_gloss": "Mount Imose (\"lovers' mountain\") · to stumble lost",
      "hook_en": [
       "imose",
       "knowing",
@@ -4211,6 +4373,7 @@
       406
      ],
      "hook": "光・霜・けつ",
+     "hook_gloss": "light · frost · to melt",
      "hook_en": [
       "frost",
       "melt",
@@ -4243,6 +4406,7 @@
       408
      ],
      "hook": "わたり川/三瀬川",
+     "hook_gloss": "River of Crossing / River of Three Shallows",
      "hook_en": [
       "river",
       "shallow"
@@ -4284,6 +4448,7 @@
       413
      ],
      "hook": "真木の柱・なれき",
+     "hook_gloss": "cypress pillar · grown familiar",
      "hook_en": [
       "beloved",
       "cypress",
@@ -4307,6 +4472,7 @@
       415
      ],
      "hook": "石間の水",
+     "hook_gloss": "water among the stones",
      "hook_en": [
       "among",
       "water"
@@ -4338,6 +4504,7 @@
       418
      ],
      "hook": "紫・染め",
+     "hook_gloss": "purple · dyed",
      "hook_en": [
       "purple"
      ]
@@ -4359,6 +4526,7 @@
       420
      ],
      "hook": "梅の花・にほひ・かばかり",
+     "hook_gloss": "plum blossom · scent · this much",
      "hook_en": [
       "blossom",
       "scent"
@@ -4381,6 +4549,7 @@
       422
      ],
      "hook": "しのぶ・雨/しづく",
+     "hook_gloss": "to long for · rain / drops",
      "hook_en": [
       "long"
      ]
@@ -4411,6 +4580,7 @@
       425
      ],
      "hook": "卵/雁の子・巣",
+     "hook_gloss": "egg / gosling · nest",
      "hook_en": [
       "nest"
      ]
@@ -4432,6 +4602,7 @@
       427
      ],
      "hook": "よるべなみ・舟",
+     "hook_gloss": "nowhere to moor · boat",
      "hook_en": [
       "moor",
       "nowhere"
@@ -4454,6 +4625,7 @@
       429
      ],
      "hook": "花の香・袖",
+     "hook_gloss": "scent of flowers · sleeves",
      "hook_en": [
       "branch",
       "scent"
@@ -4481,6 +4653,7 @@
       432
      ],
      "hook": "鴬",
+     "hook_gloss": "warbler",
      "hook_en": [
       "warbler"
      ]
@@ -4491,6 +4664,7 @@
       433
      ],
      "hook": "吹く（笛/風）",
+     "hook_gloss": "to blow (flute / wind)",
      "hook_en": [
       "blow"
      ]
@@ -4501,6 +4675,7 @@
       434
      ],
      "hook": "ねぐら",
+     "hook_gloss": "roost",
      "hook_en": [
       "roosting"
      ]
@@ -4511,6 +4686,7 @@
       435
      ],
      "hook": "色も香もうつる/花の香をうつし",
+     "hook_gloss": "color and scent rub off / to carry the flowers' scent",
      "hook_en": [
       "flower",
       "scent"
@@ -4537,6 +4713,7 @@
       438
      ],
      "hook": "忘る",
+     "hook_gloss": "to forget",
      "hook_en": [
       "forgetting",
       "world"
@@ -4559,6 +4736,7 @@
       440
      ],
      "hook": "藤・たそかれ",
+     "hook_gloss": "wisteria · twilight",
      "hook_en": [
       "twilight",
       "wisteria"
@@ -4582,6 +4760,7 @@
       443
      ],
      "hook": "藤の花",
+     "hook_gloss": "wisteria flower",
      "hook_en": [
       "flower",
       "wisteria"
@@ -4604,6 +4783,7 @@
       445
      ],
      "hook": "河口・関・あさき",
+     "hook_gloss": "river mouth · barrier · shallow",
      "hook_en": [
       "barrier",
       "mouth",
@@ -4637,6 +4817,7 @@
       448
      ],
      "hook": "かざし・かつ",
+     "hook_gloss": "worn in the hair · even as",
      "hook_en": [
       "hair",
       "plant",
@@ -4660,6 +4841,7 @@
       450
      ],
      "hook": "菊・露・色",
+     "hook_gloss": "chrysanthemum · dew · color",
      "hook_en": [
       "chrysanthemum",
       "dew"
@@ -4682,6 +4864,7 @@
       452
      ],
      "hook": "水（真清水/いさらゐ）",
+     "hook_gloss": "water (clear spring / little spring)",
      "hook_en": [
       "spring",
       "water"
@@ -4704,6 +4887,7 @@
       454
      ],
      "hook": "松・小松・根",
+     "hook_gloss": "pine · little pine · roots",
      "hook_en": [
       "pine"
      ]
@@ -4725,6 +4909,7 @@
       456
      ],
      "hook": "菊",
+     "hook_gloss": "chrysanthemum",
      "hook_en": [
       "chrysanthemum"
      ]
@@ -4746,6 +4931,7 @@
       458
      ],
      "hook": "紅葉",
+     "hook_gloss": "autumn leaves",
      "hook_en": [
       "autumn",
       "leave"
@@ -4768,6 +4954,7 @@
       460
      ],
      "hook": "小櫛・神さぶ",
+     "hook_gloss": "little comb · hallowed with age",
      "hook_en": [
       "age",
       "comb",
@@ -4791,6 +4978,7 @@
       462
      ],
      "hook": "小松・野辺・若",
+     "hook_gloss": "little pines · moor · young",
      "hook_en": [
       "little",
       "moor",
@@ -4825,6 +5013,7 @@
       466
      ],
      "hook": "あは雪",
+     "hook_gloss": "light snow",
      "hook_en": [
       "light",
       "snow"
@@ -4847,6 +5036,7 @@
       468
      ],
      "hook": "そむく・ほだし",
+     "hook_gloss": "to turn from the world · tether",
      "hook_en": [
       "tether",
       "world"
@@ -4869,6 +5059,7 @@
       470
      ],
      "hook": "関・涙",
+     "hook_gloss": "barrier · tears",
      "hook_en": [
       "barrier",
       "long",
@@ -4892,6 +5083,7 @@
       472
      ],
      "hook": "こりすま・身を投げ・淵",
+     "hook_gloss": "unrepentant · to throw oneself · pool",
      "hook_en": [
       "throw",
       "unrepentant",
@@ -4915,6 +5107,7 @@
       474
      ],
      "hook": "青葉・色/うつろふ",
+     "hook_gloss": "green leaves · color / to change",
      "hook_en": [
       "change",
       "color",
@@ -4939,6 +5132,7 @@
       476
      ],
      "hook": "しほたるるあま",
+     "hook_gloss": "brine-wet fisherwoman",
      "hook_en": [
       "brine",
       "fisherwoman",
@@ -4971,6 +5165,7 @@
       480
      ],
      "hook": "ねぐら・花・鳥",
+     "hook_gloss": "roost · flowers · bird",
      "hook_en": [
       "flower"
      ]
@@ -4992,6 +5187,7 @@
       482
      ],
      "hook": "花（桜）を折る",
+     "hook_gloss": "to pick the (cherry) flower",
      "hook_en": [
       "cherry",
       "flower"
@@ -5024,6 +5220,7 @@
       485
      ],
      "hook": "住吉/住の江",
+     "hook_gloss": "Sumiyoshi / Suminoe",
      "hook_en": [
       "know",
       "sumiyoshi"
@@ -5035,6 +5232,7 @@
       486
      ],
      "hook": "住吉・神・松",
+     "hook_gloss": "Sumiyoshi · god · pine",
      "hook_en": [
       "god",
       "sumiyoshi"
@@ -5046,6 +5244,7 @@
       486
      ],
      "hook": "住吉",
+     "hook_gloss": "Sumiyoshi",
      "hook_en": [
       "sumiyoshi"
      ]
@@ -5068,6 +5267,7 @@
       488
      ],
      "hook": "霜・神・ゆふ",
+     "hook_gloss": "frost · god · sacred cord",
      "hook_en": [
       "cord",
       "frost",
@@ -5083,6 +5283,7 @@
       489
      ],
      "hook": "霜・神・ゆふ",
+     "hook_gloss": "frost · god · sacred cord",
      "hook_en": [
       "cord",
       "frost",
@@ -5096,6 +5297,7 @@
       489
      ],
      "hook": "霜・神・ゆふ",
+     "hook_gloss": "frost · god · sacred cord",
      "hook_en": [
       "cord",
       "frost",
@@ -5120,6 +5322,7 @@
       491
      ],
      "hook": "あけくれ・空・きえ",
+     "hook_gloss": "dawn and dusk · sky · to vanish",
      "hook_en": [
       "sky"
      ]
@@ -5141,6 +5344,7 @@
       493
      ],
      "hook": "かざし",
+     "hook_gloss": "hair ornament",
      "hook_en": [
       "hair",
       "ornament"
@@ -5172,6 +5376,7 @@
       496
      ],
      "hook": "はちすの露",
+     "hook_gloss": "dew on the lotus",
      "hook_en": [
       "leaf",
       "lotu"
@@ -5194,6 +5399,7 @@
       498
      ],
      "hook": "ひぐらし",
+     "hook_gloss": "evening cicada",
      "hook_en": [
       "cicada",
       "evening",
@@ -5217,6 +5423,7 @@
       500
      ],
      "hook": "あま・須磨/明石の浦",
+     "hook_gloss": "nun (also \"fisher\") · Suma / Akashi Bay",
      "hook_en": [
       "nun"
      ]
@@ -5239,6 +5446,7 @@
       502
      ],
      "hook": "煙",
+     "hook_gloss": "smoke",
      "hook_en": [
       "smoke",
       "tangled"
@@ -5250,6 +5458,7 @@
       503
      ],
      "hook": "煙",
+     "hook_gloss": "smoke",
      "hook_en": [
       "smoke"
      ]
@@ -5260,6 +5469,7 @@
       503
      ],
      "hook": "煙",
+     "hook_gloss": "smoke",
      "hook_en": [
       "smoke"
      ]
@@ -5301,6 +5511,7 @@
       508
      ],
      "hook": "かすみの衣",
+     "hook_gloss": "robe of mist",
      "hook_en": [
       "mist",
       "wear"
@@ -5312,6 +5523,7 @@
       509
      ],
      "hook": "かすみの衣",
+     "hook_gloss": "robe of mist",
      "hook_en": [
       "mist",
       "robe",
@@ -5325,6 +5537,7 @@
       509
      ],
      "hook": "かすみ・着る",
+     "hook_gloss": "mist · to wear",
      "hook_en": [
       "mist",
       "wear"
@@ -5347,6 +5560,7 @@
       511
      ],
      "hook": "葉守の神・ならす",
+     "hook_gloss": "god who guards the leaves · to grow close",
      "hook_en": [
       "close",
       "god",
@@ -5371,6 +5585,7 @@
       513
      ],
      "hook": "背く/入る・ところ・山路",
+     "hook_gloss": "to turn from the world / to enter · place · mountain path",
      "hook_en": [
       "enter",
       "path",
@@ -5404,6 +5619,7 @@
       516
      ],
      "hook": "こと（言/琴）",
+     "hook_gloss": "words / koto",
      "hook_en": [
       "koto",
       "word"
@@ -5426,6 +5642,7 @@
       518
      ],
      "hook": "かはらぬ・声/音",
+     "hook_gloss": "unchanged · voice / sound",
      "hook_en": [
       "unchanged"
      ]
@@ -5456,6 +5673,7 @@
       521
      ],
      "hook": "はちす・契",
+     "hook_gloss": "lotus · vow",
      "hook_en": [
       "lotu"
      ]
@@ -5477,6 +5695,7 @@
       523
      ],
      "hook": "すずむし",
+     "hook_gloss": "bell cricket",
      "hook_en": [
       "bell",
       "cricket",
@@ -5500,6 +5719,7 @@
       525
      ],
      "hook": "秋・月・雲",
+     "hook_gloss": "autumn · moon · clouds",
      "hook_en": [
       "autumn",
       "cloud",
@@ -5527,6 +5747,7 @@
       527
      ],
      "hook": "霧・たつ",
+     "hook_gloss": "mist · to rise (also \"to set out\")",
      "hook_en": [
       "mist",
       "sky"
@@ -5538,6 +5759,7 @@
       530
      ],
      "hook": "霧",
+     "hook_gloss": "mist",
      "hook_en": [
       "mist"
      ]
@@ -5548,6 +5770,7 @@
       530
      ],
      "hook": "霧",
+     "hook_gloss": "mist",
      "hook_en": [
       "mist",
       "rising"
@@ -5559,6 +5782,7 @@
       529
      ],
      "hook": "ぬれ衣/袖・名をくたす",
+     "hook_gloss": "wet robe / sleeves · to ruin a name",
      "hook_en": [
       "name",
       "sleeve"
@@ -5570,6 +5794,7 @@
       531
      ],
      "hook": "ぬれぎぬ",
+     "hook_gloss": "wet robe (false rumor)",
      "hook_en": [
       "put",
       "robe",
@@ -5582,6 +5807,7 @@
       531
      ],
      "hook": "露・わけ",
+     "hook_gloss": "dew · to push through",
      "hook_en": [
       "dew",
       "push"
@@ -5622,6 +5848,7 @@
       535
      ],
      "hook": "かり（宿借り/仮寝）・野",
+     "hook_gloss": "borrowed lodging / brief sleep · moor",
      "hook_en": [
       "moor"
      ]
@@ -5653,6 +5880,7 @@
       539
      ],
      "hook": "しか（鹿/然）・声/音",
+     "hook_gloss": "deer (also \"so\") · voice / cry",
      "hook_en": [
       "deer"
      ]
@@ -5728,6 +5956,7 @@
       547
      ],
      "hook": "松島のあま・衣/ぬれぎぬ",
+     "hook_gloss": "fisher of Matsushima · robe / wet robe",
      "hook_en": [
       "fisher",
       "matsushima",
@@ -5751,6 +5980,7 @@
       549
      ],
      "hook": "うらめし/うし・きく",
+     "hook_gloss": "resentful / wretched · to hear",
      "hook_en": [
       "hear"
      ]
@@ -5772,6 +6002,7 @@
       551
      ],
      "hook": "世のうさ・身",
+     "hook_gloss": "the world's sorrow · oneself",
      "hook_en": [
       "sorrow",
       "world"
@@ -5794,6 +6025,7 @@
       553
      ],
      "hook": "薪",
+     "hook_gloss": "firewood",
      "hook_en": [
       "firewood"
      ]
@@ -5815,6 +6047,7 @@
       555
      ],
      "hook": "みのり・契・むすぶ・たえ",
+     "hook_gloss": "the Law · vow · to tie · to break",
      "hook_en": [
       "bond",
       "law",
@@ -5839,6 +6072,7 @@
       557
      ],
      "hook": "露・風",
+     "hook_gloss": "dew · wind",
      "hook_en": [
       "dew"
      ]
@@ -5849,6 +6083,7 @@
       558
      ],
      "hook": "露・風",
+     "hook_gloss": "dew · wind",
      "hook_en": [
       "dew",
       "wind"
@@ -5860,6 +6095,7 @@
       558
      ],
      "hook": "露の世",
+     "hook_gloss": "world of dew",
      "hook_en": [
       "dew",
       "world"
@@ -5891,6 +6127,7 @@
       561
      ],
      "hook": "露・いにしへ/むかし・秋",
+     "hook_gloss": "dew · of old / the past · autumn",
      "hook_en": [
       "autumn",
       "dew",
@@ -5925,6 +6162,7 @@
       565
      ],
      "hook": "たづね/とめ・花・来つ",
+     "hook_gloss": "to search / to seek · flowers · have come",
      "hook_en": [
       "flower"
      ]
@@ -5965,6 +6203,7 @@
       570
      ],
      "hook": "かり（仮/雁）",
+     "hook_gloss": "passing (also \"wild geese\")",
      "hook_en": [
       "geese",
       "passing",
@@ -5988,6 +6227,7 @@
       572
      ],
      "hook": "衣・たちかへ・けふ",
+     "hook_gloss": "robes · to change · today",
      "hook_en": [
       "robe",
       "today"
@@ -6020,6 +6260,7 @@
       576
      ],
      "hook": "ほととぎす",
+     "hook_gloss": "cuckoo",
      "hook_en": [
       "cuckoo"
      ]
@@ -6060,6 +6301,7 @@
       581
      ],
      "hook": "恋ふる涙",
+     "hook_gloss": "tears of longing",
      "hook_en": [
       "end",
       "tear"
@@ -6119,6 +6361,7 @@
       588
      ],
      "hook": "雪・春・梅/花",
+     "hook_gloss": "snow · spring · plum / flowers",
      "hook_en": [
       "snow",
       "spring"
@@ -6161,6 +6404,7 @@
       592
      ],
      "hook": "風・花の香/にほふ",
+     "hook_gloss": "wind · scent of flowers / fragrant",
      "hook_en": [
       "scent",
       "wind"
@@ -6172,6 +6416,7 @@
       593
      ],
      "hook": "にほふ",
+     "hook_gloss": "fragrant",
      "hook_en": [
       "scent",
       "fragrant"
@@ -6183,6 +6428,7 @@
       594
      ],
      "hook": "にほはす",
+     "hook_gloss": "to send its scent",
      "hook_en": [
       "scent"
      ]
@@ -6193,6 +6439,7 @@
       594
      ],
      "hook": "花の香",
+     "hook_gloss": "scent of flowers",
      "hook_en": [
       "flower",
       "scent"
@@ -6204,6 +6451,7 @@
       594
      ],
      "hook": "にほふ",
+     "hook_gloss": "fragrant",
      "hook_en": [
       "flower"
      ]
@@ -6225,6 +6473,7 @@
       596
      ],
      "hook": "梅のはつ花",
+     "hook_gloss": "first plum blossom",
      "hook_en": [
       "blossom",
       "first",
@@ -6250,6 +6499,7 @@
       598
      ],
      "hook": "花に心をうつす/うつる",
+     "hook_gloss": "to turn one's heart to the flowers / to change",
      "hook_en": [
       "heart"
      ]
@@ -6260,6 +6510,7 @@
       611
      ],
      "hook": "花・まどふ",
+     "hook_gloss": "flowers · to be lost",
      "hook_en": [
       "flower",
       "lost",
@@ -6272,6 +6523,7 @@
       612
      ],
      "hook": "花に心をうつす",
+     "hook_gloss": "to turn one's heart to the flowers",
      "hook_en": [
       "flower",
       "heart"
@@ -6283,6 +6535,7 @@
       612
      ],
      "hook": "うつる/うつす",
+     "hook_gloss": "to change / to turn",
      "hook_en": [
       "heart"
      ]
@@ -6293,6 +6546,7 @@
       612
      ],
      "hook": "けふ・花",
+     "hook_gloss": "today · flowers",
      "hook_en": [
       "flower",
       "gazing",
@@ -6318,6 +6572,7 @@
       600
      ],
      "hook": "竹河・ふし",
+     "hook_gloss": "Bamboo River · phrase (also \"joint of bamboo\")",
      "hook_en": [
       "bamboo",
       "phrase",
@@ -6330,6 +6585,7 @@
       617
      ],
      "hook": "竹河・ふし",
+     "hook_gloss": "Bamboo River · phrase (also \"joint of bamboo\")",
      "hook_en": [
       "bamboo",
       "phrase",
@@ -6342,6 +6598,7 @@
       618
      ],
      "hook": "竹河",
+     "hook_gloss": "Bamboo River",
      "hook_en": [
       "bamboo",
       "river"
@@ -6353,6 +6610,7 @@
       617
      ],
      "hook": "竹河・ふし",
+     "hook_gloss": "Bamboo River · phrase (also \"joint of bamboo\")",
      "hook_en": [
       "bamboo",
       "night",
@@ -6366,6 +6624,7 @@
       618
      ],
      "hook": "竹河",
+     "hook_gloss": "Bamboo River",
      "hook_en": [
       "bamboo",
       "river"
@@ -6377,6 +6636,7 @@
       618
      ],
      "hook": "竹河",
+     "hook_gloss": "Bamboo River",
      "hook_en": [
       "bamboo",
       "river"
@@ -6403,6 +6663,7 @@
       602
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6413,6 +6674,7 @@
       603
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower",
       "wind"
@@ -6424,6 +6686,7 @@
       604
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6434,6 +6697,7 @@
       605
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "cherry",
       "flower",
@@ -6446,6 +6710,7 @@
       606
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "cherry",
       "flower"
@@ -6457,6 +6722,7 @@
       603
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "fall",
       "flower"
@@ -6468,6 +6734,7 @@
       604
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6478,6 +6745,7 @@
       605
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6488,6 +6756,7 @@
       606
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6498,6 +6767,7 @@
       604
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6508,6 +6778,7 @@
       605
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower",
       "wind"
@@ -6519,6 +6790,7 @@
       606
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6529,6 +6801,7 @@
       605
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6539,6 +6812,7 @@
       606
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "flower"
      ]
@@ -6549,6 +6823,7 @@
       606
      ],
      "hook": "桜/花・風・散る",
+     "hook_gloss": "cherry / flowers · wind · to fall",
      "hook_en": [
       "cherry",
       "flower"
@@ -6581,6 +6856,7 @@
       609
      ],
      "hook": "勝ち負け・心",
+     "hook_gloss": "winning and losing · heart",
      "hook_en": [
       "heart"
      ]
@@ -6591,6 +6867,7 @@
       610
      ],
      "hook": "まかする",
+     "hook_gloss": "to leave it to",
      "hook_en": [
       "leave"
      ]
@@ -6612,6 +6889,7 @@
       614
      ],
      "hook": "ひとこと・世",
+     "hook_gloss": "a single word · the world",
      "hook_en": [
       "single",
       "word",
@@ -6635,6 +6913,7 @@
       616
      ],
      "hook": "藤の花・色・かく",
+     "hook_gloss": "wisteria flower · color · to hang",
      "hook_en": [
       "color",
       "flower",
@@ -6659,6 +6938,7 @@
       620
      ],
      "hook": "水鳥",
+     "hook_gloss": "waterbird",
      "hook_en": [
       "waterbird"
      ]
@@ -6669,6 +6949,7 @@
       621
      ],
      "hook": "巣・すだつ",
+     "hook_gloss": "nest · to leave the nest",
      "hook_en": [
       "nest"
      ]
@@ -6699,6 +6980,7 @@
       624
      ],
      "hook": "世を（いとふ/宇治）・山・心",
+     "hook_gloss": "the world (weary of it / Uji) · mountain · heart",
      "hook_en": [
       "heart",
       "mountain",
@@ -6731,6 +7013,7 @@
       627
      ],
      "hook": "霧・へだつ",
+     "hook_gloss": "mist · to divide",
      "hook_en": [
       "mist"
      ]
@@ -6752,6 +7035,7 @@
       629
      ],
      "hook": "しづく・袖・棹さす",
+     "hook_gloss": "drops · sleeves · to pole a boat",
      "hook_en": [
       "drop",
       "sleeve"
@@ -6784,6 +7068,7 @@
       633
      ],
      "hook": "をち・浪・吹く・へだつ",
+     "hook_gloss": "far shore · waves · to blow · to divide",
      "hook_en": [
       "blowing",
       "wave",
@@ -6809,6 +7094,7 @@
       635
      ],
      "hook": "かざし",
+     "hook_gloss": "hair ornament",
      "hook_en": [
       "hair"
      ]
@@ -6819,6 +7105,7 @@
       651
      ],
      "hook": "かざし・桜",
+     "hook_gloss": "worn in the hair · cherry",
      "hook_en": [
       "cherry",
       "hair"
@@ -6830,6 +7117,7 @@
       652
      ],
      "hook": "たづね・をる・桜",
+     "hook_gloss": "to search · to pick · cherry",
      "hook_en": [
       "cherry",
       "search"
@@ -6841,6 +7129,7 @@
       651
      ],
      "hook": "かざし・をる",
+     "hook_gloss": "worn in the hair · to pick",
      "hook_en": [
       "hair",
       "pick",
@@ -6853,6 +7142,7 @@
       652
      ],
      "hook": "をる・桜",
+     "hook_gloss": "to pick · cherry",
      "hook_en": [
       "pick"
      ]
@@ -6863,6 +7153,7 @@
       652
      ],
      "hook": "宿の桜・をる",
+     "hook_gloss": "cherry of the house · to pick",
      "hook_en": [
       "cherry",
       "house",
@@ -6887,6 +7178,7 @@
       637
      ],
      "hook": "草の庵・かれ",
+     "hook_gloss": "grass hut · to wither (also \"to part\")",
      "hook_en": [
       "grass",
       "hut",
@@ -6911,6 +7203,7 @@
       639
      ],
      "hook": "鹿・山里",
+     "hook_gloss": "deer · mountain village",
      "hook_en": [
       "deer",
       "mountain",
@@ -6923,6 +7216,7 @@
       640
      ],
      "hook": "鹿",
+     "hook_gloss": "deer",
      "hook_en": [
       "deer"
      ]
@@ -6933,6 +7227,7 @@
       640
      ],
      "hook": "鹿・霧",
+     "hook_gloss": "deer · mist",
      "hook_en": [
       "cry",
       "deer",
@@ -6956,6 +7251,7 @@
       642
      ],
      "hook": "色かはる・袖",
+     "hook_gloss": "color changed · sleeves",
      "hook_en": [
       "color",
       "sleeve"
@@ -6989,6 +7285,7 @@
       645
      ],
      "hook": "松・雪",
+     "hook_gloss": "pine · snow",
      "hook_en": [
       "pine",
       "snow"
@@ -7015,6 +7312,7 @@
       647
      ],
      "hook": "ふみ（踏み）・山",
+     "hook_gloss": "to tread · mountain",
      "hook_en": [
       "mountain"
      ]
@@ -7045,6 +7343,7 @@
       654
      ],
      "hook": "なかき契・むすぶ",
+     "hook_gloss": "long promise · to tie",
      "hook_en": [
       "long",
       "promise",
@@ -7069,6 +7368,7 @@
       656
      ],
      "hook": "山・鳥の声",
+     "hook_gloss": "mountain · birds' voices",
      "hook_en": [
       "mountain",
       "sorrow",
@@ -7092,6 +7392,7 @@
       658
      ],
      "hook": "山姫・染め",
+     "hook_gloss": "mountain princess · to dye",
      "hook_en": [
       "deeper",
       "mountain",
@@ -7115,6 +7416,7 @@
       660
      ],
      "hook": "をみなへし",
+     "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
      ]
@@ -7136,6 +7438,7 @@
       662
      ],
      "hook": "まどふ・道・心",
+     "hook_gloss": "to be lost · road · heart",
      "hook_en": [
       "heart",
       "lost",
@@ -7168,6 +7471,7 @@
       665
      ],
      "hook": "なれ・かけ・衣/袖",
+     "hook_gloss": "grown close · to hang · robe / sleeves",
      "hook_en": [
       "close"
      ]
@@ -7189,6 +7493,7 @@
       667
      ],
      "hook": "橋姫/宇治橋・たえ",
+     "hook_gloss": "Lady of the Bridge / Uji Bridge · to break",
      "hook_en": [
       "break",
       "bridge"
@@ -7214,6 +7519,7 @@
       669
      ],
      "hook": "花",
+     "hook_gloss": "blossoms",
      "hook_en": [
       "autumn",
       "blossom"
@@ -7225,6 +7531,7 @@
       672
      ],
      "hook": "木のもと・さびし・秋",
+     "hook_gloss": "beneath the trees · lonely · autumn",
      "hook_en": [
       "autumn",
       "tree"
@@ -7236,6 +7543,7 @@
       670
      ],
      "hook": "もみぢ",
+     "hook_gloss": "autumn leaves",
      "hook_en": [
       "autumn",
       "leave"
@@ -7247,6 +7555,7 @@
       671
      ],
      "hook": "山里",
+     "hook_gloss": "mountain village",
      "hook_en": [
       "mountain",
       "village"
@@ -7278,6 +7587,7 @@
       675
      ],
      "hook": "ながむ・空/雲居",
+     "hook_gloss": "to gaze · sky / clouds",
      "hook_en": [
       "gaze",
       "sky"
@@ -7300,6 +7610,7 @@
       677
      ],
      "hook": "千鳥・霜・鳴く",
+     "hook_gloss": "plovers · frost · to cry",
      "hook_en": [
       "dawn",
       "frost",
@@ -7351,6 +7662,7 @@
       683
      ],
      "hook": "行く末",
+     "hook_gloss": "the future",
      "hook_en": [
       "future"
      ]
@@ -7372,6 +7684,7 @@
       685
      ],
      "hook": "蕨・摘む",
+     "hook_gloss": "bracken · to pick",
      "hook_en": [
       "bracken",
       "picked",
@@ -7395,6 +7708,7 @@
       687
      ],
      "hook": "折る・花・心",
+     "hook_gloss": "to pick · flower · heart",
      "hook_en": [
       "flower",
       "heart"
@@ -7426,6 +7740,7 @@
       690
      ],
      "hook": "梅の香/にほひ",
+     "hook_gloss": "plum scent / fragrance",
      "hook_en": [
       "scent"
      ]
@@ -7449,6 +7764,7 @@
       692
      ],
      "hook": "涙の河・身を投げ",
+     "hook_gloss": "river of tears · to throw oneself in",
      "hook_en": [
       "myself",
       "river",
@@ -7461,6 +7777,7 @@
       695
      ],
      "hook": "身を投げ",
+     "hook_gloss": "to throw oneself in",
      "hook_en": [
       "myself",
       "river"
@@ -7472,6 +7789,7 @@
       695
      ],
      "hook": "身を投げ・せ（瀬）",
+     "hook_gloss": "to throw oneself in · shallows",
      "hook_en": [
       "myself",
       "river",
@@ -7484,6 +7802,7 @@
       696
      ],
      "hook": "恋しき・忘る",
+     "hook_gloss": "longing · to forget",
      "hook_en": [
       "forget",
       "longing"
@@ -7506,6 +7825,7 @@
       694
      ],
      "hook": "しほたるるあま・袖",
+     "hook_gloss": "brine-wet fisher-nun · sleeves",
      "hook_en": [
       "brine",
       "fisher",
@@ -7558,6 +7878,7 @@
       702
      ],
      "hook": "露・花・きえ",
+     "hook_gloss": "dew · flower · to vanish",
      "hook_en": [
       "dew",
       "morning"
@@ -7569,6 +7890,7 @@
       703
      ],
      "hook": "露・花・きえ",
+     "hook_gloss": "dew · flower · to vanish",
      "hook_en": [
       "dew",
       "flower"
@@ -7580,6 +7902,7 @@
       703
      ],
      "hook": "露・朝顔/花",
+     "hook_gloss": "dew · morning glory / flower",
      "hook_en": [
       "dew"
      ]
@@ -7629,6 +7952,7 @@
       709
      ],
      "hook": "せき河",
+     "hook_gloss": "barrier river",
      "hook_en": [
       "barrier",
       "river"
@@ -7660,6 +7984,7 @@
       712
      ],
      "hook": "なれ・袖/衣",
+     "hook_gloss": "grown close · sleeves / robe",
      "hook_en": [
       "close",
       "grown",
@@ -7696,6 +8021,7 @@
       715
      ],
      "hook": "宿り木",
+     "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe",
       "tree"
@@ -7707,6 +8033,7 @@
       732
      ],
      "hook": "宿り木",
+     "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe"
      ]
@@ -7717,6 +8044,7 @@
       758
      ],
      "hook": "宿り木",
+     "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe"
      ]
@@ -7727,6 +8055,7 @@
       732
      ],
      "hook": "宿り木",
+     "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe"
      ]
@@ -7737,6 +8066,7 @@
       758
      ],
      "hook": "宿り木・荒れはつ",
+     "hook_gloss": "mistletoe · fallen to ruin",
      "hook_en": [
       "lodged",
       "mistletoe"
@@ -7748,6 +8078,7 @@
       733
      ],
      "hook": "月・むかし",
+     "hook_gloss": "moon · of old",
      "hook_en": [
       "changed",
       "moon",
@@ -7760,6 +8091,7 @@
       758
      ],
      "hook": "宿り木",
+     "hook_gloss": "mistletoe (also \"lodging tree\")",
      "hook_en": [
       "mistletoe",
       "old"
@@ -7782,6 +8114,7 @@
       717
      ],
      "hook": "すすき",
+     "hook_gloss": "pampas grass",
      "hook_en": [
       "grass",
       "pampa"
@@ -7806,6 +8139,7 @@
       720
      ],
      "hook": "かざし・折る",
+     "hook_gloss": "hair ornament · to pick",
      "hook_en": [
       "hair",
       "ornament"
@@ -7817,6 +8151,7 @@
       721
      ],
      "hook": "藤の花",
+     "hook_gloss": "wisteria flower",
      "hook_en": [
       "wisteria"
      ]
@@ -7827,6 +8162,7 @@
       721
      ],
      "hook": "色・花",
+     "hook_gloss": "color · flowers",
      "hook_en": [
       "color",
       "flower"
@@ -7838,6 +8174,7 @@
       721
      ],
      "hook": "紫の雲/雲居",
+     "hook_gloss": "purple clouds / clouds above",
      "hook_en": [
       "cloud",
       "flower"
@@ -7869,6 +8206,7 @@
       724
      ],
      "hook": "なで物・瀬々・身にそふ",
+     "hook_gloss": "cleansing doll · each shallow · to keep by one's side",
      "hook_en": [
       "cleansing",
       "doll",
@@ -7892,6 +8230,7 @@
       726
      ],
      "hook": "小萩・露",
+     "hook_gloss": "little bush clover · dew",
      "hook_en": [
       "bush",
       "clover",
@@ -7915,6 +8254,7 @@
       728
      ],
      "hook": "あらぬ所",
+     "hook_gloss": "a place not of this world",
      "hook_en": [
       "place",
       "world"
@@ -7973,6 +8313,7 @@
       736
      ],
      "hook": "命",
+     "hook_gloss": "life",
      "hook_en": [
       "life"
      ]
@@ -8004,6 +8345,7 @@
       740
      ],
      "hook": "宇治橋・くちせぬ",
+     "hook_gloss": "Uji Bridge · never decaying",
      "hook_en": [
       "bridge",
       "decay",
@@ -8027,6 +8369,7 @@
       742
      ],
      "hook": "橘の小島",
+     "hook_gloss": "Orange Islet",
      "hook_en": [
       "change",
       "islet",
@@ -8050,6 +8393,7 @@
       744
      ],
      "hook": "汀・氷・雪",
+     "hook_gloss": "shore · ice · snow",
      "hook_en": [
       "shore",
       "snow"
@@ -8075,6 +8419,7 @@
       746
      ],
      "hook": "ながめ・かきくらす",
+     "hook_gloss": "gazing (also \"long rains\") · to darken",
      "hook_en": [
       "day"
      ]
@@ -8085,6 +8430,7 @@
       748
      ],
      "hook": "雲・かきくらし",
+     "hook_gloss": "clouds · darkening",
      "hook_en": [
       "cloud",
       "dark"
@@ -8096,6 +8442,7 @@
       747
      ],
      "hook": "里",
+     "hook_gloss": "village",
      "hook_en": [
       "village"
      ]
@@ -8106,6 +8453,7 @@
       748
      ],
      "hook": "かきくらし・晴れぬ",
+     "hook_gloss": "darkening · not clearing",
      "hook_en": [
       "clear"
      ]
@@ -8116,6 +8464,7 @@
       749
      ],
      "hook": "水かさまさる/みかさまさる",
+     "hook_gloss": "waters swelling",
      "hook_en": [
       "water"
      ]
@@ -8147,6 +8496,7 @@
       752
      ],
      "hook": "身をすつ",
+     "hook_gloss": "to throw oneself away",
      "hook_en": [
       "away",
       "myself",
@@ -8180,6 +8530,7 @@
       757
      ],
      "hook": "ほととぎす（しでのたをさ）・なく",
+     "hook_gloss": "cuckoo (bird of the Mountain of Death) · to weep",
      "hook_en": [
       "cuckoo",
       "weep"
@@ -8223,6 +8574,7 @@
       763
      ],
      "hook": "をみなへし・露・みだる",
+     "hook_gloss": "maidenflower · dew · to sway",
      "hook_en": [
       "dew",
       "fickle",
@@ -8237,6 +8589,7 @@
       764
      ],
      "hook": "をみなへし",
+     "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
      ]
@@ -8247,6 +8600,7 @@
       764
      ],
      "hook": "をみなへし",
+     "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
      ]
@@ -8257,6 +8611,7 @@
       765
      ],
      "hook": "うつる",
+     "hook_gloss": "to change (also \"to turn one's heart\")",
      "hook_en": [
       "night"
      ]
@@ -8287,6 +8642,7 @@
       793
      ],
      "hook": "涙・河・せき/しがらみ",
+     "hook_gloss": "tears · river · dam / weir",
      "hook_en": [
       "tear"
      ]
@@ -8317,6 +8673,7 @@
       770
      ],
      "hook": "をみなへし",
+     "hook_gloss": "maidenflower",
      "hook_en": [
       "maidenflower"
      ]
@@ -8338,6 +8695,7 @@
       772
      ],
      "hook": "露・野",
+     "hook_gloss": "dew · field",
      "hook_en": [
       "dew",
       "field"
@@ -8360,6 +8718,7 @@
       774
      ],
      "hook": "月・山の端",
+     "hook_gloss": "moon · mountain rim",
      "hook_en": [
       "moon",
       "mountain",
@@ -8383,6 +8742,7 @@
       776
      ],
      "hook": "笛竹・昔のこと",
+     "hook_gloss": "bamboo flute · the past",
      "hook_en": [
       "flute",
       "past"
@@ -8405,6 +8765,7 @@
       778
      ],
      "hook": "布留川・杉",
+     "hook_gloss": "Furu River · cedar",
      "hook_en": [
       "cedar",
       "furu",
@@ -8437,6 +8798,7 @@
       781
      ],
      "hook": "物思ふ人・知る",
+     "hook_gloss": "one who broods · to know",
      "hook_en": [
       "brood"
      ]
@@ -8458,6 +8820,7 @@
       783
      ],
      "hook": "世を捨つ/背く",
+     "hook_gloss": "to cast off / turn from the world",
      "hook_en": [
       "world"
      ]
@@ -8479,6 +8842,7 @@
       785
      ],
      "hook": "あま舟/あまの浮木・岸・はなる",
+     "hook_gloss": "fisher's boat / fisher's floating log · shore · to leave",
      "hook_en": [
       "fisher",
       "shore"
@@ -8501,6 +8865,7 @@
       787
      ],
      "hook": "山の木・嵐/木枯",
+     "hook_gloss": "mountain trees · storm / winter wind",
      "hook_en": [
       "mountain"
      ]
@@ -8540,6 +8905,7 @@
       791
      ],
      "hook": "雪・若菜・摘む",
+     "hook_gloss": "snow · young herbs · to pick",
      "hook_en": [
       "herb",
       "young"

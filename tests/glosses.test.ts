@@ -26,6 +26,7 @@ describe('English glosses', () => {
     document.body.innerHTML = '<div id="app"></div>';
     const root = document.querySelector<HTMLDivElement>('#app')!;
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
     mountGame(root, db);
     const cards = generateRound(db, 'genji-game-1#1');
     root.querySelector<HTMLButtonElement>('#seed-button')!.click();
@@ -46,6 +47,26 @@ describe('English glosses', () => {
     for (const card of cards) expect(root.textContent).toContain(db.glosses.get(card.poem.poem_id)!.english);
     const notes = cards.filter(card => db.glosses.get(card.poem.poem_id)!.note).length;
     expect(root.querySelectorAll('.gloss-note')).toHaveLength(notes);
+  });
+});
+
+describe('English shared wording', () => {
+  it('every link has an English rendering of its hook', () => {
+    for (const bucket of db.buckets) for (const link of bucket.links) expect(link.hook_gloss?.trim(), link.hook).toBeTruthy();
+  });
+
+  it('renders a hook the same way wherever it recurs', () => {
+    const seen = new Map<string, string>();
+    for (const bucket of db.buckets) for (const link of bucket.links) {
+      if (seen.has(link.hook)) expect(link.hook_gloss, link.hook).toBe(seen.get(link.hook));
+      seen.set(link.hook, link.hook_gloss!);
+    }
+  });
+
+  it('rejects an empty English hook', () => {
+    const copy = structuredClone(rawBuckets) as typeof rawBuckets;
+    copy.buckets.find(b => b.links.length)!.links[0].hook_gloss = ' ';
+    expect(() => parseDatabase(poemsJsonl, copy, rawGlosses)).toThrow();
   });
 });
 

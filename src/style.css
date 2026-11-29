@@ -257,8 +257,12 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .eyebrow { margin: 0; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .group-card h2 { margin: .3rem 0; font-size: 1.5rem; }
 .context { color: var(--text-soft); margin: .25rem 0 .75rem; }
-.hook-line span:first-child { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-soft); margin-right: .5rem; }
+.hook-line { margin: 0 0 .25rem; }
+.hook-label { margin: 0 0 .2rem; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-soft); }
+.hooks { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.hooks li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; }
 .hook { font-size: 1.2rem; color: var(--gold); }
+.hook-en { font-style: italic; color: var(--text-soft); }
 .revealed { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
 
 /* Chart of 52 */

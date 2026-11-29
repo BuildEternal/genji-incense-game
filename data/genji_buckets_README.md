@@ -44,7 +44,7 @@ are rejected, but no unfair round gets through on that account.
 | `kind` | `single`, `exchange` (sent/answered), `chorus` (several voices, one occasion), `solo` (one person's private poems) |
 | `poem_ids` | Poems in the bucket, in narrative order |
 | `context` | One line on what happens in the story |
-| `links` | `{poems: [a, b], hook, hook_en}` pairs that may be shown together; `hook_en` is the shared English wording |
+| `links` | `{poems: [a, b], hook, hook_gloss, hook_en}` pairs that may be shown together; `hook_gloss` is the hook in English for the reveal; `hook_en` is the shared English wording for the echo check |
 | `split_from` / `merged_from` | Membership changes from the v2 buckets |
 
 ## Changes from v2 (2026-11-28 review)
@@ -76,5 +76,13 @@ the gloss renders the hook with the same word in both poems (see `hook_en` below
   uses one of that group's `hook_en` words in its English. Re-running the script
   only fills links that have no `hook_en` yet, so hand edits are kept. If you edit
   a gloss, delete that link's `hook_en` and re-run.
+- **Hook glosses:** each link also has `hook_gloss`, a short provisional English
+  rendering of its Japanese `hook`, shown beside it in the reveal so players who read
+  no Japanese can see what links the poems. It keeps the hook's structure (`・` becomes
+  `·`, alternatives stay `/`) and notes a pun in parentheses, e.g. `松/待つ・しるし・宿`
+  → `pine / to wait · sign · house`. A hook that recurs across links is rendered the
+  same way each time (a test checks this). Written by hand on 2026-11-29 from the
+  Japanese and both linked glosses; unlike `hook_en` it is display text only and plays
+  no part in round generation.
 - Not reviewed by a specialist. Corrections are welcome and need only an edit to
   this file.

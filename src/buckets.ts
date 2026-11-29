@@ -23,6 +23,8 @@ const poemSchema = z.object({
 const linkSchema = z.object({
   poems: z.tuple([poemId, poemId]).refine(([a, b]) => a !== b, 'A link needs two different poems'),
   hook: text,
+  /** Provisional English rendering of the hook, shown beside it in the reveal. */
+  hook_gloss: text.optional(),
   /** English words both linked glosses share; the echo check keeps them out of unrelated poems. */
   hook_en: z.array(text).optional(),
 });
