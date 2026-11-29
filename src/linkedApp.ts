@@ -328,7 +328,7 @@ export function mountLinkedGame(root: HTMLElement, db: LinkedDatabase) {
     if (i === 'seed') return `<div class="veil"></div><div class="popup slip seed-popup" role="dialog" aria-modal="true" aria-labelledby="seed-title" tabindex="-1">
       <h2 id="seed-title">Replay a Game</h2>
       <p>Every game has a seed, shown after each round and on the final record. Enter one to play the same five rounds again, on either difficulty.</p>
-      <form id="seed-form" autocomplete="off"><label for="seed" class="sr-only">Game seed</label><input id="seed" maxlength="100" placeholder="Six letters or numbers" spellcheck="false" autocapitalize="off">
+      <form id="seed-form" autocomplete="off"><label for="seed" class="sr-only">Game seed</label><input id="seed" maxlength="100" placeholder="e.g. 4f7k2q" spellcheck="false" autocapitalize="off">
       <div class="actions"><button type="button" class="secondary" id="close-popup">Cancel</button><button type="submit" class="primary" id="play-seed" disabled>Play</button></div></form></div>`;
     if (i === 'credits') return `<div class="veil"></div><div class="popup slip credits" role="dialog" aria-modal="true" aria-label="Credits" tabindex="-1">${CREDITS}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
     return `<div class="veil"></div><div class="popup slip" role="dialog" aria-modal="true" aria-label="Poem ${i + 1}" tabindex="-1"><p class="slip-no">${i + 1}</p>${slip(cards[i].poem)}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
