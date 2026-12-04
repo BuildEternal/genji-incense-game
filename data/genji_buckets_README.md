@@ -143,7 +143,12 @@ plainly takes up another's word (47 and 48 share 露, 737 and 738 share 涙), ad
 of the eighty shallows), corrected marks, and revised 33 glosses, two of which
 said the opposite of the Japanese (403 数ならば, 563 秋果てぬ). 心 was added to
 206 → 207 afterwards, and the practice round moved to 644 and 645 so that 26
-(心あてに) never sits beside it. To join two poems later, add the shared words, an edge, and both poems' highlights.
+(心あてに) never sits beside it. Thirteen borderline cases were reviewed with the
+owner and left out on purpose, because one common word (世, 心, 花, 秋) is too
+subtle a clue and would make the echo check reject more rounds: 148–149,
+316–317, 759–760, 763–765, 592–593, 283–284, 475–477, 433–434 and 126–127 stay
+unjoined, and 336–337 (まつ), 152–153 (かく), 556–558 (上) and 26–27 (花) keep
+their current words. To join two poems later, add the shared words, an edge, and both poems' highlights.
 
 ## English glosses (`genji_glosses.json`)
 
