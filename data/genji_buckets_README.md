@@ -4,37 +4,57 @@
 buckets. It was migrated once from the earlier v2 `exchanges` file and is now
 the source of truth: edit it directly.
 
-## The three ideas
+## The ideas
 
 - **Bucket:** poems that must never be shown as *different* groups in one
   round, because a skilled player could fairly put them together.
-- **Link:** a pair of poems in a bucket that may be shown *together* as a group.
-- **Hook:** the shared wording that justifies a link, in the original Japanese
-  (for example `竹河・ふし`). It is also the reveal's one-line explanation, and the
-  generator can use it to reject rounds where another poem repeats it.
+- **Shared word:** wording that poems of a bucket share, listed once per bucket
+  with a Japanese label and one English rendering (for example `霧` = `mist`).
+- **Edge:** an earlier poem whose wording a later poem takes up, with the shared
+  words they have in common. Edges always point forward in story order.
+- **Group:** a run of poems in story order, each joined to the next by an edge:
+  one thread of the conversation. In CH39-01, 526 → 530 → 531 is a group (mist,
+  then dew), but 194, 196 and 197 are not, because 196 and 197 each answer 194
+  without sharing wording with each other.
+- **Highlights:** each poem on an edge has its Japanese and its English gloss
+  stored once more with every shared word marked in place.
 
-Two poems in the same bucket without a link are never shown in the same round.
-Either can still appear alone. A test for any pair: *can I point to a word they
-share?* If yes, it is a link. If not, leave it unlinked.
+Two poems in the same bucket with no run of edges between them are never shown
+as one group. Either can still appear alone, and a poem with no edge at all can
+only appear alone. A test for any edge: *can I point to a word both poems use?*
+If yes, it is an edge. If not, leave the poems unjoined.
 
 ## Round rules (for the generator)
 
 For any two poems shown in one round:
 
-1. Linked: they may be shown as one group.
-2. Same bucket, not linked: never in the same round.
-3. Echo check: if a poem repeats a hook word of a group shown in the round, it is never shown alongside that group. This is checked in Japanese (`hook`) and in English (`hook_en`).
-4. Same chapter: never in the same round unless they are a linked group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateRound` keeps a `sameChapterRule: false` option.)
+1. Joined by a run of edges: they may be shown as one group.
+2. Same bucket, not in one group: never in the same round.
+3. Echo check: if a poem repeats a shared word on the edges of a group shown in the round, it is never shown alongside that group. This is checked in Japanese and in English (see below).
+4. Same chapter: never in the same round unless they are in one group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateRound` keeps a `sameChapterRule: false` option.)
 5. Otherwise: free.
 
-Rule 3 applies to every hook of every group actually shown, including common words such as 月 in a moon-viewing chorus. A pair that is not linked is never shown, so it never triggers the check.
+Rule 3 applies to every shared word on an edge among a shown group's poems,
+including common words such as 月 in a moon-viewing chorus, and including an
+edge that the run skips over (556 → 558 when 556, 557 and 558 are shown).
 
 `src/round.ts` implements these rules. Each round's shape comes from the real
-Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds. A group of
-3–5 poems must be connected through its links (for 3 poems: at least two of three pairs).
-The echo check matches hook words against normalized kana. It errs on the strict
-side: a short hook such as なみ also matches inside なみた, so some fair rounds
-are rejected, but no unfair round gets through on that account.
+Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds.
+With the current data there are 377 pairs, 84 runs of three, 25 of four and 6 of
+five (15 of the fours and all the fives come from the CH44-04 cherry-blossom
+contest).
+
+**The echo check** looks for each edge's shared words in the other poems of the
+round:
+
+- **Japanese:** each word's label (`hookTokens` in `src/normalize.ts`) and the
+  forms both poems mark, as normalized kana. Label tokens shorter than 2
+  characters and marked forms shorter than 3 are dropped. It errs on the strict
+  side: a short word such as なみ also matches inside なみた, so some fair rounds
+  are rejected, but no unfair round gets through on that account.
+- **English:** the content words (no stopwords, nothing under 3 letters, plurals
+  stripped) that both poems' marked English shares, or all of them when the two
+  renderings share none (for example `jeweled seaweed` and `driftweed`).
 
 ## Fields
 
@@ -42,10 +62,66 @@ are rejected, but no unfair round gets through on that account.
 | --- | --- |
 | `bucket_id` | Stable ID from v2 (`CH13-06b` is new, from a split) |
 | `kind` | `single`, `exchange` (sent/answered), `chorus` (several voices, one occasion), `solo` (one person's private poems) |
-| `poem_ids` | Poems in the bucket, in narrative order |
+| `poem_ids` | Poems in the bucket, in story order |
 | `context` | One line on what happens in the story |
-| `links` | `{poems: [a, b], hook, hook_gloss, hook_en, marks}` pairs that may be shown together; `hook_gloss` is the hook in English for the reveal; `hook_en` is the shared English wording for the echo check; `marks` are the hook's words in each poem, marked at the reveal |
+| `words` | `{ja, en}`: each shared word once, its Japanese label and its one English rendering, shown at the reveal |
+| `edges` | `{from, to, words}`: `from` comes before `to` in `poem_ids`; `words` are labels from `words` |
+| `highlights` | `{poem_id: {ja, en}}` for exactly the poems on an edge: the poem's Japanese and its English gloss with each shared word marked |
 | `split_from` / `merged_from` | Membership changes from the v2 buckets |
+
+## Highlights
+
+A highlight is `[text]{word}`, where `word` is a label from the bucket's `words`:
+
+```
+"526": {
+  "ja": "[山]{山}さとの/あはれをそふる/ゆふ[きり]{霧}に/[たち]{たつ}いてん[空]{空}も/なき心ちして",
+  "en": "In the evening [mist]{霧} that deepens the sadness of this [mountain]{山} village, I feel I have no [sky]{空} to [set out]{たつ} into."
+}
+```
+
+- Removing the markup gives back the poem's Japanese and its gloss exactly.
+- Every word of a poem's edges is marked in both its Japanese and its English,
+  and nothing else is marked.
+- A Japanese highlight never crosses a `/` verse break.
+- Only the characters that carry the shared word are marked, not the rest of a
+  compound: `[山]{山}さと`, `ゆふ[きり]{霧}`, `jeweled [seaweed]{藻}`. Two words in
+  one compound are marked separately: `[山]{山}[さくら]{桜}`.
+- Three kinds stay marked whole: an alternate name or pun
+  (`[とこなつ]{なでしこ/とこなつ}`, `[あふさか]{あふ}`); a compound that both poems
+  share; and English that cannot be split (`[snowbound]{雪}`, `[driftweed]{藻}`).
+- Auxiliaries stay outside the mark: `[かはら]ぬ`, `[はれ]ぬ`.
+- An iteration mark is marked when it stands for the word: `秋の[ゝ]{野}の`.
+- Characters that carry two words list both:
+  `[ぬれ]{ぬる|ぬれ衣}[きぬ]{ぬれ衣}`.
+
+In play, a group's poems come up in story order (an earlier poem never follows
+the poem that answers it). At the reveal, one line lists every word on an edge among them, and each poem marks
+the words it shares with another poem of the group. A poem shown alone marks
+nothing. `src/buckets.ts` checks all of the
+above when the data loads, so a broken highlight stops the game from starting.
+
+## What counts as shared wording
+
+Agreed with the owner for the 2026-12-04 review, and applied to every bucket:
+
+- **Shared:** the same word, including inflections and compounds; forms of one
+  root (あらたむ/あたらし, うつす/うつる, かふ/かはる, くたす/くつ, ちる/ちらす,
+  ふる as 経る/古る); alternate names for one thing (なでしこ/とこなつ,
+  住吉/住の江, しでのたをさ/ほととぎす); a deliberate pun (いる/いるさ, あふ/あふさか,
+  わくらば/わくら, 青葉/青羽, まつ, かり, しか, こと); a shared element of two place
+  names or compounds, labelled and marked by that element alone (河, 浦, 崎,
+  橋, 藻, 垣).
+- **Not shared:** different words with similar meanings (むかし/いにしへ,
+  露/涙), a general term and a specific one, the same kana as a different word
+  (しほ as tide and as brine), and a setting alone (two poems that both mention
+  Ise). Generic verbs such as みる or おもふ do not make an edge unless the
+  wording is clearly parallel.
+- **Labels:** a label with two forms joined by `/` names both spellings of one
+  word. The English rendering notes a pun in parentheses, e.g. `pine (also
+  "first")`. One bucket renders a word one way; another bucket may render the
+  same label differently when the poems use it differently (`あま` as fisher or
+  nun).
 
 ## Changes from v2 (2026-11-28 review)
 
@@ -56,9 +132,18 @@ are rejected, but no unfair round gets through on that account.
 ## Review status
 
 Links and hooks were drafted pair by pair from the Japanese text on 2026-11-28 and
-agreed with the owner. Pairs judged weak or without a hook were left unlinked; to
-promote one later, add a link with its hook here. A link is only fair in English if
-the gloss renders the hook with the same word in both poems (see `hook_en` below).
+agreed with the owner. On 2026-12-04 they were replaced by shared words, edges and
+highlights (version 4.0.0): every bucket was reviewed again under the rules
+above, weak links were dropped (for example 195 with 197, which shared only a
+setting and a same-kana word), and three pairs lost their only edge (CH13-09,
+CH34-12, CH48-04), so those poems now appear only alone. A second pass the same
+day read every bucket and gloss again by hand. It added 14 edges where one poem
+plainly takes up another's word (47 and 48 share 露, 737 and 738 share 涙), added
+23 shared words that existing edges had missed (140 and 141 are both wet by the 浪
+of the eighty shallows), corrected marks, and revised 33 glosses, two of which
+said the opposite of the Japanese (403 数ならば, 563 秋果てぬ). It left 心 off
+206 → 207 because the practice round shows 26 (心あてに) beside that pair. To
+join two poems later, add the shared words, an edge, and both poems' highlights.
 
 ## English glosses (`genji_glosses.json`)
 
@@ -66,36 +151,12 @@ the gloss renders the hook with the same word in both poems (see `hook_en` below
   `note` explaining a pun or allusion English cannot carry. Notes are shown only
   after the answer, so they never act as hints.
 - Glosses for 30 poems were carried over verbatim from the earlier 15-exchange pilot.
-- Where two linked poems share a hook, both glosses try to use the same English
-  word for it, so an English reader can hear the echo. A word-overlap check over
-  all links was run on 2026-11-28; the 30 carried-over glosses were left as written.
-- **English echo check:** each link also has `hook_en`, the content words both
-  linked glosses share (filled by `scripts/derive_hook_en.py`, using
-  `scripts/english_stopwords.txt` and a light plural strip; three links were set by
-  hand). When glosses are loaded, rule 3 also checks that no poem outside a group
-  uses one of that group's `hook_en` words in its English. Re-running the script
-  only fills links that have no `hook_en` yet, so hand edits are kept. If you edit
-  a gloss, delete that link's `hook_en` and re-run.
-- **Hook glosses:** each link also has `hook_gloss`, a short provisional English
-  rendering of its Japanese `hook`, shown beside it in the reveal so players who read
-  no Japanese can see what links the poems. It keeps the hook's structure (`・` becomes
-  `·`, alternatives stay `/`) and notes a pun in parentheses, e.g. `松/待つ・しるし・宿`
-  → `pine / to wait · sign · house`. A hook that recurs across links is rendered the
-  same way each time (a test checks this). Written by hand on 2026-11-29 from the
-  Japanese and both linked glosses; unlike `hook_en` it is display text only and plays
-  no part in round generation.
-- **Hook marks:** each link also has `marks`, keyed by poem id, with the words of
-  the hook as each poem actually has them: `ja` as written in the Japanese (every
-  occurrence is marked, so a mark must be specific enough to occur only where it is
-  meant), and `en` as whole words or phrases of the poem's gloss. The reveal marks
-  these words, combining the marks of every link shown in a group. A hook is a label
-  for the pair, not text both poems contain, so a poem's marks may use other words:
-  `住吉` can be `すみのえ`, `塩焼く煙` can be `たくも`, and one side of an A/B hook
-  appears in only one poem. English is marked only where the gloss renders something
-  present in that poem's Japanese. Drafted by a matcher and then reviewed by hand,
-  link by link, on 2026-11-29. Tests check that every mark is found in its poem,
-  that every linked poem has at least one Japanese mark, and that a mark found more
-  than once in its poem is on a short list of repeats checked by hand (おやのおや). Display only: the echo
-  check does not use them.
+- Where two poems share a word, both glosses try to render it the same way, so an
+  English reader can hear the echo, but never at the cost of accuracy. The
+  2026-12-04 review corrected glosses that had stretched to make an echo (for
+  example 195's "brine-wet beach", now "low-tide flats") and glosses that left out
+  a word the Japanese has. Each English highlight must stay inside the gloss as
+  written: editing a gloss means editing that poem's `en` highlight to match, and
+  the game will not start until they agree.
 - Not reviewed by a specialist. Corrections are welcome and need only an edit to
   this file.

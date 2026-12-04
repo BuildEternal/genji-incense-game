@@ -36,7 +36,7 @@
   },
   {
    "poem_id": 8,
-   "english": "Into this first hair-cord of his boyhood, did you tie a pledge that your line and his will be bound forever?"
+   "english": "Into this first hair-cord of his boyhood, did you tie a heart that pledges his line and yours will be bound forever?"
   },
   {
    "poem_id": 9,
@@ -52,12 +52,12 @@
   },
   {
    "poem_id": 12,
-   "english": "A house where koto music and moonlight are so fine: could even these hold back a man so cold?",
+   "english": "A house where the sound of the koto and the moonlight are so fine: could even these hold back a man so cold?",
    "note": "Koto (koto) also means \"words.\""
   },
   {
    "poem_id": 13,
-   "english": "With the cold wind blowing along with your flute, I have no koto, no word, fit to hold you back.",
+   "english": "With the cold wind blowing along with the sound of your flute, I have no koto, no word, fit to hold you back.",
    "note": "Koto (koto) also means \"words.\""
   },
   {
@@ -196,7 +196,7 @@
   },
   {
    "poem_id": 46,
-   "english": "Before you know where the new grass will grow, how can the dew think of disappearing?"
+   "english": "Before you know where the new grass will grow, how can the dew think of vanishing?"
   },
   {
    "poem_id": 47,
@@ -220,7 +220,7 @@
   },
   {
    "poem_id": 52,
-   "english": "I feel as though I have found the rare udumbara in bloom; my eyes do not turn to the mountain cherries now."
+   "english": "I feel as though I have found the rare udumbara flower in bloom; my eyes do not turn to the mountain cherries now."
   },
   {
    "poem_id": 53,
@@ -240,7 +240,7 @@
   },
   {
    "poem_id": 57,
-   "english": "How fleeting, to leave your heart with the mountain cherry on the peak while the storm has yet to scatter it."
+   "english": "How fleeting, to leave your heart with the cherry on the peak while the storm has yet to scatter it."
   },
   {
    "poem_id": 58,
@@ -294,7 +294,7 @@
   },
   {
    "poem_id": 70,
-   "english": "We left the palace together, yet you hide where you set, like the sixteenth-night moon."
+   "english": "We left Ōuchi Mountain, the palace, together, yet you hide where you set, like the sixteenth-night moon."
   },
   {
    "poem_id": 71,
@@ -400,7 +400,7 @@
   },
   {
    "poem_id": 96,
-   "english": "There is no use complaining after the waves that rose one on another and rolled back."
+   "english": "There is no use resenting the wake of the waves that rose one on another and rolled back."
   },
   {
    "poem_id": 97,
@@ -444,7 +444,7 @@
   },
   {
    "poem_id": 107,
-   "english": "I wander lost on Mount Irusa, wondering if I'll see again the moon I glimpsed so faintly.",
+   "english": "On Mount Irusa, where catalpa bows shoot, I lose my way, wondering if I'll see again the moon I glimpsed so faintly.",
    "note": "Azusa-yumi, \"catalpa bow,\" leads to iru, \"shoot\" and \"enter.\""
   },
   {
@@ -471,7 +471,7 @@
   },
   {
    "poem_id": 113,
-   "english": "The heart that placed those leaves in the hair seems fickle to me—offering an aoi, a day of meeting, to every courtier alike."
+   "english": "The heart that wore those leaves in its hair seems fickle to me—offering an aoi, a day of meeting, to every courtier alike."
   },
   {
    "poem_id": 114,
@@ -504,7 +504,7 @@
   },
   {
    "poem_id": 121,
-   "english": "Those who stay and those who vanish are alike in this world of dew; how vain to set the heart on it, left behind."
+   "english": "Those who stay and those who vanish are alike in this world of dew; how vain to set the heart on it."
   },
   {
    "poem_id": 122,
@@ -556,7 +556,7 @@
   },
   {
    "poem_id": 134,
-   "english": "Thinking the shrine maiden near, I loved the scent of the sakaki leaves and broke a branch to stay."
+   "english": "Thinking the shrine maiden near, I loved the scent of the sakaki leaves and sought them out to break a branch."
   },
   {
    "poem_id": 135,
@@ -580,11 +580,11 @@
   },
   {
    "poem_id": 140,
-   "english": "Though you shake me off and go today, will your sleeves not be wet in the eighty shallows of the Suzuka River?"
+   "english": "Though you shake me off and go today, will your sleeves not be wet by the waves in the eighty shallows of the Suzuka River?"
   },
   {
    "poem_id": 141,
-   "english": "Whether or not my sleeves are wet in the eighty shallows of the Suzuka River, who will send his thoughts after me to Ise?"
+   "english": "Whether or not my sleeves are wet by the waves in the eighty shallows of the Suzuka River, who will send his thoughts after me to Ise?"
   },
   {
    "poem_id": 142,
@@ -613,7 +613,7 @@
   },
   {
    "poem_id": 148,
-   "english": "If today is not the last of these hard meetings, how many more lives must I spend in sighs?"
+   "english": "If meeting stays this hard beyond today, how many more lives must I spend in sighs?"
   },
   {
    "poem_id": 149,
@@ -666,7 +666,7 @@
   },
   {
    "poem_id": 161,
-   "english": "I shun this world for its many sorrows, but when can I turn from this world entirely?"
+   "english": "I shun the world for its many sorrows, but when can I turn from this world entirely?"
   },
   {
    "poem_id": 162,
@@ -731,7 +731,7 @@
   },
   {
    "poem_id": 177,
-   "english": "The foam floating on the river of tears will surely vanish without waiting to meet again in the shallows."
+   "english": "The foam floating on the river of tears will surely vanish, without waiting to drift on to shallows where we meet again."
   },
   {
    "poem_id": 178,
@@ -739,7 +739,7 @@
   },
   {
    "poem_id": 179,
-   "english": "I thought the sorrow of parting was exhausted, but the pain of this world grows worse."
+   "english": "I thought all that was sad in parting had run out, but the pain of this world grows worse."
   },
   {
    "poem_id": 180,
@@ -805,7 +805,7 @@
   },
   {
    "poem_id": 195,
-   "english": "Though I search the brine-wet beach of Ise for shells, the one with no worth left is me.",
+   "english": "Though I search the low-tide flats of Ise for shells, the one with no worth left is me.",
    "note": "Kai is \"shell\" and \"worth.\""
   },
   {
@@ -826,7 +826,7 @@
   },
   {
    "poem_id": 200,
-   "english": "Are the first wild geese companions of the one I love? How sad their voices crossing the traveler's sky."
+   "english": "Are the first wild geese of the same line as the one I love? How sad their voices crossing the traveler's sky."
   },
   {
    "poem_id": 201,
@@ -850,11 +850,11 @@
   },
   {
    "poem_id": 206,
-   "english": "If the koto's sound holds me back like a towline, would you know how my heart hangs in hesitation?"
+   "english": "If the koto's sound pulls me back like a towrope, would you know how my heart wavers?"
   },
   {
    "poem_id": 207,
-   "english": "If the rope pulling your boat truly wavered out of feeling, could it simply pass beyond the waves of Suma?"
+   "english": "If the towrope pulling your boat truly wavered out of feeling, could it simply pass beyond the waves of Suma?"
   },
   {
    "poem_id": 208,
@@ -936,7 +936,7 @@
   },
   {
    "poem_id": 227,
-   "english": "\"Well, and how are you?\" How deep can your feelings be, troubled over one you have never seen?"
+   "english": "\"Well, and how are you?\" How deep can your heart be, troubled over one you have never seen?"
   },
   {
    "poem_id": 228,
@@ -944,16 +944,16 @@
   },
   {
    "poem_id": 229,
-   "english": "If only I had someone with whom to share intimate words—perhaps I might wake halfway from this bitter world's dream."
+   "english": "If only I had someone with whom to speak intimate words—perhaps I might wake halfway from this bitter world's dream."
   },
   {
    "poem_id": 230,
-   "english": "My heart is lost in a night that never dawns; how could I tell which part is dream and put it into words?"
+   "english": "My heart is lost in a night that never dawns; how could I tell which part is dream, and speak of it?"
   },
   {
    "poem_id": 231,
-   "english": "Dripping brine, I weep first of all, waiting like the pine; would the waves cross over? My glimpse of the seaweed was only a fisher's pastime.",
-   "note": "Matsu is \"pine\" and \"wait\"; mirume, \"seaweed,\" is also \"a chance to meet.\""
+   "english": "Dripping brine, I weep first of all, though my glimpse of the seaweed was only a fisher's pastime.",
+   "note": "Mirume, \"seaweed,\" is also \"a chance to meet.\""
   },
   {
    "poem_id": 232,
@@ -962,7 +962,7 @@
   },
   {
    "poem_id": 233,
-   "english": "Though we part on this journey, the salt-burning smoke will drift the same way as yours."
+   "english": "Though we part on this journey, the smoke of the salt-burning seaweed will drift the same way as yours."
   },
   {
    "poem_id": 234,
@@ -990,7 +990,7 @@
   },
   {
    "poem_id": 240,
-   "english": "Let us exchange robes as keepsakes; this robe will lie between us through the days until we meet."
+   "english": "We should exchange as keepsakes the robe that will lie between us through the days until we meet."
   },
   {
    "poem_id": 241,
@@ -1031,7 +1031,7 @@
   },
   {
    "poem_id": 250,
-   "english": "When can I cover her with my sleeves, the maiden whose future grows like rock stroked by angels' sleeves over ages?"
+   "english": "When can I cover her with my sleeves? Her future will last like the rock a heavenly maiden strokes through the ages."
   },
   {
    "poem_id": 251,
@@ -1055,15 +1055,15 @@
   },
   {
    "poem_id": 256,
-   "english": "If not even the water rail came knocking, how would the moon be let into this ruined house?"
+   "english": "If not even the water rail roused me with its knocking, how would the moon be let into this ruined house?"
   },
   {
    "poem_id": 257,
-   "english": "If you open to every water rail that knocks, a wandering moon may slip in as well."
+   "english": "If you are roused by every water rail that knocks, a wandering moon may slip in as well."
   },
   {
    "poem_id": 258,
-   "english": "The pines of Sumiyoshi move me most, when I think of the age of gods."
+   "english": "The pines of Sumiyoshi move me most, when I call to mind the age of gods."
   },
   {
    "poem_id": 259,
@@ -1113,7 +1113,7 @@
   },
   {
    "poem_id": 270,
-   "english": "For years my house has waited without a sign of reward; have you only stopped by because the flowers gave you a reason?"
+   "english": "For years my house has waited without a sign of reward; have you only passed by because the flowers gave you a reason?"
   },
   {
    "poem_id": 271,
@@ -1146,7 +1146,7 @@
   },
   {
    "poem_id": 278,
-   "english": "Without fathoming the deep heart of the Ise sea, should the waves wash out the old traces as worn?"
+   "english": "Without fathoming the deep heart of the Ise sea, should the waves wash it away as traces grown old?"
   },
   {
    "poem_id": 279,
@@ -1158,7 +1158,7 @@
   },
   {
    "poem_id": 281,
-   "english": "Though I am outside the sacred rope now, I have not forgotten the heart of that time, that god."
+   "english": "Though I am outside the sacred rope now, I have not forgotten my heart of that time, when I served the god."
   },
   {
    "poem_id": 282,
@@ -1248,7 +1248,7 @@
   },
   {
    "poem_id": 303,
-   "english": "If there were no one on the far shore to stop your boat, I could wait for you to return tomorrow."
+   "english": "If there were no one on the far shore to stop your boat, I could wait for you to come back tomorrow."
   },
   {
    "poem_id": 304,
@@ -1264,7 +1264,7 @@
   },
   {
    "poem_id": 307,
-   "english": "The flares that show the fishers' work by night seem to have followed my sad boat here."
+   "english": "The flares, whose light from the fishing nights I cannot forget, seem to have followed my sad boat here."
   },
   {
    "poem_id": 308,
@@ -1324,11 +1324,11 @@
   },
   {
    "poem_id": 322,
-   "english": "Did you ever think the river waves would turn back, and that I would see your purification end the mourning in wisteria robes?"
+   "english": "Did you ever think the waves in the shallows would turn back, and that I would see your purification end the mourning in wisteria robes?"
   },
   {
    "poem_id": 323,
-   "english": "I thought I had only just put on the wisteria robe of mourning, and now the purification changes the world's current."
+   "english": "I thought I had only just put on the wisteria robe of mourning, and today the world turns to the shallows of purification."
   },
   {
    "poem_id": 324,
@@ -1336,7 +1336,7 @@
   },
   {
    "poem_id": 325,
-   "english": "Should my sleeves, dyed crimson with deep tears, be scorned for the pale green of my rank?"
+   "english": "Should the color of my sleeves, deep crimson with tears, be scorned for the pale green of my rank?"
   },
   {
    "poem_id": 326,
@@ -1364,7 +1364,7 @@
   },
   {
    "poem_id": 332,
-   "english": "The warbler's singing is as it was of old, but the shade of the blossoms we loved has changed."
+   "english": "The warbler's singing voice is as it was in the past, but the shade of the blossoms we loved has changed."
   },
   {
    "poem_id": 333,
@@ -1396,11 +1396,11 @@
   },
   {
    "poem_id": 340,
-   "english": "If my heart should ever turn from you, I swear by the mirror god of Matsura."
+   "english": "If my heart should ever prove false to you, I swear by the mirror god of Matsura."
   },
   {
    "poem_id": 341,
-   "english": "If the prayers of years go wrong, I will think the mirror god cruel."
+   "english": "If the heart that has prayed for years is proved false, I will think the mirror god cruel."
   },
   {
    "poem_id": 342,
@@ -1409,7 +1409,7 @@
   },
   {
    "poem_id": 343,
-   "english": "Setting out on a sea road with nothing ahead, I leave my sorrowful self to the wind, rowing away like a boat."
+   "english": "Setting out by boat on a sea road, unable to see where I am going, I leave my sorrowful self floating on the wind."
   },
   {
    "poem_id": 344,
@@ -1454,12 +1454,12 @@
   },
   {
    "poem_id": 354,
-   "english": "To one who has spent the years waiting by the pine, let me hear today the warbler's first song.",
+   "english": "To one who has passed the years drawn by the pine of waiting, let the warbler sing its first song today.",
    "note": "Matsu is \"pine\" and \"wait\"; the warbler is her daughter."
   },
   {
    "poem_id": 355,
-   "english": "Though years have passed since we parted, could the warbler forget the song of the pine it left its nest in?"
+   "english": "Though the years have passed since we were pulled apart, could the warbler forget the roots of the pine where it left the nest?"
   },
   {
    "poem_id": 356,
@@ -1496,7 +1496,7 @@
   },
   {
    "poem_id": 364,
-   "english": "Would even a butterfly from the flower garden seem a stranger to the autumn-crickets waiting deep among the grasses?",
+   "english": "Would even a butterfly from the flower garden seem a stranger to the crickets waiting for autumn deep among the grasses?",
    "note": "Answers poem 336: \"waiting for autumn\" turns \"waiting for spring\" around."
   },
   {
@@ -1529,7 +1529,7 @@
   },
   {
    "poem_id": 372,
-   "english": "Even the silent insect's fire of longing will not go out when someone puts it out.",
+   "english": "Even the fire of longing in an insect whose voice no one hears will not die when someone tries to put it out.",
    "note": "Omoi, \"longing,\" contains hi, \"fire.\""
   },
   {
@@ -1563,11 +1563,11 @@
   },
   {
    "poem_id": 380,
-   "english": "If he saw the lasting color of the pink, would he come seeking the hedge it grew from?"
+   "english": "If he saw the lasting color of the pink, would he come seeking the hedge it first grew from?"
   },
   {
    "poem_id": 381,
-   "english": "Who would come seeking the root of the pink that grew by a peasant's hedge?"
+   "english": "Who would come seeking the first roots of the pink that grew by a peasant's hedge?"
   },
   {
    "poem_id": 382,
@@ -1658,7 +1658,7 @@
   },
   {
    "poem_id": 403,
-   "english": "If I were of no account, I would shun it; how fleeting to stake my life on the ninth month."
+   "english": "If I counted for anything, I would shun it; how fleeting to stake my life on the ninth month."
   },
   {
    "poem_id": 404,
@@ -1694,11 +1694,11 @@
   },
   {
    "poem_id": 412,
-   "english": "Though I leave my home now, beloved cypress pillar, do not forget me."
+   "english": "Though I leave my home now, cypress pillar I have grown used to, do not forget me."
   },
   {
    "poem_id": 413,
-   "english": "Even if it remembers you as beloved, why should the cypress pillar make us stay?"
+   "english": "Even if it remembers we grew used to each other, why should the cypress pillar make us stay?"
   },
   {
    "poem_id": 414,
@@ -1718,7 +1718,7 @@
   },
   {
    "poem_id": 418,
-   "english": "Not knowing what shade the purple would be, I took care with how it was dyed."
+   "english": "Not knowing what shade the purple would be, I dyed it with a careful heart."
   },
   {
    "poem_id": 419,
@@ -1763,7 +1763,7 @@
   },
   {
    "poem_id": 429,
-   "english": "I set my heart all the more on the flowering branch, though I hide its scent for fear of blame."
+   "english": "My heart is stained all the more by the flowering branch, though I hide its scent for fear of blame."
   },
   {
    "poem_id": 430,
@@ -1835,15 +1835,15 @@
   },
   {
    "poem_id": 447,
-   "english": "What is it, the plant you wear in your hair today? Though I see it, I am dazed."
+   "english": "What is it, the plant you wear in your hair today? Even as I see it, I am dazed."
   },
   {
    "poem_id": 448,
-   "english": "The one who plucked the laurel would know the name of the plant you wear in your hair, though you cannot tell it."
+   "english": "The plant whose name escapes me even as I wear it in my hair: the one who plucked the laurel would know it."
   },
   {
    "poem_id": 449,
-   "english": "Did you ever think the young green chrysanthemum, by a drop of dew, would turn deep purple?"
+   "english": "Did you ever think the pale green young leaves of the chrysanthemum, by a drop of dew, would turn a deep purple color?"
   },
   {
    "poem_id": 450,
@@ -1891,7 +1891,7 @@
   },
   {
    "poem_id": 461,
-   "english": "Bringing with me the little pines putting out young leaves on the moor, I pray today for the rock they rose from."
+   "english": "Pulling along with me the little pines putting out young leaves on the moor, I pray today for the rock they rose from."
   },
   {
    "poem_id": 462,
@@ -1927,7 +1927,7 @@
   },
   {
    "poem_id": 470,
-   "english": "Only my tears flow from the spring, unchecked by the barrier; the road where we would meet was cut off long ago."
+   "english": "Only my tears, a clear spring, are hard to hold back; the road where we would meet was cut off long ago."
   },
   {
    "poem_id": 471,
@@ -1964,7 +1964,7 @@
   },
   {
    "poem_id": 479,
-   "english": "Why does the warbler, flitting from flower to flower, not choose the cherry above all to roost in?"
+   "english": "Why does the warbler, flitting among the flowers, not choose the cherry above all to roost in?"
   },
   {
    "poem_id": 480,
@@ -1976,7 +1976,7 @@
   },
   {
    "poem_id": 482,
-   "english": "Do not show it now, mountain cherry, that you set your heart on picking a flower beyond your reach."
+   "english": "Do not show it in your face now, that you set your heart on a branch of mountain cherry beyond your reach."
   },
   {
    "poem_id": 483,
@@ -1993,28 +1993,28 @@
   },
   {
    "poem_id": 486,
-   "english": "I cannot forget the past, when I see the sign of the god of Sumiyoshi.",
+   "english": "The past comes first to mind, unforgettable, when I see the sign of the god of Sumiyoshi.",
    "note": "Matsu is \"pine\" and \"first of all.\""
   },
   {
    "poem_id": 487,
-   "english": "The frost that falls late at night on the pines of Suminoe: is it a sacred cord the god has hung?"
+   "english": "The frost that settles late at night on the pines of Suminoe: is it a sacred cord the god has hung?"
   },
   {
    "poem_id": 488,
-   "english": "Frost late at night adds sacred cords to the sakaki leaves held in the hand of the god's servant."
+   "english": "Frost late at night hangs more sacred cords on the sakaki leaves held in the hand of the god's servant."
   },
   {
    "poem_id": 489,
-   "english": "The frost that mingles with the priests' sacred cords: surely it is a clear sign from the god."
+   "english": "The frost that settles, mingling with the priests' sacred cords: surely it is a clear sign from the god."
   },
   {
    "poem_id": 490,
-   "english": "Day and night, not knowing the sky I rise and leave into, what dew is it that soaks my sleeve?"
+   "english": "In the dark before dawn, not knowing the sky I rise and leave into, what dew is it that soaks my sleeve?"
   },
   {
    "poem_id": 491,
-   "english": "Let this wretched self vanish into the sky of dawn and dusk, so it ends as only a dream."
+   "english": "Let this wretched self vanish into the sky of the dark before dawn, so it ends as only a dream."
   },
   {
    "poem_id": 492,
@@ -2064,7 +2064,7 @@
   },
   {
    "poem_id": 503,
-   "english": "Even if I become smoke in the sky with nowhere to go, I will never leave the place I long for."
+   "english": "Even if I become smoke in the sky with nowhere to go, I will never rise away from the place I long for."
   },
   {
    "poem_id": 504,
@@ -2166,7 +2166,7 @@
   },
   {
    "poem_id": 527,
-   "english": "Even the mist rising round the peasant's fence will not hold a man whose heart is in the sky."
+   "english": "Even the mist rising round the mountain peasant's fence will not hold a man whose heart is in the sky."
   },
   {
    "poem_id": 528,
@@ -2195,7 +2195,7 @@
   },
   {
    "poem_id": 534,
-   "english": "Where on this moor of drooping maidenflowers did you take a lodging only for one night?"
+   "english": "Where on this moor of drooping maidenflowers did you borrow a lodging only for one night?"
   },
   {
    "poem_id": 535,
@@ -2258,7 +2258,7 @@
   },
   {
    "poem_id": 549,
-   "english": "Why do I, one person of no account, hear myself called wretched and also pitied?"
+   "english": "Why must I, one person of no account in the world, feel myself wretched and hear myself pitied?"
   },
   {
    "poem_id": 550,
@@ -2266,7 +2266,7 @@
   },
   {
    "poem_id": 551,
-   "english": "I pitied others for the world's sorrow, but never thought it would take my own place."
+   "english": "I pitied others for the world's sorrow, but never thought I would bear it myself."
   },
   {
    "poem_id": 552,
@@ -2279,7 +2279,7 @@
   },
   {
    "poem_id": 554,
-   "english": "Though the rite must end, I trust in the bond we tie through this Law, from life to life."
+   "english": "Though this rite of the Law must end, I trust in the bond we tie through it, from life to life."
   },
   {
    "poem_id": 555,
@@ -2307,7 +2307,7 @@
   },
   {
    "poem_id": 561,
-   "english": "The dew of tears feels neither old nor new; every autumn night is simply hard."
+   "english": "With so much dew, I cannot tell past from now; every autumn night is simply hard."
   },
   {
    "poem_id": 562,
@@ -2315,7 +2315,7 @@
   },
   {
    "poem_id": 563,
-   "english": "Though she rose into the clouds, look back, for my own autumn is not over, in this changing world."
+   "english": "Though you have risen into the clouds, look back: my autumn has ended, and I am weary of this inconstant world."
   },
   {
    "poem_id": 564,
@@ -2442,7 +2442,7 @@
   },
   {
    "poem_id": 594,
-   "english": "If I follow the flowers' scent to the house that sends it, people may blame me for loving color."
+   "english": "If I follow the flowers' scent to the house that makes it so fragrant, people may blame me for loving color."
   },
   {
    "poem_id": 595,
@@ -2458,7 +2458,7 @@
   },
   {
    "poem_id": 598,
-   "english": "Perhaps it is the season: the plum blossom knows sorrow, but it does not turn its heart just because of this."
+   "english": "Perhaps it is the season: the plum blossom knows sorrow, but it will not turn for this alone."
   },
   {
    "poem_id": 599,
@@ -2471,7 +2471,7 @@
   },
   {
    "poem_id": 601,
-   "english": "Because of the cherry, my heart is troubled by the wind, though I see the flowers as heartless."
+   "english": "Because of the cherry, my heart is troubled by the wind, though I see the flowers as thoughtless."
   },
   {
    "poem_id": 602,
@@ -2483,7 +2483,7 @@
   },
   {
    "poem_id": 604,
-   "english": "Flowers falling willingly by the pond's edge, even if you turn to foam, drift to our side."
+   "english": "Flowers falling at the pond's edge, if you have a heart, drift to our side, even if you turn to foam."
   },
   {
    "poem_id": 605,
@@ -2564,7 +2564,7 @@
   },
   {
    "poem_id": 624,
-   "english": "Though my heart is not clear of the world with all tracks cut off, I have borrowed a lodging on the mountain of Uji.",
+   "english": "Though my heart is not yet clear, with all tracks cut, I have borrowed a lodging on Mount Uji, finding the world wretched.",
    "note": "Uji puns on ushi, \"sad\": \"mountain of a sad world.\""
   },
   {
@@ -2581,11 +2581,11 @@
   },
   {
    "poem_id": 628,
-   "english": "Trying to fathom the lady at the bridge, I dip my pole into the shallows; its falling drops have soaked my sleeves."
+   "english": "Trying to fathom the lady at the bridge, I pole through the shallows; the drops from my pole have soaked my sleeves."
   },
   {
    "poem_id": 629,
-   "english": "Pushing back and forth along the Uji River, will the drops of morning and evening wear your sleeves away entirely?"
+   "english": "Poling back and forth along the Uji River, will the drops of morning and evening wear your sleeves away entirely?"
   },
   {
    "poem_id": 630,
@@ -2597,11 +2597,11 @@
   },
   {
    "poem_id": 632,
-   "english": "The mountain wind can be heard blowing the mist apart, yet the white waves across the distance still seem to keep us apart."
+   "english": "The mountain wind can be heard blowing the mist apart, yet the white waves of the far shore still seem to keep us apart."
   },
   {
    "poem_id": 633,
-   "english": "Though waves separate the shores on either side, keep blowing between us, wind over the Uji River."
+   "english": "Though waves separate the shores, far and near, keep blowing between us, wind over the Uji River."
   },
   {
    "poem_id": 634,
@@ -2609,7 +2609,7 @@
   },
   {
    "poem_id": 635,
-   "english": "Spring traveler, on your way to pick flowers for your hair, you passed by the peasant's hedge."
+   "english": "Spring traveler, on your way to pick flowers for your hair, you passed by the mountain peasant's hedge."
   },
   {
    "poem_id": 636,
@@ -2689,7 +2689,7 @@
   },
   {
    "poem_id": 655,
-   "english": "This dawn gathers together voice after voice that tell the sorrow of the mountain village."
+   "english": "This dawn gathers together the voices of birds that tell the sorrow of the mountain village."
   },
   {
    "poem_id": 656,
@@ -2725,11 +2725,11 @@
   },
   {
    "poem_id": 664,
-   "english": "Though you may not say I wore your night robe and grew close, you cannot wholly deny the pretext."
+   "english": "Though I will not say I wore your night robe and grew close, I can hardly help laying that claim on you."
   },
   {
    "poem_id": 665,
-   "english": "Hearts without a barrier may pass to each other, but I will not call them sleeves grown close."
+   "english": "Hearts without a barrier may pass to each other, but I will not lay claim to sleeves grown close."
   },
   {
    "poem_id": 666,
@@ -2878,7 +2878,7 @@
   },
   {
    "poem_id": 702,
-   "english": "I should have seen it as a likeness: the morning glory, on which the white dew's bond was laid."
+   "english": "I should have seen it as a likeness: the morning glory flower, on which the white dew's bond was laid."
   },
   {
    "poem_id": 703,
@@ -2914,11 +2914,11 @@
   },
   {
    "poem_id": 711,
-   "english": "I take into myself the scent from your robe and sleeves grown close to another, and resent it."
+   "english": "I take into myself the scent of sleeves grown close to another, and resent it."
   },
   {
    "poem_id": 712,
-   "english": "I trusted the robe between us, sleeves grown close, yet will we come so far apart over this much?"
+   "english": "I trusted in the robe between us that had grown close with wear; will we come so far apart over just this much?"
   },
   {
    "poem_id": 713,
@@ -2943,7 +2943,7 @@
   },
   {
    "poem_id": 718,
-   "english": "Picking wisteria to be an ornament for the emperor's hair, I hung my sleeve on a branch beyond my reach."
+   "english": "Picking wisteria flowers to be an ornament for the emperor's hair, I hung my sleeve on a branch beyond my reach."
   },
   {
    "poem_id": 719,
@@ -3029,7 +3029,7 @@
   },
   {
    "poem_id": 739,
-   "english": "The long bond of the Uji Bridge will not decay; do not trouble your heart about its weakness."
+   "english": "The long bond of the Uji Bridge will not decay; do not trouble your heart that it is unsafe."
   },
   {
    "poem_id": 740,
@@ -3054,7 +3054,7 @@
   },
   {
    "poem_id": 745,
-   "english": "How miserable these days, when even the sky goes dark until I cannot see the clouds over where you are."
+   "english": "How miserable these days, when even the sky goes dark until I cannot see the clouds over where you are as I gaze your way."
   },
   {
    "poem_id": 746,
@@ -3104,7 +3104,7 @@
   },
   {
    "poem_id": 757,
-   "english": "Near where the orange blossom is fragrant, the cuckoo should take care when it weeps.",
+   "english": "Near where the orange blossom is fragrant, the cuckoo should be mindful when it weeps.",
    "note": "Kaoru, \"fragrant,\" is also his rival's name."
   },
   {
@@ -3133,7 +3133,7 @@
   },
   {
    "poem_id": 764,
-   "english": "Spend a night and test it again: will the maidenflower change in the color of its prime or not?"
+   "english": "Sleep a night here as a traveler and test it again: will the maidenflower change in the color of its prime or not?"
   },
   {
    "poem_id": 765,
@@ -3177,7 +3177,7 @@
   },
   {
    "poem_id": 775,
-   "english": "The past I cannot forget: even the bamboo flute's painful notes bring my weeping out.",
+   "english": "The past I cannot forget: even the bamboo flute's painful notes bring out the sound of my weeping.",
    "note": "Fushi: \"bamboo joint\" and \"melody.\""
   },
   {
@@ -3215,7 +3215,7 @@
   },
   {
    "poem_id": 784,
-   "english": "I hurry, not to miss the fisher's boat that must be rowing far from shore.",
+   "english": "I hurry, not to miss the fisher's boat that must be rowing away far from shore.",
    "note": "Ama is \"nun\" and \"fisherfolk.\""
   },
   {
