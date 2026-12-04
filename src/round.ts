@@ -158,9 +158,10 @@ export function generateRound(db: Database, seed: string, options: RoundOptions 
     const card = (group: Group, groupIndex: number, id: number): Card => ({
       poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, edges: group.edges,
     });
-    if (!positions) return shuffled(groups.flatMap((group, i) => group.poemIds.map(id => card(group, i, id))), random);
-    const queues = groups.map(group => shuffled(group.poemIds, random));
-    return positions.map(groupIndex => card(groups[groupIndex], groupIndex, queues[groupIndex].shift()!));
+    // A group's poems come up in story order: the later poem answers the earlier one.
+    const order = positions ?? shuffled(groups.flatMap((group, i) => group.poemIds.map(() => i)), random);
+    const queues = groups.map(group => [...group.poemIds]);
+    return order.map(groupIndex => card(groups[groupIndex], groupIndex, queues[groupIndex].shift()!));
   }
   throw new Error('No fair round found for this seed');
 }

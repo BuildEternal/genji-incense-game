@@ -262,13 +262,11 @@ export function mountGame(root: HTMLElement, db: Database) {
         </div>
         <div class="pairs"><p>${escape(groupFeedback(poemsInRightGroup(result.correct, result.submitted)))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a <span lang="ja">玉</span> needs the exact pattern.</p>'}</div>
         <div class="groups">${groupIndexes.map(groupIndex => {
-          // The group's poems in story order; each keeps its number from the round.
-          const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : [])
-            .sort((a, b) => a.card.poem.poem_id - b.card.poem.poem_id);
+          const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
           const { bucket, edges } = selected[0].card;
           const first = selected[0].card.poem;
           return `<article class="group-card">
-            <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1).sort((a, b) => a - b))}</p>
+            <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1))}</p>
             <h2><span class="keep" lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">${keepText(`${chapterEnglish(first.chapter_number)} · Chapter ${first.chapter_number}`)}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
             ${edges.length ? sharedWording(bucket, edges) : '<p class="fine">No other poem in this round belongs with this one.</p>'}

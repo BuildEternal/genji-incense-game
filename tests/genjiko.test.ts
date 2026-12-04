@@ -68,7 +68,8 @@ describe('rounds built from the real draw', () => {
       patternFor(labels);
       for (const a of cards) for (const b of cards) if (a !== b && a.groupIndex !== b.groupIndex) expect(a.bucket).not.toBe(b.bucket);
       for (const g of new Set(cards.map(c => c.groupIndex))) {
-        const ids = cards.filter(c => c.groupIndex === g).map(c => c.poem.poem_id).sort((a, b) => a - b);
+        const ids = cards.filter(c => c.groupIndex === g).map(c => c.poem.poem_id);
+        expect(ids).toEqual([...ids].sort((a, b) => a - b)); // story order in play
         for (let k = 1; k < ids.length; k++) expect(edgeBetween(db, ids[k - 1], ids[k])).toBeDefined();
       }
     }

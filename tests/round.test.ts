@@ -42,6 +42,8 @@ describe('round generator', () => {
       for (const card of cards) {
         const run = cards.filter(c => c.groupIndex === card.groupIndex).map(c => c.poem.poem_id).sort((a, b) => a - b);
         expect(isRun(run)).toBe(true);
+        // In play, a group's poems come up in story order.
+        expect(cards.filter(c => c.groupIndex === card.groupIndex).map(c => c.poem.poem_id)).toEqual(run);
         expect(card.edges).toEqual(edgesAmong(card.bucket, run));
       }
     }

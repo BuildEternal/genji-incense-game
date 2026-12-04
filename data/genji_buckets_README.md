@@ -90,8 +90,8 @@ A highlight is `[text]{word}`, where `word` is a label from the bucket's `words`
 - An iteration mark is marked when it stands for the word: `秋の[ゝ]{野}の`.
 - A span that carries two words lists both: `[ぬれきぬ]{ぬる|ぬれ衣}`.
 
-At the reveal, a group's poems appear in story order (each keeps its number from
-the round), one line lists every word on an edge among them, and each poem marks
+In play, a group's poems come up in story order (an earlier poem never follows
+the poem that answers it). At the reveal, one line lists every word on an edge among them, and each poem marks
 the words it shares with another poem of the group. A poem shown alone marks
 nothing. `src/buckets.ts` checks all of the
 above when the data loads, so a broken highlight stops the game from starting.
