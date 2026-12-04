@@ -239,6 +239,8 @@ Editorial examples: a poem in *Hahakigi* is spoken within a narrated anecdote; U
 
 ### Limits of the current bank
 
+> **Historical:** this list describes the 15-pair pilot bank. The game now uses all 795 waka; see `../data/genji_buckets_README.md` for the current database.
+
 1. **Only 15 pairs, all of length exactly 2.** A standard five-card round can produce `2+2+1`, `2+1+1+1`, or five singletons, but cannot produce a three-of-a-kind or longer historically documented exchange from this bank. Do not fabricate third verses.
 2. **No balanced difficulty calibration.** 'Easy/medium/hard' are editorial expectations, not experimentally determined. Repeated motifs across unrelated poems may complicate otherwise fair rounds.
 3. **Selection bias.** Pairs were hand-picked for recognizable literary interest across 14 chapters, including the Uji chapters; this is not a representative random sample of all 795 waka.
@@ -290,18 +292,30 @@ Aaron's strongest forward-looking concern is the **algorithm choosing which poem
 - Begin with a **small, curated, verified-as-far-as-possible database** rather than coding a huge, randomly filled poem bank.
 - Move implementation into a **Codex-capable coding repository/conversation**, while this literary conversation remains useful for textual decisions and editorial review.
 
-### Not yet confirmed / do not silently decide
+### Settled since the handoff (as of 2026-12-04)
 
-- Programming language, web framework, styling system, hosting method, persistence, and repository name.
-- Exact input interaction: commit a group label immediately as each poem appears, or allow some later reassignment without replaying full text.
-- Whether original Japanese, English, romaji, a glossary, or bilingual display is default.
-- Whether diagrams named after traditional Genji-kō chapter patterns are used, and their exact rendering.
-- Difficulty scoring weights, automated synonym detection, penalty for ambiguous rounds, and target win rates.
-- Number of rounds per game, replay policy, timer, hints, tutorial, sound/visual assets (no AI-generated art: see AGENTS.md), and how many exchanges the final class deliverable needs.
-- Whether poems should be shown with character names after a hint or only after final scoring.
-- A particular source edition or translation style for publication.
+- **Stack:** TypeScript and Vite with no UI framework, zod for data validation, Vitest for tests, and a single-file offline demo (`npm run demo`). The repository is `genji-incense-game`.
+- **Interaction:** the player reads all five poems one at a time, then colors five poem buttons into groups while the Genji-kō pattern draws itself. Easy allows rereading poems while grouping; Normal does not.
+- **Display:** English gloss first with the Japanese beneath. The shared words appear at the reveal in Japanese with an English rendering, marked inside the poems. Speakers, chapters and notes appear only after the answer.
+- **Diagrams:** all 52 traditional patterns, drawn in code, with each round's shape taken from the real Genji-kō draw.
+- **Game shape:** five rounds per game, a six-character seed that replays a game, no timer and no hints. Only an exact pattern scores (one 玉 per round).
+- **Practice round:** a fixed, unscored round (26, 644, 483, 645, 27).
+- **Sound and fonts:** Freesound recordings (CC0 and CC BY 4.0) and two OFL fonts, credited in `ASSETS.md` and the in-game credits. No AI-generated art.
+- **Database:** all 795 waka, grouped into buckets with hand-placed shared words, edges and highlights (`data/genji_buckets_README.md`).
+- **Provisional notice:** said once, in the credits, rather than on every poem card.
+
+### Still open
+
+- A Hard mode built on broader motif clusters (deferred; see section 3).
+- A playtest that runs the same rounds sequentially and side by side, to measure the memory effect on its own (see section 4).
+- Keeping exchanges from repeating across games, or spacing repeats after a miss.
+- A keyboard-navigation and screen-reader pass.
+- A specialist review of the English glosses, and a source edition or translation style for any publication beyond the class.
+- Difficulty measured from player data rather than editorial judgment.
 
 ## 8. Proposed next milestones for the Codex project
+
+> **Historical:** these milestones were written for the pilot handoff. Milestones 0 to 2 are done; for what remains, see "Still open" in section 7.
 
 The previous assistant recommended that this handoff occur **now**: the project has concrete data artifacts and is ready for versioned software development. The following is a recommended implementation sequence, **not a fully negotiated specification**.
 
