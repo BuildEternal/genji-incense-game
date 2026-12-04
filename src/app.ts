@@ -20,18 +20,25 @@ const MODES: Record<Mode, { name: string; text: string }> = {
 const SOUND_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke-width="1.2"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`;
 
 const CREDITS = `<h2>Credits</h2>
-<p>A research prototype, made for a class project.</p>
+<p class="credits-lead">A research prototype, made for a class project.</p>
 <h3>Poems</h3>
-<p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>. The English glosses of the poems and of their shared wording were written for this project and are not a published translation. They, the groupings, and the shared wording that links poems are all provisional.</p>
+<p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes, from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>.</p>
+<h3>English</h3>
+<p>The English glosses of the poems and of their shared wording were drafted for this project with AI assistance and are not a published translation. No specialist has reviewed them, so the glosses, the groupings and the links between poems are all provisional.</p>
 <h3>Sounds</h3>
-<ul>
-<li>Wood block: “Fischtrommel_Muyu.mp3” by the_very_Real_Horst (<a href="https://freesound.org/s/205999/" target="_blank" rel="noopener noreferrer">freesound</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, trimmed and level-adjusted.</li>
-<li>Paper: “rustling paper.wav” by keweldog (<a href="https://freesound.org/s/181774/" target="_blank" rel="noopener noreferrer">freesound</a>), CC0.</li>
-<li>Singing bowls: “Big Singing Bowl” by Garuda1982 (<a href="https://freesound.org/s/116315/" target="_blank" rel="noopener noreferrer">freesound</a>) and “Tibetan_Singing_Bowls_Improv.wav” by RutgerMuller (<a href="https://freesound.org/s/365416/" target="_blank" rel="noopener noreferrer">freesound</a>), CC0.</li>
-<li>Koto: “Japan_Koto_My_Amateur_Improv_Session_2.wav” by RutgerMuller (<a href="https://freesound.org/s/365215/" target="_blank" rel="noopener noreferrer">freesound</a>), CC0.</li>
+<ul class="credit-list">
+<li><span class="credit-what">Wood block</span><span><a href="https://freesound.org/s/205999/" target="_blank" rel="noopener noreferrer">Fischtrommel_<wbr>Muyu.mp3</a> by the_very_Real_Horst, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, trimmed and level-adjusted</span></li>
+<li><span class="credit-what">Paper</span><span><a href="https://freesound.org/s/181774/" target="_blank" rel="noopener noreferrer">rustling paper.wav</a> by keweldog, CC0</span></li>
+<li><span class="credit-what">Singing bowls</span><span><a href="https://freesound.org/s/116315/" target="_blank" rel="noopener noreferrer">Big Singing Bowl</a> by Garuda1982 and <a href="https://freesound.org/s/365416/" target="_blank" rel="noopener noreferrer">Tibetan_<wbr>Singing_<wbr>Bowls_<wbr>Improv.wav</a> by RutgerMuller, CC0</span></li>
+<li><span class="credit-what">Koto</span><span><a href="https://freesound.org/s/365215/" target="_blank" rel="noopener noreferrer">Japan_<wbr>Koto_<wbr>My_<wbr>Amateur_<wbr>Improv_<wbr>Session_<wbr>2.wav</a> by RutgerMuller, CC0</span></li>
 </ul>
+<p class="fine">All from Freesound.</p>
 <h3>Fonts</h3>
-<p><a href="https://github.com/productiontype/Newsreader" target="_blank" rel="noopener noreferrer">Newsreader</a> by Production Type and <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener noreferrer">Noto Serif JP</a> by Google, both under the SIL Open Font License 1.1.</p>
+<ul class="credit-list">
+<li><span class="credit-what">English</span><span><a href="https://github.com/productiontype/Newsreader" target="_blank" rel="noopener noreferrer">Newsreader</a> by Production Type, SIL Open Font License 1.1</span></li>
+<li><span class="credit-what">Japanese</span><span><a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener noreferrer">Noto Serif JP</a> by Google, SIL Open Font License 1.1</span></li>
+</ul>
+<h3>Artwork</h3>
 <p>The Genji-kō patterns, smoke and seals are drawn in code.</p>`;
 
 /** The five dye colors of the answer buttons, with a numeral mark so color is never the only cue. */
@@ -42,10 +49,10 @@ export const DYES = [
   { id: 'matsuba', name: 'Pine', mark: '四' },
   { id: 'fuji', name: 'Wisteria', mark: '五' },
 ] as const;
-// Tutorial: a fixed round with a known answer (A B C B A, the pattern 真木柱). It follows the
-// project's fixture [26, 206, 638, 207, 27] but swaps 638 for 483: 638 says "evening",
-// which echoes the evening-face pair and would break the echo rule.
-const TUTORIAL_IDS = [26, 206, 483, 207, 27];
+// Tutorial: a fixed round with a known answer (A B C B A, the pattern 真木柱). It began as the
+// project's fixture [26, 206, 638, 207, 27]. 483 replaced 638, whose "evening" echoes the
+// evening-face pair, and 644 and 645 replaced 206 and 207, whose shared 心 echoes 26's 心あてに.
+const TUTORIAL_IDS = [26, 644, 483, 645, 27];
 
 const escape = (value: string | number) => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
@@ -152,7 +159,7 @@ export function mountGame(root: HTMLElement, db: Database) {
     const gloss = db.glosses.get(poem.poem_id);
     const shown = card ? shownWords(card.edges, poem.poem_id) : new Set<string>();
     const marked = shown.size ? card!.bucket.highlights[poem.poem_id] : { ja: poem.japanese, en: gloss?.english ?? '' };
-    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${withMarks(marked.en, shown)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(marked.ja, shown)}</div>${extra}`;
+    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${withMarks(marked.en, shown)}</blockquote></div>` : ''}${japanese(marked.ja, shown)}</div>${extra}`;
   };
   const noteFor = (poem: Card['poem']) => {
     const note = db.glosses.get(poem.poem_id)?.note;
@@ -211,7 +218,7 @@ export function mountGame(root: HTMLElement, db: Database) {
       return `
       <section class="grouping">
         <h1 tabindex="-1">Which poems <em>belong together?</em></h1>
-        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both speak of a towing rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
+        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both speak of snow on the pine. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
         <p class="lead">Tap a poem's circle to give it a color; tap again for the next color. Poems of one color are one group. Right-click or long-press to step back.</p>
         <div class="answer-board">
           <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length === 5 ? 'Color all 5 poems.' : `Color ${empty.length} more poem${empty.length === 1 ? '' : 's'}.`}</span>`}</p></div>

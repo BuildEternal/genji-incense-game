@@ -84,6 +84,12 @@ em { font-style: italic; color: var(--gold); }
 .credits h3 { margin: 1.1rem 0 .3rem; font: 600 .8rem var(--serif); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
 .credits p, .credits li { font-size: .95rem; line-height: 1.55; margin: .3rem 0; }
 .credits ul { padding-left: 1.1rem; margin: .3rem 0; }
+.credits .credits-lead { color: var(--ink-soft); }
+.credits .credit-list { list-style: none; padding: 0; }
+.credits .credit-list li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; margin: .35rem 0; }
+.credits .credit-what { color: var(--ink-soft); }
+.credits .fine { font-size: .85rem; color: var(--ink-soft); }
+@media (max-width: 40rem) { .credits .credit-list li { grid-template-columns: 1fr; gap: 0; } .credits .credit-what { font-size: .8rem; letter-spacing: .06em; } }
 .credits a { color: #7a4a1f; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1rem clamp(1rem, 4vw, 2.5rem); font-size: .8rem; color: var(--text-soft); border-top: 1px solid rgba(200, 163, 90, .12); }
 
@@ -153,7 +159,6 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .slip-body { display: flex; gap: clamp(1rem, 4vw, 2.5rem); align-items: flex-start; }
 .slip .en { flex: 1; }
 .slip blockquote { font-family: var(--serif); margin: .5rem 0 .75rem; font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.5; }
-.gloss-label { margin: 0; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 .slip .ja { margin: 0; writing-mode: vertical-rl; font-size: 1.15rem; line-height: 2; letter-spacing: .12em; color: var(--ink-soft); max-height: 14em; display: block; }
 .slip .ja span { display: block; }
 .slip .ja span + span { margin-block-start: .35em; }
@@ -272,11 +277,11 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 /* Chart of 52 */
 .chart { margin: 2rem 0 0; text-align: left; }
 .chart summary { cursor: pointer; color: var(--gold); }
-.chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .4rem; margin-top: 1rem; }
-.chart-cell { position: relative; display: grid; justify-items: center; align-content: start; /* names line up across a row; a long English name wraps below */ gap: .1rem; padding: .55rem .2rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); grid-auto-rows: 1fr; /* every cell the size of the largest; 5.25rem fits the longest name, Wakamurasaki, and keeps four columns on a 390px phone */ gap: .4rem; margin-top: 1rem; overflow-wrap: normal; }
+.chart-cell { position: relative; display: grid; justify-items: center; align-content: start; /* names line up across a row; a long English name wraps below */ gap: .1rem; padding: .55rem .15rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
 .chart-cell .genjiko { width: 2.4rem; height: 2.4rem; margin-bottom: .2rem; color: #5b4f45; }
 .chart-cell [lang="ja"] { color: var(--text-soft); }
-.chart-cell .romaji { font-size: .65rem; font-style: italic; color: rgba(181, 166, 144, .75); }
+.chart-cell .romaji { white-space: nowrap; font-size: .65rem; font-style: italic; color: rgba(181, 166, 144, .75); }
 .chart-cell .chart-en { font-size: .6rem; line-height: 1.25; text-align: center; text-wrap: balance; color: rgba(181, 166, 144, .75); }
 .chart-cell.seen { border-color: rgba(200, 163, 90, .65); background: rgba(200, 163, 90, .09); }
 .chart-cell.seen .genjiko { color: var(--gold); }

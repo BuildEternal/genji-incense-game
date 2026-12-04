@@ -26,7 +26,7 @@ def save(font, name, unicodes):
     font.flavor = 'woff2'; font.save(out / name)
     print(name, (out / name).stat().st_size, 'bytes')
 
-files = [root / 'data/genji_poems_v2.jsonl', root / 'data/genji_buckets.json', *sorted((root / 'src').glob('*.ts'))]
+files = [root / 'data/genji_poems.json', root / 'data/genji_buckets.json', *sorted((root / 'src').glob('*.ts'))]
 cjk = {ord(c) for f in files for c in f.read_text(encoding='utf8') if ord(c) >= 0x3000}
 cjk |= set(range(0x3000, 0x3100)) | set(range(0xff01, 0xff5f))
 for weight in (500, 700):

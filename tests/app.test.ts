@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import rawPoems from '../data/genji_poems.json';
 import { parseDatabase, pieces } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
 import { listed, mountGame, sharedWords, shownWords, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
 import { correctLabels, generateRound, roundViolation } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
-const db = parseDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(rawPoems, rawBuckets);
 let root: HTMLDivElement;
 const button = (id: string) => root.querySelector<HTMLButtonElement>(id)!;
 // Color each poem: label A = first dye (one click), B = second (two clicks), …
@@ -190,10 +190,10 @@ describe('reveal labels', () => {
 describe('tutorial round', () => {
   it('is the fixed A B C B A round with an edge for both pairs', () => {
     const cards = tutorialCards(db);
-    expect(cards.map(card => card.poem.poem_id)).toEqual([26, 206, 483, 207, 27]);
+    expect(cards.map(card => card.poem.poem_id)).toEqual([26, 644, 483, 645, 27]);
     expect(correctLabels(cards)).toEqual(['A', 'B', 'C', 'B', 'A']);
     expect(cards[0].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['26>27']);
-    expect(cards[1].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['206>207']);
+    expect(cards[1].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['644>645']);
     expect(cards[2].edges).toHaveLength(0);
     const groups = [0, 1, 2].map(g => cards.filter(card => card.groupIndex === g))
       .map(group => ({ bucket: group[0].bucket, poemIds: group.map(card => card.poem.poem_id).sort((a, b) => a - b), edges: group[0].edges }));
@@ -222,13 +222,13 @@ describe('shared wording line', () => {
   const edges = bucket.edges.filter(edge => [556, 557, 558].includes(edge.from) && [556, 557, 558].includes(edge.to));
 
   it('lists every word shared among the shown poems once, the skipping edge included', () => {
-    expect(sharedWords(bucket, edges).map(word => word.ja)).toEqual(['露', '風', '世']);
+    expect(sharedWords(bucket, edges).map(word => word.ja)).toEqual(['露', '風', '世', '上']);
   });
 
   it('marks in each poem the words it shares with any other shown poem', () => {
-    expect([...shownWords(edges, 556)].sort()).toEqual(['風', '露'].sort());
+    expect([...shownWords(edges, 556)].sort()).toEqual(['上', '風', '露'].sort());
     expect([...shownWords(edges, 557)].sort()).toEqual(['世', '露'].sort());
-    expect([...shownWords(edges, 558)].sort()).toEqual(['世', '風', '露'].sort());
+    expect([...shownWords(edges, 558)].sort()).toEqual(['上', '世', '風', '露'].sort());
   });
 });
 
@@ -305,6 +305,7 @@ describe('credits', () => {
     const popup = root.querySelector('.popup.credits')!;
     expect(popup.textContent).toContain('the_very_Real_Horst');
     expect(popup.textContent).toContain('CC BY 4.0');
+    expect(popup.textContent).toContain('provisional');
     button('#close-popup').click();
     expect(root.querySelector('.popup')).toBeNull();
   });

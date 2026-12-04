@@ -2,13 +2,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import rawPoems from '../data/genji_poems.json';
 import { parseDatabase, pieces, unmarked } from '../src/buckets';
 import { mountGame } from '../src/app';
 import { candidateGroups, correctLabels, echoOf, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords } from '../src/normalize';
 
-const db = parseDatabase(poemsJsonl, rawBuckets, rawGlosses);
+const db = parseDatabase(rawPoems, rawBuckets, rawGlosses);
 
 describe('English glosses', () => {
   it('cover every poem exactly once', () => {
@@ -18,8 +18,8 @@ describe('English glosses', () => {
 
   it('reject glosses for unknown or duplicated poems', () => {
     const base = { translation_credits: 'test' };
-    expect(() => parseDatabase(poemsJsonl, rawBuckets, { ...base, glosses: [{ poem_id: 9999, english: 'x' }] })).toThrow(/unknown poem/);
-    expect(() => parseDatabase(poemsJsonl, rawBuckets, { ...base, glosses: [{ poem_id: 1, english: 'x' }, { poem_id: 1, english: 'y' }] })).toThrow(/Duplicate gloss/);
+    expect(() => parseDatabase(rawPoems, rawBuckets, { ...base, glosses: [{ poem_id: 9999, english: 'x' }] })).toThrow(/unknown poem/);
+    expect(() => parseDatabase(rawPoems, rawBuckets, { ...base, glosses: [{ poem_id: 1, english: 'x' }, { poem_id: 1, english: 'y' }] })).toThrow(/Duplicate gloss/);
   });
 
   it('show English with the Japanese original, and notes only after submission', () => {
@@ -36,7 +36,7 @@ describe('English glosses', () => {
     for (let i = 0; i < 5; i++) {
       expect(root.querySelector('blockquote')!.textContent).toBe(db.glosses.get(cards[i].poem.poem_id)!.english);
       expect(root.querySelectorAll('main .ja')).toHaveLength(1);
-      expect(root.textContent).toContain('Provisional English gloss');
+      expect(root.textContent).not.toContain('Provisional');
       expect(root.querySelector('.gloss-note')).toBeNull();
       root.querySelector<HTMLButtonElement>('#next')!.click();
     }
@@ -64,15 +64,15 @@ describe('English highlights', () => {
     const copy = structuredClone(rawBuckets) as typeof rawBuckets;
     const highlight = copy.buckets.find(b => b.bucket_id === 'CH01-02')!.highlights[2]!;
     highlight.en = highlight.en.replace('wind', 'breeze');
-    expect(() => parseDatabase(poemsJsonl, copy)).not.toThrow(); // without glosses, English is not checked
-    expect(() => parseDatabase(poemsJsonl, copy, rawGlosses)).toThrow(/English highlights do not match/);
+    expect(() => parseDatabase(rawPoems, copy)).not.toThrow(); // without glosses, English is not checked
+    expect(() => parseDatabase(rawPoems, copy, rawGlosses)).toThrow(/English highlights do not match/);
   });
 
   it('rejects an edge word the English leaves unmarked', () => {
     const copy = structuredClone(rawBuckets) as typeof rawBuckets;
     const highlight = copy.buckets.find(b => b.bucket_id === 'CH01-02')!.highlights[2]!;
     highlight.en = highlight.en.replace('[wind]{風}', 'wind');
-    expect(() => parseDatabase(poemsJsonl, copy, rawGlosses)).toThrow(/English does not highlight 風/);
+    expect(() => parseDatabase(rawPoems, copy, rawGlosses)).toThrow(/English does not highlight 風/);
   });
 });
 

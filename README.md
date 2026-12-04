@@ -61,7 +61,7 @@ and the full player flow in a simulated DOM.
 ├── ASSETS.md                         # Sound and font credits and licenses
 ├── README.md
 ├── data/
-│   ├── genji_poems_v2.jsonl          # All 795 waka (text, speaker, sources)
+│   ├── genji_poems.json              # All 795 waka (text, speaker, sources)
 │   ├── genji_buckets.json            # 428 buckets: shared words, edges, highlights
 │   ├── genji_buckets_README.md       # How buckets, shared words, edges and glosses work
 │   └── genji_glosses.json            # Provisional English gloss per poem

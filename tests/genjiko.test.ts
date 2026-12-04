@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import rawPoems from '../data/genji_poems.json';
 import { edgeBetween, parseDatabase } from '../src/buckets';
 import { barLevels, canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjiko';
 import { correctLabels, generateRound } from '../src/round';
 
-const db = parseDatabase(poemsJsonl, rawBuckets, rawGlosses);
+const db = parseDatabase(rawPoems, rawBuckets, rawGlosses);
 const shape = (key: string) => [...new Set(key)].map(c => [...key].filter(x => x === c).length).sort((a, b) => b - a).join('+');
 
 // Exact odds of each shape under the real draw (5 incenses × 5 packets, draw 5).

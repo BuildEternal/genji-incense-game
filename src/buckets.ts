@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Schema for the poem database (data/genji_buckets.json + data/genji_poems_v2.jsonl).
+// Schema for the poem database (data/genji_buckets.json + data/genji_poems.json).
 // A bucket = poems that must never be shown as different groups in one round.
 // Its words = the wording its poems share, each with a Japanese label and one English rendering.
 // An edge = an earlier poem whose wording a later poem takes up, naming the words they share.
@@ -22,6 +22,11 @@ const poemSchema = z.object({
   speaker: text,
   original_page_url: z.url(),
 }).loose();
+const poemFileSchema = z.object({
+  source: text,
+  poem_count: z.number().int(),
+  poems: z.array(poemSchema),
+}).loose().refine(file => file.poems.length === file.poem_count, 'poem_count does not match the poems listed');
 
 const wordSchema = z.object({ ja: text, en: text }).strict();
 const edgeSchema = z.object({ from: poemId, to: poemId, words: z.array(text).min(1) }).strict();
@@ -83,8 +88,8 @@ export function pieces(marked: string): Piece[] {
 /** The text without its markup. */
 export const unmarked = (marked: string) => pieces(marked).map(piece => piece.text).join('');
 
-export function parseDatabase(poemsJsonl: string, bucketsJson: unknown, glossesJson?: unknown): Database {
-  const poemList = poemsJsonl.split('\n').filter(line => line.trim()).map(line => poemSchema.parse(JSON.parse(line)));
+export function parseDatabase(poemsJson: unknown, bucketsJson: unknown, glossesJson?: unknown): Database {
+  const { poems: poemList } = poemFileSchema.parse(poemsJson);
   const poems = new Map<number, Poem>();
   for (const poem of poemList) {
     if (poems.has(poem.poem_id)) throw new Error(`Duplicate poem ${poem.poem_id}`);
