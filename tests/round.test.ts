@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import poemsJsonl from '../data/genji_poems.jsonl?raw';
 import { edgeBetween, parseDatabase } from '../src/buckets';
 import { candidateGroups, echoOf, edgesAmong, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords, hookTokens, normalizeText } from '../src/normalize';

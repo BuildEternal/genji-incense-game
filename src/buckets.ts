@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Schema for the poem database (data/genji_buckets.json + data/genji_poems_v2.jsonl).
+// Schema for the poem database (data/genji_buckets.json + data/genji_poems.jsonl).
 // A bucket = poems that must never be shown as different groups in one round.
 // Its words = the wording its poems share, each with a Japanese label and one English rendering.
 // An edge = an earlier poem whose wording a later poem takes up, naming the words they share.

@@ -1,6 +1,6 @@
 # Linked buckets: how the full poem database decides groups
 
-`genji_buckets.json` groups all 795 waka in `genji_poems_v2.jsonl` into 428
+`genji_buckets.json` groups all 795 waka in `genji_poems.jsonl` into 428
 buckets. It was migrated once from the earlier v2 `exchanges` file and is now
 the source of truth: edit it directly.
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import poemsJsonl from '../data/genji_poems.jsonl?raw';
 import { parseDatabase, pieces } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
 import { listed, mountGame, sharedWords, shownWords, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';

@@ -11,7 +11,7 @@
 
 ## Preserve the curated material
 
-- Treat `data/genji_poems_v2.jsonl`, `data/genji_buckets.json`, and
+- Treat `data/genji_poems.jsonl`, `data/genji_buckets.json`, and
   `data/genji_glosses.json` as curated source material. Do not rewrite, reformat,
   reorder, or regenerate them as a side effect of tooling or file moves. Content
   changes require an explicit editorial task.

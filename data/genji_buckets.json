@@ -1,7 +1,7 @@
 {
  "dataset_id": "genji_linked_buckets",
  "version": "4.0.0",
- "poem_database": "genji_poems_v2.jsonl",
+ "poem_database": "genji_poems.jsonl",
  "rules": {
   "bucket": "Poems that must never be shown as different groups in one round.",
   "words": "The bucket's shared words: a Japanese label and one English rendering each.",

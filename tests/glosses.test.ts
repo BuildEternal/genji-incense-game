@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import poemsJsonl from '../data/genji_poems.jsonl?raw';
 import { parseDatabase, pieces, unmarked } from '../src/buckets';
 import { mountGame } from '../src/app';
 import { candidateGroups, correctLabels, echoOf, generateRound, roundViolation, TEMPLATES } from '../src/round';

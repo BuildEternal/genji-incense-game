@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import { edgeBetween, parseDatabase, unmarked, type Bucket } from '../src/buckets';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import poemsJsonl from '../data/genji_poems.jsonl?raw';
 
 const db = parseDatabase(poemsJsonl, rawBuckets);
 

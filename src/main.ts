@@ -1,6 +1,6 @@
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
-import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
+import poemsJsonl from '../data/genji_poems.jsonl?raw';
 import { parseDatabase } from './buckets';
 import { mountGame } from './app';
 
