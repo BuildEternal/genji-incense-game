@@ -85,8 +85,8 @@ describe('English echo check', () => {
   it('uses the words both poems mark, or all of them when the two renderings differ', () => {
     const bucket = db.bucketOf.get(3)!; // [bell-cricket], [insect] / [insect]
     expect(echoOf(bucket, bucket.edges[0]).en).toEqual(['insect']);
-    const seaweed = db.bucketOf.get(397)!; // 藻: [jeweled seaweed] / [driftweed]; あま: [fisher] / [fisher]
-    expect(echoOf(seaweed, seaweed.edges[0]).en.sort()).toEqual(['driftweed', 'fisher', 'jeweled', 'seaweed']);
+    const seaweed = db.bucketOf.get(397)!; // 藻: jeweled [seaweed] / [driftweed]; あま: [fisher] / [fisher]
+    expect(echoOf(seaweed, seaweed.edges[0]).en.sort()).toEqual(['driftweed', 'fisher', 'seaweed']);
   });
 
   it('rejects a round where an unrelated poem reuses a shared English word', () => {

@@ -54,8 +54,8 @@
     ],
     "highlights": {
       "3": {
-        "ja": "[すゝむし]{虫}の/こゑのかきりを/つくしても/なかき夜あかす/ふるなみた哉",
-        "en": "Though the [bell-cricket]{虫}, that autumn [insect]{虫}, sings until its voice gives out, the long night is not long enough for my falling tears."
+        "ja": "すゝ[むし]{虫}の/こゑのかきりを/つくしても/なかき夜あかす/ふるなみた哉",
+        "en": "Though the bell-cricket, that autumn [insect]{虫}, sings until its voice gives out, the long night is not long enough for my falling tears."
       },
       "4": {
         "ja": "いとゝしく/[虫]{虫}のねしけき/あさちふに/露をきそふる/雲のうへ人",
@@ -178,7 +178,7 @@
         "en": "I cannot tell which of these mingled blossoms is fairest, but none surpasses the [everlasting pink]{なでしこ/とこなつ}."
       },
       "16": {
-        "ja": "うちはらふ/袖も[露けき]{露}/[とこなつ]{なでしこ/とこなつ}に/あらし吹そふ/秋もきにけり",
+        "ja": "うちはらふ/袖も[露]{露}けき/[とこなつ]{なでしこ/とこなつ}に/あらし吹そふ/秋もきにけり",
         "en": "Even the sleeves that brush the bed of the [everlasting pink]{なでしこ/とこなつ} are wet with [dew]{露}, and now the autumn storm blows too."
       }
     }
@@ -276,7 +276,7 @@
         "en": "Beneath the [tree]{木} where the [cicada]{うつせみ} changed its body, I still find the empty [shell]{うつせみ} of that person dear."
       },
       "25": {
-        "ja": "[うつせみ]{うつせみ}の/はにをく露の/[木かくれ]{木}て/しのひ〱に/ぬるゝそてかな",
+        "ja": "[うつせみ]{うつせみ}の/はにをく露の/[木]{木}かくれて/しのひ〱に/ぬるゝそてかな",
         "en": "Like dew settling on a [cicada]{うつせみ}'s wing, hidden among the [trees]{木}, my sleeves grow wet with secret tears."
       }
     }
@@ -327,12 +327,12 @@
     ],
     "highlights": {
       "30": {
-        "ja": "うはそくか/おこなふみちを/しるへにて/[こむ世]{世}もふかき/[契]{契}たかふな",
-        "en": "Following the path the lay monk walks in prayer, do not break our [vow]{契}, deep enough to last into the [next life]{世}."
+        "ja": "うはそくか/おこなふみちを/しるへにて/こむ[世]{世}もふかき/[契]{契}たかふな",
+        "en": "Following the path the lay monk walks in prayer, do not break our [vow]{契}, deep enough to last into the next [life]{世}."
       },
       "31": {
-        "ja": "[さきの世]{世}の/[契]{契}しらるゝ/身のうさに/ゆくすゑかねて/たのみかたさよ",
-        "en": "Knowing from my sorrows how poor my [vows]{契} in a [past life]{世} were, I can hardly trust in what is to come."
+        "ja": "さきの[世]{世}の/[契]{契}しらるゝ/身のうさに/ゆくすゑかねて/たのみかたさよ",
+        "en": "Knowing from my sorrows how poor my [vows]{契} in a past [life]{世} were, I can hardly trust in what is to come."
       }
     }
   },
@@ -358,11 +358,11 @@
     ],
     "highlights": {
       "34": {
-        "ja": "[夕露]{露}に/ひもとく花は/玉ほこの/たよりにみえし/えにこそありけれ",
-        "en": "The flower opening in the [evening dew]{露}: it was our bond that let me see it by the roadside."
+        "ja": "夕[露]{露}に/ひもとく花は/玉ほこの/たよりにみえし/えにこそありけれ",
+        "en": "The flower opening in the evening [dew]{露}: it was our bond that let me see it by the roadside."
       },
       "35": {
-        "ja": "光ありと/みしゆふかほの/[うは露]{露}は/たそかれ時の/そらめなりけり",
+        "ja": "光ありと/みしゆふかほの/うは[露]{露}は/たそかれ時の/そらめなりけり",
         "en": "The [dew]{露} on the evening face that seemed to shine so brightly was only a trick of the twilight eye."
       }
     }
@@ -400,12 +400,12 @@
     ],
     "highlights": {
       "39": {
-        "ja": "[ほのか]{ほの}にも/軒はの[荻]{荻}を/[むすは]{むすぶ}すは/露のかことを/なにゝかけまし",
+        "ja": "[ほの]{ほの}かにも/軒はの[荻]{荻}を/[むすは]{むすぶ}すは/露のかことを/なにゝかけまし",
         "en": "Had I not [tied]{むすぶ} even [faintly]{ほの} the [reed]{荻} by the eaves, on what would I hang my complaint of dew?"
       },
       "40": {
-        "ja": "[ほのめかす]{ほの}/風につけても/[した荻]{荻}の/なかはゝ霜に/[むすほゝれ]{むすぶ}つゝ",
-        "en": "At the [faint]{ほの} wind you send, the [low reed]{荻} by the eaves is half [bound up]{むすぶ} in frost."
+        "ja": "[ほの]{ほの}めかす/風につけても/した[荻]{荻}の/なかはゝ霜に/[むすほゝれ]{むすぶ}つゝ",
+        "en": "At the [faint]{ほの} wind you send, the low [reed]{荻} by the eaves is half [bound up]{むすぶ} in frost."
       }
     }
   },
@@ -452,12 +452,12 @@
     ],
     "highlights": {
       "45": {
-        "ja": "[をひたゝ]{おふ}む/ありかも[しら]{しる}ぬ/[わか草]{草}を/をくらす[露]{露きえん}そ/[きえん]{露きえん}そらなき",
-        "en": "Not [knowing]{しる} where this [young grass]{草} will [grow]{おふ} to maturity, the [dew]{露きえん} that shelters it cannot bear to [vanish]{露きえん}."
+        "ja": "[をひ]{おふ}たゝむ/ありかも[しら]{しる}ぬ/わか[草]{草}を/をくらす[露]{露きえん}そ/[きえん]{露きえん}そらなき",
+        "en": "Not [knowing]{しる} where this young [grass]{草} will [grow]{おふ} to maturity, the [dew]{露きえん} that shelters it cannot bear to [vanish]{露きえん}."
       },
       "46": {
-        "ja": "[はつ草]{草}の/[おひ行]{おふ}すゑも/[しら]{しる}ぬまに/いかてか[露]{露きえん}の/[きえん]{露きえん}とすらむ",
-        "en": "Before you [know]{しる} where the [new grass]{草} will [grow]{おふ}, how can the [dew]{露きえん} think of [vanishing]{露きえん}?"
+        "ja": "はつ[草]{草}の/[おひ]{おふ}行すゑも/[しら]{しる}ぬまに/いかてか[露]{露きえん}の/[きえん]{露きえん}とすらむ",
+        "en": "Before you [know]{しる} where the new [grass]{草} will [grow]{おふ}, how can the [dew]{露きえん} think of [vanishing]{露きえん}?"
       }
     }
   },
@@ -483,12 +483,12 @@
     ],
     "highlights": {
       "49": {
-        "ja": "吹まよふ/[みやまおろし]{山}に/夢さめて/涙もよほす/たきのをとかな",
+        "ja": "吹まよふ/み[やま]{山}おろしに/夢さめて/涙もよほす/たきのをとかな",
         "en": "Woken from my dream by the wind blowing down the [mountain]{山}, I am moved to tears by the sound of the falls."
       },
       "50": {
-        "ja": "さしくみに/袖ぬらしける/[山水]{山}に/すめる心は/さはきやはする",
-        "en": "You wet your sleeves at once in the [mountain water]{山}, but a heart that has settled here is not stirred by its falls."
+        "ja": "さしくみに/袖ぬらしける/[山]{山}水に/すめる心は/さはきやはする",
+        "en": "You wet your sleeves at once in the [mountain]{山} water, but a heart that has settled here is not stirred by its falls."
       }
     }
   },
@@ -552,8 +552,8 @@
     ],
     "highlights": {
       "56": {
-        "ja": "面影は/身をもはなれす/[山桜]{桜}/[心]{心とむ}のかきり/[とめ]{心とむ}てこしかと",
-        "en": "The image of the [mountain cherry]{桜} never leaves me; I [left]{心とむ} my whole [heart]{心とむ} behind with it."
+        "ja": "面影は/身をもはなれす/山[桜]{桜}/[心]{心とむ}のかきり/[とめ]{心とむ}てこしかと",
+        "en": "The image of the mountain [cherry]{桜} never leaves me; I [left]{心とむ} my whole [heart]{心とむ} behind with it."
       },
       "57": {
         "ja": "嵐吹/おのへの[さくら]{桜}/ちらぬまを/[心とめ]{心とむ}ける/ほとのはかなさ",
@@ -792,11 +792,11 @@
     ],
     "highlights": {
       "79": {
-        "ja": "[からころも]{衣}/君かこゝろの/つらけれは/たもとはかくそ/そほちつゝのみ",
-        "en": "Because your heart is cold, the sleeves of this [Chinese robe]{衣} are always wet with tears."
+        "ja": "から[ころも]{衣}/君かこゝろの/つらけれは/たもとはかくそ/そほちつゝのみ",
+        "en": "Because your heart is cold, the sleeves of this Chinese [robe]{衣} are always wet with tears."
       },
       "82": {
-        "ja": "あはぬよを/へたつるなかの/[ころもて]{衣}に/かさねていとゝ/みもしみよとや",
+        "ja": "あはぬよを/へたつるなかの/[ころも]{衣}てに/かさねていとゝ/みもしみよとや",
         "en": "Do you send me [robes]{衣} to layer, so that I may look still more on the nights we spend apart?"
       }
     }
@@ -814,12 +814,12 @@
     ],
     "highlights": {
       "80": {
-        "ja": "なつかしき/色ともなしに/なにゝこの/[すゑつむ花]{花}を/そてにふれけむ",
+        "ja": "なつかしき/色ともなしに/なにゝこの/すゑつむ[花]{花}を/そてにふれけむ",
         "en": "Its color is not one I love; why did I let this [safflower]{花} brush my sleeve?"
       },
       "81": {
-        "ja": "くれなゐの/ひと[花ころも]{花}/うすくとも/ひたすらくたす/なをしたてすは",
-        "en": "Even if the red [safflower robe]{花} is thinly dyed, do not ruin its name entirely."
+        "ja": "くれなゐの/ひと[花]{花}ころも/うすくとも/ひたすらくたす/なをしたてすは",
+        "en": "Even if the red [safflower]{花} robe is thinly dyed, do not ruin its name entirely."
       }
     }
   },
@@ -878,12 +878,12 @@
     ],
     "highlights": {
       "88": {
-        "ja": "よそへつゝ/みるに心は/なくさまて/[露けさ]{露}まさる/[なてしこ]{なでしこ}の花",
+        "ja": "よそへつゝ/みるに心は/なくさまて/[露]{露}けさまさる/[なてしこ]{なでしこ}の花",
         "en": "Comparing it with him brings my heart no comfort; the [dew]{露} on the [little pink]{なでしこ} only grows heavier."
       },
       "89": {
         "ja": "袖ぬるゝ/[露]{露}のゆかりと/おもふにも/猶うとまれぬ/やまと[なてしこ]{なでしこ}",
-        "en": "Though I think of it as kin to the [dew]{露} that wets my sleeves, I still cannot turn from the [Yamato pink]{なでしこ}."
+        "en": "Though I think of it as kin to the [dew]{露} that wets my sleeves, I still cannot turn from the Yamato [pink]{なでしこ}."
       }
     }
   },
@@ -944,12 +944,12 @@
     ],
     "highlights": {
       "94": {
-        "ja": "つゝむめる/なやもりいてん/ひきかはし/かくほころふる/[なかのころも]{衣}に",
-        "en": "Pulling at each other, our name will leak out like rain through the torn sleeves of the [robe between us]{衣}."
+        "ja": "つゝむめる/なやもりいてん/ひきかはし/かくほころふる/なかの[ころも]{衣}に",
+        "en": "Pulling at each other, our name will leak out like rain through the torn sleeves of the [robe]{衣} between us."
       },
       "95": {
-        "ja": "かくれなき/物としる〱/[なつころも]{衣}/きたるをうすき/心とそみる",
-        "en": "Knowing it will all come out, you wear a [summer robe]{衣}; I see your heart is thin as it."
+        "ja": "かくれなき/物としる〱/なつ[ころも]{衣}/きたるをうすき/心とそみる",
+        "en": "Knowing it will all come out, you wear a summer [robe]{衣}; I see your heart is thin as it."
       }
     }
   },
@@ -1033,19 +1033,19 @@
     "poem_ids": [103, 104],
     "context": "The woman, still concealing her identity, initiates a poem; Genji answers.",
     "words": [
-      {"ja": "草のはら", "en": "moor"}
+      {"ja": "原", "en": "moor"}
     ],
     "edges": [
-      {"from": 103, "to": 104, "words": ["草のはら"]}
+      {"from": 103, "to": 104, "words": ["原"]}
     ],
     "highlights": {
       "103": {
-        "ja": "うき身世に/やかてきえなは/たつねても/[草のはら]{草のはら}をは/とはしとやおもふ",
-        "en": "If I, poor thing, should vanish from this world, would you not seek me out on the [grassy moor]{草のはら}?"
+        "ja": "うき身世に/やかてきえなは/たつねても/草の[はら]{原}をは/とはしとやおもふ",
+        "en": "If I, poor thing, should vanish from this world, would you not seek me out on the grassy [moor]{原}?"
       },
       "104": {
-        "ja": "いつれそと/露のやとりを/わかむまに/[こさゝかはら]{草のはら}に/かせもこそふけ",
-        "en": "While I try to tell which blade the dew has settled on, the wind may blow across the [bamboo-grass moor]{草のはら}."
+        "ja": "いつれそと/露のやとりを/わかむまに/こさゝか[はら]{原}に/かせもこそふけ",
+        "en": "While I try to tell which blade the dew has settled on, the wind may blow across the bamboo-grass [moor]{原}."
       }
     }
   },
@@ -1139,7 +1139,7 @@
     "highlights": {
       "112": {
         "ja": "はかなしや/人の[かさせ]{かざす}る/[あふひ]{あふひ}ゆへ/神のゆるしの/けふをまちける",
-        "en": "How futile to have waited for the god's sanctioned day, just for the [aoi leaves]{あふひ} another person [wears]{かざす}—the [day of meeting]{あふひ}."
+        "en": "How futile to have waited for the god's sanctioned day, just for the [aoi]{あふひ} leaves another person [wears]{かざす}—the [day of meeting]{あふひ}."
       },
       "113": {
         "ja": "[かさし]{かざす}ける/こゝろそあたに/おもほゆる/やそうち人に/なへて[あふひ]{あふひ}を",
@@ -1214,7 +1214,7 @@
     ],
     "highlights": {
       "120": {
-        "ja": "人の世を/あはれときくも/[露けき]{露}に/をくるゝ袖を/おもひこそやれ",
+        "ja": "人の世を/あはれときくも/[露]{露}けきに/をくるゝ袖を/おもひこそやれ",
         "en": "Hearing of the world's sorrows wets my sleeves with [dew]{露}; I think of the sleeves of one left behind."
       },
       "121": {
@@ -1264,7 +1264,7 @@
       },
       "125": {
         "ja": "いまもみて/なか〱袖を/くたすかな/かきほあれにし/やまと[なてしこ]{なでしこ}",
-        "en": "Looking at it now only rots my sleeves with tears, the [Yamato pink]{なでしこ} in a ruined hedge."
+        "en": "Looking at it now only rots my sleeves with tears, the Yamato [pink]{なでしこ} in a ruined hedge."
       }
     }
   },
@@ -1588,7 +1588,7 @@
     ],
     "highlights": {
       "158": {
-        "ja": "別にし/[けふ]{けふ}はくれとも/みし人に/[ゆきあふ]{あふ}ほとを/いつとたのまん",
+        "ja": "別にし/[けふ]{けふ}はくれとも/みし人に/ゆき[あふ]{あふ}ほとを/いつとたのまん",
         "en": "[Today]{けふ}, the day of parting, ends; when can I hope to [meet]{あふ} again the one I knew?"
       },
       "159": {
@@ -1791,7 +1791,7 @@
     ],
     "highlights": {
       "176": {
-        "ja": "[あふせ]{瀬}なき/[なみたの河]{涙の河}に/しつみしや/[なかるゝ]{ながる}みおの/はしめなりけむ",
+        "ja": "あふ[せ]{瀬}なき/[なみたの河]{涙の河}に/しつみしや/[なかるゝ]{ながる}みおの/はしめなりけむ",
         "en": "Did I sink in the [river of tears]{涙の河}, with no [shallows]{瀬} to meet you, as the first step of [drifting]{ながる} away?"
       },
       "177": {
@@ -1939,7 +1939,7 @@
     "highlights": {
       "190": {
         "ja": "こりすまの/[うら]{浦}のみるめの/ゆかしきを/しほやく[あま]{あま}や/いかゝおもはん",
-        "en": "Unrepentant, I long for the seaweed of [Suma Bay]{浦}; what does the [fisher]{あま} who burns salt there think?"
+        "en": "Unrepentant, I long for the seaweed of Suma [Bay]{浦}; what does the [fisher]{あま} who burns salt there think?"
       },
       "192": {
         "ja": "[浦]{浦}にたく/[あま]{あま}たにつゝむ/こひなれは/くゆるけふりよ/ゆくかたそなき",
@@ -2025,8 +2025,8 @@
     ],
     "highlights": {
       "200": {
-        "ja": "[はつかり]{雁}は/こひしき人の/つらなれや/[たひのそら]{旅の空}とふ/こゑのかなしき",
-        "en": "Are the [first wild geese]{雁} companions of the one I love? How sad their voices crossing the [traveler's sky]{旅の空}."
+        "ja": "はつ[かり]{雁}は/こひしき人の/つらなれや/[たひのそら]{旅の空}とふ/こゑのかなしき",
+        "en": "Are the first [wild geese]{雁} companions of the one I love? How sad their voices crossing the [traveler's sky]{旅の空}."
       },
       "201": {
         "ja": "かきつらね/むかしのことそ/おもほゆる/[かり]{雁}はそのよの/友ならねとも",
@@ -2037,7 +2037,7 @@
         "en": "I used to think of the [wild geese]{雁} crying beyond the clouds, who left their [eternal land]{常世} by choice."
       },
       "203": {
-        "ja": "[とこよ]{常世}いてゝ/[たひのそら]{旅の空}なる/[かりかね]{雁}も/つらにをくれぬ/ほとそなくさむ",
+        "ja": "[とこよ]{常世}いてゝ/[たひのそら]{旅の空}なる/[かり]{雁}かねも/つらにをくれぬ/ほとそなくさむ",
         "en": "Even the [wild geese]{雁}, leaving their [eternal land]{常世} for the [traveler's sky]{旅の空}, take comfort in not falling behind their line."
       }
     }
@@ -2133,7 +2133,7 @@
     ],
     "highlights": {
       "212": {
-        "ja": "ふるさとを/いつれのはるか/ゆきてみん/うらやましきは/かへる[かりかね]{雁}",
+        "ja": "ふるさとを/いつれのはるか/ゆきてみん/うらやましきは/かへる[かり]{雁}かね",
         "en": "In which spring will I go and see my old home? How I envy the [wild geese]{雁} going back."
       },
       "213": {
@@ -2160,7 +2160,7 @@
         "en": "Look into the sky, you [cranes]{鶴} flying near the [clouds]{雲}: I am one without a cloud, like a spring day."
       },
       "215": {
-        "ja": "[たつ]{鶴}かなき/[雲井]{雲}にひとり/ねをそなく/つはさならへし/ともを恋つゝ",
+        "ja": "[たつ]{鶴}かなき/[雲]{雲}井にひとり/ねをそなく/つはさならへし/ともを恋つゝ",
         "en": "Helpless, I cry alone in the [clouds]{雲} like a [crane]{鶴}, longing for the friend I flew beside."
       }
     }
@@ -2344,12 +2344,12 @@
     ],
     "highlights": {
       "233": {
-        "ja": "このたひは/たちわかるとも/[ゝしほ]{藻}やく/けふりはおなし/かたになひかむ",
-        "en": "Though we part on this journey, the smoke of the [salt-burning seaweed]{藻} will drift the same way as yours."
+        "ja": "このたひは/たちわかるとも/[ゝ]{藻}しほやく/けふりはおなし/かたになひかむ",
+        "en": "Though we part on this journey, the smoke of the salt-burning [seaweed]{藻} will drift the same way as yours."
       },
       "234": {
-        "ja": "かきつめて/あまの[たくも]{藻}の/おもひにも/いまはかひなき/うらみたにせし",
-        "en": "Gathering my thoughts like the fishers' [salt-burning seaweed]{藻}, I will not even resent you now, when it is useless."
+        "ja": "かきつめて/あまのたく[も]{藻}の/おもひにも/いまはかひなき/うらみたにせし",
+        "en": "Gathering my thoughts like the fishers' salt-burning [seaweed]{藻}, I will not even resent you now, when it is useless."
       }
     }
   },
@@ -2375,8 +2375,8 @@
     ],
     "highlights": {
       "237": {
-        "ja": "うちすてゝ/たつもかなしき/[うら波]{波}の/なこりいかにと/思ひやるかな",
-        "en": "How sad to leave you behind; I wonder how the [bay waves]{波} will feel when they ebb away."
+        "ja": "うちすてゝ/たつもかなしき/うら[波]{波}の/なこりいかにと/思ひやるかな",
+        "en": "How sad to leave you behind; I wonder how the bay [waves]{波} will feel when they ebb away."
       },
       "238": {
         "ja": "年へつる/とまやもあれて/うき[波]{波}の/かへるかたにや/身をたくへまし",
@@ -2397,8 +2397,8 @@
     ],
     "highlights": {
       "239": {
-        "ja": "よる波に/たちかさねたる/[たひ衣]{衣}/しほとけしとや/人のいとはむ",
-        "en": "Will you shun this [traveler's robe]{衣} I have layered for you, rising like night waves, as damp with brine?"
+        "ja": "よる波に/たちかさねたる/たひ[衣]{衣}/しほとけしとや/人のいとはむ",
+        "en": "Will you shun this traveler's [robe]{衣} I have layered for you, rising like night waves, as damp with brine?"
       },
       "240": {
         "ja": "かたみにそ/かふへかりける/あふことの/日かすへたてん/中の[ころも]{衣}を",
@@ -2558,8 +2558,8 @@
     ],
     "highlights": {
       "258": {
-        "ja": "[すみよし]{住吉}の/まつこそものは/かなしけれ/[神世]{神}のことを/[かけて]{かけて}おもへは",
-        "en": "The pines of [Sumiyoshi]{住吉} move me most, when I [call to mind]{かけて} the [age of gods]{神}."
+        "ja": "[すみよし]{住吉}の/まつこそものは/かなしけれ/[神]{神}世のことを/[かけて]{かけて}おもへは",
+        "en": "The pines of [Sumiyoshi]{住吉} move me most, when I [call to mind]{かけて} the age of [gods]{神}."
       },
       "259": {
         "ja": "あらかりし/なみのまよひに/[住よし]{住吉}の/[神]{神}をは[かけて]{かけて}/わすれやはする",
@@ -2708,7 +2708,7 @@
     ],
     "highlights": {
       "272": {
-        "ja": "[わくらは]{わくらば/わくら}に/[ゆきあふ]{あふ}道を/たのみしも/猶かひなしや/しほならぬうみ",
+        "ja": "[わくらは]{わくらば/わくら}に/ゆき[あふ]{あふ}道を/たのみしも/猶かひなしや/しほならぬうみ",
         "en": "I trusted in our [rare]{わくらば/わくら} [meeting]{あふ} on the road, but it was no use: a sea without salt."
       },
       "273": {
@@ -2731,7 +2731,7 @@
     ],
     "highlights": {
       "274": {
-        "ja": "[わかれ路]{別れ}に/そへしをくしを/かことにて/[はるけき]{はるか}中と/神やいさめし",
+        "ja": "[わかれ]{別れ}路に/そへしをくしを/かことにて/[はるけき]{はるか}中と/神やいさめし",
         "en": "Did the god forbid us, with the comb I gave at our [parting]{別れ}, to be kept so [far]{はるか} apart?"
       },
       "275": {
@@ -2790,8 +2790,8 @@
         "en": "Though I am outside the [sacred rope]{しめ} now, I have not forgotten my heart of [that time]{神}, when I served the [god]{神}."
       },
       "282": {
-        "ja": "[しめ]{しめ}のうちは/むかしにあらぬ/こゝちして/[神よ]{神}の事も/いまそ恋しき",
-        "en": "Within the [sacred rope]{しめ} it no longer feels as before; now I long even for the [days of the gods]{神}."
+        "ja": "[しめ]{しめ}のうちは/むかしにあらぬ/こゝちして/[神]{神}よの事も/いまそ恋しき",
+        "en": "Within the [sacred rope]{しめ} it no longer feels as before; now I long even for the days of the [gods]{神}."
       }
     }
   },
@@ -2897,8 +2897,8 @@
         "en": "A [village]{里} across the river where the moon shines clear must have a calm light from the moon-laurel."
       },
       "295": {
-        "ja": "ひさかたの/ひかりにちかき/名のみして/あさゆふきりも/はれぬ[山里]{里}",
-        "en": "Katsura has only the name of being near the light; mist hangs morning and evening on this [mountain village]{里}."
+        "ja": "ひさかたの/ひかりにちかき/名のみして/あさゆふきりも/はれぬ山[里]{里}",
+        "en": "Katsura has only the name of being near the light; mist hangs morning and evening on this mountain [village]{里}."
       }
     }
   },
@@ -2922,8 +2922,8 @@
         "en": "Come round again, the [moon]{月} I saw faintly at Awaji Island is now so clear I could hold it."
       },
       "297": {
-        "ja": "[うき雲]{雲}に/しはしまかひし/[月かけ]{月}の/すみはつるよそ/のとけかるへき",
-        "en": "The [moonlight]{月}, hidden a while by [drifting clouds]{雲}, will be calm now that it shines clear for good."
+        "ja": "うき[雲]{雲}に/しはしまかひし/[月]{月}かけの/すみはつるよそ/のとけかるへき",
+        "en": "The [moonlight]{月}, hidden a while by drifting [clouds]{雲}, will be calm now that it shines clear for good."
       },
       "298": {
         "ja": "[雲]{雲}のうへの/すみかをすてゝ/よはの[月]{月}/いつれのたにゝ/かけかくしけむ",
@@ -2947,11 +2947,11 @@
     ],
     "highlights": {
       "299": {
-        "ja": "[雪]{雪}ふかみ/[み山]{山}のみちは/はれすとも/猶[ふみかよへ]{かよふ}/[あとたえ]{跡絶え}すして",
+        "ja": "[雪]{雪}ふかみ/み[山]{山}のみちは/はれすとも/猶ふみ[かよへ]{かよふ}/[あとたえ]{跡絶え}すして",
         "en": "Though the [mountain]{山} road is buried in deep [snow]{雪}, keep [coming]{かよふ}, do not let your [tracks]{跡絶え} be [lost]{跡絶え}."
       },
       "300": {
-        "ja": "[ゆきま]{雪}なき/よしのゝ[山]{山}を/たつねても/心の[かよふ]{かよふ}/[あとたえ]{跡絶え}めやは",
+        "ja": "[ゆき]{雪}まなき/よしのゝ[山]{山}を/たつねても/心の[かよふ]{かよふ}/[あとたえ]{跡絶え}めやは",
         "en": "Even seeking her in the [snowbound]{雪} Yoshino [mountains]{山}, could the [tracks]{跡絶え} of hearts that [reach out]{かよふ} ever be [lost]{跡絶え}?"
       }
     }
@@ -2973,8 +2973,8 @@
         "en": "Parted from the young [pine]{松} of two leaves with its long future, when will I see its tall shade?"
       },
       "302": {
-        "ja": "おひそめし/ねもふかけれは/たけくまの/[松]{松}に[こまつ]{松}の/ちよをならへん",
-        "en": "Its roots run deep from its first growth; the [little pine]{松} will stand a thousand years beside the [pine]{松} of Takekuma."
+        "ja": "おひそめし/ねもふかけれは/たけくまの/[松]{松}にこ[まつ]{松}の/ちよをならへん",
+        "en": "Its roots run deep from its first growth; the little [pine]{松} will stand a thousand years beside the [pine]{松} of Takekuma."
       }
     }
   },
@@ -3167,21 +3167,21 @@
     "poem_ids": [322, 323],
     "context": "Genji and Asagao exchange poems during her mourning and ritual purification.",
     "words": [
-      {"ja": "藤衣", "en": "wisteria robe of mourning"},
       {"ja": "みそぎ", "en": "purification"},
-      {"ja": "瀬", "en": "shallows"}
+      {"ja": "瀬", "en": "shallows"},
+      {"ja": "藤", "en": "wisteria (mourning dress)"}
     ],
     "edges": [
-      {"from": 322, "to": 323, "words": ["瀬", "みそぎ", "藤衣"]}
+      {"from": 322, "to": 323, "words": ["瀬", "みそぎ", "藤"]}
     ],
     "highlights": {
       "322": {
-        "ja": "かけきやは/[かはせ]{瀬}のなみも/たちかへり/君か[みそき]{みそぎ}の/[ふち]{藤衣}のやつれを",
-        "en": "Did you ever think the waves in the [shallows]{瀬} would turn back, and that I would see your [purification]{みそぎ} end the [mourning]{藤衣} in [wisteria robes]{藤衣}?"
+        "ja": "かけきやは/かは[せ]{瀬}のなみも/たちかへり/君か[みそき]{みそぎ}の/[ふち]{藤}のやつれを",
+        "en": "Did you ever think the waves in the [shallows]{瀬} would turn back, and that I would see your [purification]{みそぎ} end the mourning in [wisteria]{藤} robes?"
       },
       "323": {
-        "ja": "[ふちころも]{藤衣}/きしはきのふと/思ふまに/けふは[みそき]{みそぎ}の/[せ]{瀬}にかはる世を",
-        "en": "I thought I had only just put on the [wisteria robe]{藤衣} of [mourning]{藤衣}, and today the world turns to the [shallows]{瀬} of [purification]{みそぎ}."
+        "ja": "[ふち]{藤}ころも/きしはきのふと/思ふまに/けふは[みそき]{みそぎ}の/[せ]{瀬}にかはる世を",
+        "en": "I thought I had only just put on the [wisteria]{藤} robe of mourning, and today the world turns to the [shallows]{瀬} of [purification]{みそぎ}."
       }
     }
   },
@@ -3396,11 +3396,11 @@
     ],
     "highlights": {
       "342": {
-        "ja": "[うき]{うき}島を/こきはなれても/[ゆくかた]{ゆく}や/いつくとまりと/しらすもあるかな",
+        "ja": "[うき]{うき}島を/こきはなれても/[ゆく]{ゆく}かたや/いつくとまりと/しらすもあるかな",
         "en": "Rowing away from the island of [sorrow]{うき}, we do not know where we are [going]{ゆく} or where we will moor."
       },
       "343": {
-        "ja": "[ゆくさき]{ゆく}も/みえぬ浪路に/ふなてして/風にまかする/みこそ[うき]{うき}たれ",
+        "ja": "[ゆく]{ゆく}さきも/みえぬ浪路に/ふなてして/風にまかする/みこそ[うき]{うき}たれ",
         "en": "Setting out by boat on a sea road, unable to see where I am [going]{ゆく}, I leave my [sorrowful]{うき} self [floating]{うき} on the wind."
       }
     }
@@ -3427,12 +3427,12 @@
     ],
     "highlights": {
       "345": {
-        "ja": "二もとの/杉のたちとを/たつねすは/[ふる河]{河}のへに/君をみましや",
-        "en": "Had I not sought the two cedars at Hatsuse, would I have met you by the [old river]{河}?"
+        "ja": "二もとの/杉のたちとを/たつねすは/ふる[河]{河}のへに/君をみましや",
+        "en": "Had I not sought the two cedars at Hatsuse, would I have met you by the old [river]{河}?"
       },
       "346": {
-        "ja": "[はつせ河]{河}/はやくの事は/しらねとも/けふのあふ瀬に/身さへなかれぬ",
-        "en": "I know nothing of the old days of the [Hatsuse River]{河}, but at today's meeting I am swept away."
+        "ja": "はつせ[河]{河}/はやくの事は/しらねとも/けふのあふ瀬に/身さへなかれぬ",
+        "en": "I know nothing of the old days of the Hatsuse [River]{河}, but at today's meeting I am swept away."
       }
     }
   },
@@ -3482,8 +3482,8 @@
     ],
     "highlights": {
       "350": {
-        "ja": "きてみれは/うらみられけり/[からころも]{衣}/[かへしやり]{かへす}てん/袖をぬらして",
-        "en": "Looking at it, I feel resentful: I will [send back]{かへす} this [Chinese robe]{衣}, my sleeves wet with tears."
+        "ja": "きてみれは/うらみられけり/から[ころも]{衣}/[かへし]{かへす}やりてん/袖をぬらして",
+        "en": "Looking at it, I feel resentful: I will [send back]{かへす} this Chinese [robe]{衣}, my sleeves wet with tears."
       },
       "351": {
         "ja": "[かへさ]{かへす}むと/いふにつけても/かたしきの/よるの[衣]{衣}を/おもひこそやれ",
@@ -3535,12 +3535,12 @@
     ],
     "highlights": {
       "354": {
-        "ja": "[とし月]{とし}を/[まつ]{松}に[ひか]{ひく}れて/[ふる]{ふる}人に/けふ[うくひす]{鴬}の/[はつね]{ね}きかせよ",
-        "en": "To one who has [passed]{ふる} the [years]{とし} [drawn]{ひく} by the [pine]{松} of waiting, let the [warbler]{鴬} sing its [first song]{ね} today."
+        "ja": "[とし]{とし}月を/[まつ]{松}に[ひか]{ひく}れて/[ふる]{ふる}人に/けふ[うくひす]{鴬}の/はつ[ね]{ね}きかせよ",
+        "en": "To one who has [passed]{ふる} the [years]{とし} [drawn]{ひく} by the [pine]{松} of waiting, let the [warbler]{鴬} sing its first [song]{ね} today."
       },
       "355": {
-        "ja": "[ひきわかれ]{ひく}/[とし]{とし}は[ふれ]{ふる}とも/[うくひす]{鴬}の/[すたち]{巣}し[まつ]{松}の/[ね]{ね}をわすれめや",
-        "en": "Though the [years]{とし} have [passed]{ふる} since we were [pulled apart]{ひく}, could the [warbler]{鴬} forget the [roots]{ね} of the [pine]{松} where it [left the nest]{巣}?"
+        "ja": "[ひき]{ひく}わかれ/[とし]{とし}は[ふれ]{ふる}とも/[うくひす]{鴬}の/[す]{巣}たちし[まつ]{松}の/[ね]{ね}をわすれめや",
+        "en": "Though the [years]{とし} have [passed]{ふる} since we were [pulled]{ひく} apart, could the [warbler]{鴬} forget the [roots]{ね} of the [pine]{松} where it left the [nest]{巣}?"
       },
       "356": {
         "ja": "めつらしや/はなのねくらに/こつたひて/たにの[ふる]{ふる}[す]{巣}を/とつる[うくひす]{鴬}",
@@ -3639,8 +3639,8 @@
         "en": "Will the [bamboo]{竹} shoot I planted [deep-rooted]{根} in my fence [grow]{おひ} up and leave me to its own life?"
       },
       "368": {
-        "ja": "いまさらに/いかならむよか/[わかたけ]{竹}の/[おい]{おひ}はしめけむ/[ね]{根}をはたつねん",
-        "en": "How could it be now? Why would the [young bamboo]{竹} go seeking the [root]{根} it [grew]{おひ} from?"
+        "ja": "いまさらに/いかならむよか/わか[たけ]{竹}の/[おい]{おひ}はしめけむ/[ね]{根}をはたつねん",
+        "en": "How could it be now? Why would the young [bamboo]{竹} go seeking the [root]{根} it [grew]{おひ} from?"
       }
     }
   },
@@ -3743,8 +3743,8 @@
         "en": "Is today the day you [pull]{ひく} the [iris]{あやめ} by the water, which even your [colt]{こま} will not graze?"
       },
       "377": {
-        "ja": "にほとりに/かけをならふる/わか[こま]{こま}は/いつか[あやめ]{あやめ}に/[ひきわかる]{ひく}へき",
-        "en": "When will my [colt]{こま}, which walks beside the grebe, ever be [pulled away]{ひく} from the [iris]{あやめ}?"
+        "ja": "にほとりに/かけをならふる/わか[こま]{こま}は/いつか[あやめ]{あやめ}に/[ひき]{ひく}わかるへき",
+        "en": "When will my [colt]{こま}, which walks beside the grebe, ever be [pulled]{ひく} away from the [iris]{あやめ}?"
       }
     }
   },
@@ -3787,11 +3787,11 @@
     ],
     "highlights": {
       "380": {
-        "ja": "[なてしこ]{なでしこ}の/とこなつかしき/色をみは/[もと]{もと}の[かきね]{垣}を/人や[たつね]{たづぬ}む",
+        "ja": "[なてしこ]{なでしこ}の/とこなつかしき/色をみは/[もと]{もと}の[かき]{垣}ねを/人や[たつね]{たづぬ}む",
         "en": "If he saw the lasting color of the [pink]{なでしこ}, would he come [seeking]{たづぬ} the [hedge]{垣} it [first]{もと} grew from?"
       },
       "381": {
-        "ja": "山かつの/[かきほ]{垣}におひし/[なてしこ]{なでしこ}の/[もと]{もと}のねさしを/たれか[たつね]{たづぬ}ん",
+        "ja": "山かつの/[かき]{垣}ほにおひし/[なてしこ]{なでしこ}の/[もと]{もと}のねさしを/たれか[たつね]{たづぬ}ん",
         "en": "Who would come [seeking]{たづぬ} the [first]{もと} roots of the [pink]{なでしこ} that grew by a peasant's [hedge]{垣}?"
       }
     }
@@ -3812,11 +3812,11 @@
     ],
     "highlights": {
       "382": {
-        "ja": "くさわかみ/[ひたち]{常陸}の[うら]{浦}の/[いかゝさき]{崎}/いかてあひみん/たこの[うら]{浦}[なみ]{波}",
-        "en": "Young grass of [Hitachi]{常陸} [Bay]{浦}, [Ikaga Point]{崎}: how can I meet you, [waves]{波} of Tago [Bay]{浦}?"
+        "ja": "くさわかみ/[ひたち]{常陸}の[うら]{浦}の/いかゝ[さき]{崎}/いかてあひみん/たこの[うら]{浦}[なみ]{波}",
+        "en": "Young grass of [Hitachi]{常陸} [Bay]{浦}, Ikaga [Point]{崎}: how can I meet you, [waves]{波} of Tago [Bay]{浦}?"
       },
       "383": {
-        "ja": "[ひたち]{常陸}なる/するかのうみの/すまの[浦]{浦}に/[なみ]{波}たちいてよ/[はこさき]{崎}の松",
+        "ja": "[ひたち]{常陸}なる/するかのうみの/すまの[浦]{浦}に/[なみ]{波}たちいてよ/はこ[さき]{崎}の松",
         "en": "[Waves]{波} of Suma [Bay]{浦} on the sea of Suruga in [Hitachi]{常陸}, rise up, pine of [Hakozaki]{崎}!"
       }
     }
@@ -3927,7 +3927,7 @@
     ],
     "highlights": {
       "392": {
-        "ja": "うちきえし/[あさくもり]{くもる}せし/[み雪]{み雪}には/さやかに[空]{空}の/[光]{光}やはみし",
+        "ja": "うちきえし/あさ[くもり]{くもる}せし/[み雪]{み雪}には/さやかに[空]{空}の/[光]{光}やはみし",
         "en": "On a morning [clouded]{くもる} with [snow]{み雪} that soon melted, could I see the [light]{光} in the [sky]{空} clearly?"
       },
       "393": {
@@ -3981,11 +3981,11 @@
     ],
     "highlights": {
       "397": {
-        "ja": "うらめしや/興津[玉も]{藻}を/かつくまて/磯かくれける/[あま]{あま}の心よ",
-        "en": "How hateful, the [fisher]{あま} who hid by the rocks until she dived for the [jeweled seaweed]{藻} offshore."
+        "ja": "うらめしや/興津玉[も]{藻}を/かつくまて/磯かくれける/[あま]{あま}の心よ",
+        "en": "How hateful, the [fisher]{あま} who hid by the rocks until she dived for the jeweled [seaweed]{藻} offshore."
       },
       "398": {
-        "ja": "よるへなみ/かゝるなきさに/うちよせて/[あま]{あま}もたつねぬ/[もくつ]{藻}とそみし",
+        "ja": "よるへなみ/かゝるなきさに/うちよせて/[あま]{あま}もたつねぬ/[も]{藻}くつとそみし",
         "en": "I saw her as [driftweed]{藻} washed onto this beach with nowhere to go, which no [fisher]{あま} came to look for."
       }
     }
@@ -4009,7 +4009,7 @@
         "en": "Have pity on the purple trousers flower, worn by [dew]{露} on the same [moor]{野}, if only as a [pretext]{かこと}."
       },
       "400": {
-        "ja": "たつぬるに/はるけき[野へ]{野}の/[露]{露}ならは/うすむらさきや/[かこと]{かこと}ならまし",
+        "ja": "たつぬるに/はるけき[野]{野}への/[露]{露}ならは/うすむらさきや/[かこと]{かこと}ならまし",
         "en": "If it were [dew]{露} from a [moor]{野} far off, the pale purple might be your [pretext]{かこと}."
       }
     }
@@ -4029,8 +4029,8 @@
     ],
     "highlights": {
       "401": {
-        "ja": "[いもせ山]{妹背山}/ふかき[みち]{みち}をは/たつねすて/をたえのはしに/[ふみまよひ]{ふみ}ける",
-        "en": "Not knowing the deep [path]{みち} of [Mount Imose]{妹背山}, I [stumbled lost]{ふみ} on the Bridge of Odae."
+        "ja": "[いもせ山]{妹背山}/ふかき[みち]{みち}をは/たつねすて/をたえのはしに/[ふみ]{ふみ}まよひける",
+        "en": "Not knowing the deep [path]{みち} of [Mount Imose]{妹背山}, I [stumbled]{ふみ} lost on the Bridge of Odae."
       },
       "402": {
         "ja": "まとひける/[みち]{みち}をはしらす/[いもせ山]{妹背山}/たと〱しくそ/たれも[ふみ]{ふみ}ゝし",
@@ -4063,7 +4063,7 @@
     ],
     "highlights": {
       "404": {
-        "ja": "[あさ日]{あさ}さす/[ひかり]{光}をみても/たまさゝの/はわけの[霜]{霜}を/[けた]{けつ}すもあらなむ",
+        "ja": "[あさ]{あさ}日さす/[ひかり]{光}をみても/たまさゝの/はわけの[霜]{霜}を/[けた]{けつ}すもあらなむ",
         "en": "Even when you see the [morning]{あさ} [sunlight]{光}, do not let it [melt]{けつ} the [frost]{霜} on the bamboo grass."
       },
       "406": {
@@ -4095,12 +4095,12 @@
     ],
     "highlights": {
       "407": {
-        "ja": "おりたちて/くみはみねとも/[わたり川]{わたる}/人の[せ]{瀬}とはた/ちきらさりしを",
-        "en": "You did not draw water from the [River of Crossing]{わたる} with me, and yet I never promised its [shallows]{瀬} to another."
+        "ja": "おりたちて/くみはみねとも/[わたり]{わたる}川/人の[せ]{瀬}とはた/ちきらさりしを",
+        "en": "You did not draw water from the River of [Crossing]{わたる} with me, and yet I never promised its [shallows]{瀬} to another."
       },
       "408": {
-        "ja": "[みつせ川]{瀬}/[わたら]{わたる}ぬさきに/いかてなを/涙のみをの/あはときえなん",
-        "en": "Before I [cross]{わたる} the [River of Three Shallows]{瀬}, how I wish to vanish like foam on the stream of tears."
+        "ja": "みつ[せ]{瀬}川/[わたら]{わたる}ぬさきに/いかてなを/涙のみをの/あはときえなん",
+        "en": "Before I [cross]{わたる} the River of Three [Shallows]{瀬}, how I wish to vanish like foam on the stream of tears."
       }
     }
   },
@@ -4214,8 +4214,8 @@
     ],
     "highlights": {
       "419": {
-        "ja": "九重に/かすみへたては/[梅のはな]{花}/たゝ[かはかり]{かばかり}も/[匂ひ]{にほひ}こしとや",
-        "en": "If mist divides the palace, will not even the [scent]{にほひ} of the [plum blossom]{花} reach me [this much]{かばかり}?"
+        "ja": "九重に/かすみへたては/梅の[はな]{花}/たゝ[かはかり]{かばかり}も/[匂ひ]{にほひ}こしとや",
+        "en": "If mist divides the palace, will not even the [scent]{にほひ} of the plum [blossom]{花} reach me [this much]{かばかり}?"
       },
       "420": {
         "ja": "[かはかり]{かばかり}は/風にもつてよ/[はな]{花}のえに/たちならふへき/[にほひ]{にほひ}なくとも",
@@ -4271,7 +4271,7 @@
         "en": "I cannot see the egg that hatched in the same [nest]{巣}; whose hand holds it now?"
       },
       "425": {
-        "ja": "[すかくれ]{巣}て/かすにもあらぬ/かりのこを/いつかたにかは/とりかくすへき",
+        "ja": "[す]{巣}かくれて/かすにもあらぬ/かりのこを/いつかたにかは/とりかくすへき",
         "en": "Hidden in the [nest]{巣}, a gosling of no account: where could anyone take and hide it?"
       }
     }
@@ -4294,7 +4294,7 @@
         "en": "If you drift on the wave road with [nowhere]{よるべなみ} to [moor]{よるべなみ}, [boat]{舟} of the offing, show me your harbor and I will pole my way to you."
       },
       "427": {
-        "ja": "[よるへなみ]{よるべなみ}/風のさはかす/[舟人]{舟}も/思はぬかたに/いそつたいせす",
+        "ja": "[よるへなみ]{よるべなみ}/風のさはかす/[舟]{舟}人も/思はぬかたに/いそつたいせす",
         "en": "Even a [boatman]{舟} with [nowhere]{よるべなみ} to [moor]{よるべなみ} would not go along the rocks where he never meant to, though the wind blows."
       }
     }
@@ -4352,7 +4352,7 @@
         "en": "This spring, do not neglect this house of flowers, until both colors and [scent]{香} [rub off]{うつる} on you."
       },
       "432": {
-        "ja": "[鴬]{鴬}の/[ねくら]{ねぐら}のえたも/なひくまて/なを[ふきとをせ]{吹く}/よはの笛竹",
+        "ja": "[鴬]{鴬}の/[ねくら]{ねぐら}のえたも/なひくまて/なを[ふき]{吹く}とをせ/よはの笛竹",
         "en": "Keep [blowing]{吹く} the bamboo flute through the night, until even the [warbler]{鴬}'s [roosting]{ねぐら} branch bends."
       },
       "433": {
@@ -4384,7 +4384,7 @@
     ],
     "highlights": {
       "437": {
-        "ja": "つれなさは/[うき世]{世}のつねに/なりゆくを/[わすれ]{忘る}ぬ人や/人にことなる",
+        "ja": "つれなさは/うき[世]{世}のつねに/なりゆくを/[わすれ]{忘る}ぬ人や/人にことなる",
         "en": "Coldness has become the way of this sad [world]{世}; am I alone in not [forgetting]{忘る}?"
       },
       "438": {
@@ -4512,12 +4512,12 @@
     ],
     "highlights": {
       "449": {
-        "ja": "[あさみとり]{あさ}/[わかは]{葉}の[菊]{菊}を/[露]{露}にても/こきむらさきの/[色]{色}とかけきや",
-        "en": "Did you ever think the [pale green]{あさ} [young leaves]{葉} of the [chrysanthemum]{菊}, by a drop of [dew]{露}, would turn a deep purple [color]{色}?"
+        "ja": "[あさ]{あさ}みとり/わか[は]{葉}の[菊]{菊}を/[露]{露}にても/こきむらさきの/[色]{色}とかけきや",
+        "en": "Did you ever think the [pale]{あさ} green young [leaves]{葉} of the [chrysanthemum]{菊}, by a drop of [dew]{露}, would turn a deep purple [color]{色}?"
       },
       "450": {
-        "ja": "[ふた葉]{葉}より/なたゝるそのゝ/[菊]{菊}なれは/[あさき]{あさ}[色]{色}わく/[露]{露}もなかりき",
-        "en": "A [chrysanthemum]{菊} famous in the garden from its [first two leaves]{葉}: no [dew]{露} could tell its [pale]{あさ} [color]{色}."
+        "ja": "ふた[葉]{葉}より/なたゝるそのゝ/[菊]{菊}なれは/[あさき]{あさ}[色]{色}わく/[露]{露}もなかりき",
+        "en": "A [chrysanthemum]{菊} famous in the garden from its first two [leaves]{葉}: no [dew]{露} could tell its [pale]{あさ} [color]{色}."
       }
     }
   },
@@ -4534,8 +4534,8 @@
     ],
     "highlights": {
       "451": {
-        "ja": "なれこそは/岩もるあるし/みし人の/ゆくゑはしるや/ゝとの[まし水]{水}",
-        "en": "You, [spring water]{水} dripping from the rocks, keeper of this house, do you know where the one I knew has gone?"
+        "ja": "なれこそは/岩もるあるし/みし人の/ゆくゑはしるや/ゝとのまし[水]{水}",
+        "en": "You, spring [water]{水} dripping from the rocks, keeper of this house, do you know where the one I knew has gone?"
       },
       "452": {
         "ja": "なき人の/かけたにみえす/つれなくて/こゝろをやれる/いさらゐの[水]{水}",
@@ -4556,8 +4556,8 @@
     ],
     "highlights": {
       "453": {
-        "ja": "そのかみの/おい木はむへも/くちぬらむ/うへし[こ松]{松}も/こけおひにけり",
-        "en": "No wonder the old tree of that time has rotted: even the [little pine]{松} planted then is mossy now."
+        "ja": "そのかみの/おい木はむへも/くちぬらむ/うへしこ[松]{松}も/こけおひにけり",
+        "en": "No wonder the old tree of that time has rotted: even the little [pine]{松} planted then is mossy now."
       },
       "454": {
         "ja": "いつれをも/かけとそたのむ/ふたはより/ねさしかはせる/[松]{松}のすゑ〱",
@@ -4628,7 +4628,7 @@
         "en": "[Worn]{さす} as it is, handing down the past to now, this jeweled [little comb]{小櫛} has grown [hallowed]{神さぶ} with [age]{神さぶ}."
       },
       "460": {
-        "ja": "[さしつき]{さす}に/みる物にもか/よろつ世を/つけの[をくし]{小櫛}の/[神さふ]{神さぶ}るまて",
+        "ja": "[さし]{さす}つきに/みる物にもか/よろつ世を/つけの[をくし]{小櫛}の/[神さふ]{神さぶ}るまて",
         "en": "May I see you [wear]{さす} it next, until the boxwood [comb]{小櫛} grows [hallowed]{神さぶ} through ten thousand ages."
       }
     }
@@ -4649,11 +4649,11 @@
     ],
     "highlights": {
       "461": {
-        "ja": "[わか葉]{若}さす/[野へ]{野辺}の[こ松]{小松}を/[ひきつれ]{ひく}て/もとのいはねを/いのるけふかな",
+        "ja": "[わか]{若}葉さす/[野へ]{野辺}の[こ松]{小松}を/[ひき]{ひく}つれて/もとのいはねを/いのるけふかな",
         "en": "[Pulling]{ひく} along with me the [little pines]{小松} putting out [young]{若} leaves on the [moor]{野辺}, I pray today for the rock they rose from."
       },
       "462": {
-        "ja": "[小松はら]{小松}/すゑのよはひに/[ひか]{ひく}れてや/[のへ]{野辺}の[わかな]{若}も/年をつむへき",
+        "ja": "[小松]{小松}はら/すゑのよはひに/[ひか]{ひく}れてや/[のへ]{野辺}の[わか]{若}なも/年をつむへき",
         "en": "[Drawn]{ひく} by the long years of the [little pines]{小松}, the [young]{若} herbs of the [moor]{野辺} too will gather years."
       }
     }
@@ -4704,7 +4704,7 @@
     ],
     "highlights": {
       "467": {
-        "ja": "[そむき]{そむく}にし/[この世]{世}にのこる/こゝろこそ/いる山みちの/[ほたし]{ほだし}なりけれ",
+        "ja": "[そむき]{そむく}にし/この[世]{世}にのこる/こゝろこそ/いる山みちの/[ほたし]{ほだし}なりけれ",
         "en": "The heart that stays in the [world]{世} I have [turned from]{そむく} is the [tether]{ほだし} on the mountain path I enter."
       },
       "468": {
@@ -4803,8 +4803,8 @@
         "en": "Who would blame the old [fisherwoman]{しほたるるあま}, [dripping with brine]{しほたるるあま}, who rises with the [waves]{波} of age on a shore that rewards her?"
       },
       "476": {
-        "ja": "[しほたるゝ]{しほたるるあま}/[あま]{しほたるるあま}を[浪路]{波}の/しるへにて/たつねもみはや/はまのとまやを",
-        "en": "With the [brine-wet fisherwoman]{しほたるるあま} as my guide on the [wave road]{波}, I would like to visit that rush hut on the beach."
+        "ja": "[しほたるゝ]{しほたるるあま}/[あま]{しほたるるあま}を[浪]{波}路の/しるへにて/たつねもみはや/はまのとまやを",
+        "en": "With the [brine-wet fisherwoman]{しほたるるあま} as my guide on the [wave]{波} road, I would like to visit that rush hut on the beach."
       }
     }
   },
@@ -4876,8 +4876,8 @@
     ],
     "highlights": {
       "484": {
-        "ja": "たれか又/心を[しり]{しる}て/[住吉]{住吉/住の江}の/[神世]{神}をへたる/[松]{松}にことゝふ",
-        "en": "Who else [knows]{しる} my heart and will speak with the [pine]{松} of [Sumiyoshi]{住吉/住の江} that has outlived the [age of gods]{神}?"
+        "ja": "たれか又/心を[しり]{しる}て/[住吉]{住吉/住の江}の/[神]{神}世をへたる/[松]{松}にことゝふ",
+        "en": "Who else [knows]{しる} my heart and will speak with the [pine]{松} of [Sumiyoshi]{住吉/住の江} that has outlived the age of [gods]{神}?"
       },
       "485": {
         "ja": "[すみのえ]{住吉/住の江}を/いけるかひある/なきさとは/年ふるあまも/けふや[しる]{しる}らん",
@@ -4913,7 +4913,7 @@
         "en": "The [frost]{霜} that [settles]{おく} [late at night]{夜ふかく/ふかき夜} on the pines of Suminoe: is it a [sacred cord]{ゆふ} the [god]{神} has [hung]{かく}?"
       },
       "488": {
-        "ja": "[神]{神}ひとの/てにとりもたる/榊葉に/[ゆふ]{ゆふ}[かけそふる]{かく}/[ふかきよ]{夜ふかく/ふかき夜}の[霜]{霜}",
+        "ja": "[神]{神}ひとの/てにとりもたる/榊葉に/[ゆふ]{ゆふ}[かけ]{かく}そふる/[ふかきよ]{夜ふかく/ふかき夜}の[霜]{霜}",
         "en": "[Frost]{霜} [late at night]{夜ふかく/ふかき夜} [hangs]{かく} more [sacred cords]{ゆふ} on the sakaki leaves held in the hand of the [god]{神}'s servant."
       },
       "489": {
@@ -5035,12 +5035,12 @@
     ],
     "highlights": {
       "499": {
-        "ja": "[あま]{あま}の世を/よそにきかめや/[すまの浦]{浦}に/もしほたれしも/たれならなくに",
-        "en": "Could I hear of your life as a [nun]{あま} as someone else's matter, when I too dripped brine on the [shore of Suma]{浦}?"
+        "ja": "[あま]{あま}の世を/よそにきかめや/すまの[浦]{浦}に/もしほたれしも/たれならなくに",
+        "en": "Could I hear of your life as a [nun]{あま} as someone else's matter, when I too dripped brine on the [shore]{浦} of Suma?"
       },
       "500": {
-        "ja": "[あま舟]{あま}に/いかゝは思ひ/をくれけん/[あかしのうら]{浦}に/いさりせしきみ",
-        "en": "How could you have been left behind by the [nun]{あま}'s boat, you who fished on [Akashi Bay]{浦}?"
+        "ja": "[あま]{あま}舟に/いかゝは思ひ/をくれけん/あかしの[うら]{浦}に/いさりせしきみ",
+        "en": "How could you have been left behind by the [nun]{あま}'s boat, you who fished on Akashi [Bay]{浦}?"
       }
     }
   },
@@ -5165,8 +5165,8 @@
         "en": "Though I part from the [world]{世} before you on the [path]{みち} we [enter]{いる}, come seek the same [place]{ところ} too."
       },
       "513": {
-        "ja": "[うき世]{世}には/あらぬ[ところ]{ところ}の/ゆかしくて/そむく[山ち]{みち}に/思ひこそ[いれ]{いる}",
-        "en": "Longing for a [place]{ところ} that is not this wretched [world]{世}, my heart [enters]{いる} the [mountain path]{みち} of renunciation."
+        "ja": "うき[世]{世}には/あらぬ[ところ]{ところ}の/ゆかしくて/そむく山[ち]{みち}に/思ひこそ[いれ]{いる}",
+        "en": "Longing for a [place]{ところ} that is not this wretched [world]{世}, my heart [enters]{いる} the mountain [path]{みち} of renunciation."
       }
     }
   },
@@ -5246,7 +5246,7 @@
     ],
     "highlights": {
       "520": {
-        "ja": "[はちす葉]{はちす}を/おなしうてなと/[契]{契}をきて/露のわかるゝ/けふそかなしき",
+        "ja": "[はちす]{はちす}葉を/おなしうてなと/[契]{契}をきて/露のわかるゝ/けふそかなしき",
         "en": "We [vowed]{契} to share a [lotus]{はちす} seat, yet today, when we part like dewdrops, is so sad."
       },
       "521": {
@@ -5296,7 +5296,7 @@
         "en": "Even to a dwelling far beyond the [clouds]{雲}, the [autumn]{秋} night's [moon]{月} does not forget to come."
       },
       "525": {
-        "ja": "[月かけ]{月}は/おなし[雲井]{雲}に/みえなから/わかやとからの/[秋]{秋}そかはれる",
+        "ja": "[月]{月}かけは/おなし[雲]{雲}井に/みえなから/わかやとからの/[秋]{秋}そかはれる",
         "en": "The [moon]{月} looks the same in the [cloud]{雲}-high sky, yet my house's [autumn]{秋} is changed."
       }
     }
@@ -5330,19 +5330,19 @@
     ],
     "highlights": {
       "526": {
-        "ja": "[山さと]{山}の/あはれをそふる/[ゆふきり]{霧}に/[たちいて]{たつ}ん[空]{空}も/なき心ちして",
-        "en": "In the evening [mist]{霧} that deepens the sadness of this [mountain village]{山}, I feel I have no [sky]{空} to [set out]{たつ} into."
+        "ja": "[山]{山}さとの/あはれをそふる/ゆふ[きり]{霧}に/[たち]{たつ}いてん[空]{空}も/なき心ちして",
+        "en": "In the evening [mist]{霧} that deepens the sadness of this [mountain]{山} village, I feel I have no [sky]{空} to [set out]{たつ} into."
       },
       "527": {
-        "ja": "[やまかつ]{山}の/まかきをこめて/[たつ]{たつ}[きり]{霧}も/心[そら]{空}なる/人はとゝめす",
-        "en": "Even the [mist]{霧} [rising]{たつ} round the [mountain peasant]{山}'s fence will not hold a man whose heart is in the [sky]{空}."
+        "ja": "[やま]{山}かつの/まかきをこめて/[たつ]{たつ}[きり]{霧}も/心[そら]{空}なる/人はとゝめす",
+        "en": "Even the [mist]{霧} [rising]{たつ} round the [mountain]{山} peasant's fence will not hold a man whose heart is in the [sky]{空}."
       },
       "528": {
-        "ja": "われのみや/うき世をしれる/ためしにて/[ぬれそふ]{ぬる}[袖]{袖}の/[な]{名}を[くたす]{くたす/くつ}へき",
+        "ja": "われのみや/うき世をしれる/ためしにて/[ぬれ]{ぬる}そふ[袖]{袖}の/[な]{名}を[くたす]{くたす/くつ}へき",
         "en": "Am I alone to be the example of one who knows the sad world, letting my [soaked]{ぬる} [sleeves]{袖} [rot]{くたす/くつ} my [name]{名}?"
       },
       "529": {
-        "ja": "大かたは/われ[ぬれきぬ]{ぬる|ぬれ衣}を/きせすとも/[くち]{くたす/くつ}にし[袖]{袖}の/[な]{名}やはかくるゝ",
+        "ja": "大かたは/われ[ぬれ]{ぬる|ぬれ衣}[きぬ]{ぬれ衣}を/きせすとも/[くち]{くたす/くつ}にし[袖]{袖}の/[な]{名}やはかくるゝ",
         "en": "Even if I did not put the [wet robe]{ぬる|ぬれ衣} of false rumor on you, could the [name]{名} of [rotted]{くたす/くつ} [sleeves]{袖} be hidden?"
       },
       "530": {
@@ -5350,7 +5350,7 @@
         "en": "Soaked by the [dew]{露} from the eaves on the reed plain, must I [push]{わけゆく} through the [mist]{霧} [rising]{たつ} eightfold?"
       },
       "531": {
-        "ja": "[わけゆか]{わけゆく}む/草はの[露]{露}を/かことにて/なを[ぬれきぬ]{ぬる|ぬれ衣}を/かけんとやおもふ",
+        "ja": "[わけゆか]{わけゆく}む/草はの[露]{露}を/かことにて/なを[ぬれ]{ぬる|ぬれ衣}[きぬ]{ぬれ衣}を/かけんとやおもふ",
         "en": "Do you mean to use as your pretext the [dew]{露} on the grass you [push]{わけゆく} through, and put the [wet robe]{ぬる|ぬれ衣} on me again?"
       }
     }
@@ -5500,7 +5500,7 @@
         "en": "Rather than resent the self you have [grown used to]{なる}, I might [change]{かふ} into the robes of a [fisher]{松島のあま} of [Matsushima]{松島のあま}."
       },
       "547": {
-        "ja": "[まつしまの]{松島のあま}/[あま]{松島のあま}のぬれきぬ/[なれ]{なる}ぬとて/[ぬきかへ]{かふ}つてふ/なをたゝめやは",
+        "ja": "[まつしまの]{松島のあま}/[あま]{松島のあま}のぬれきぬ/[なれ]{なる}ぬとて/ぬき[かへ]{かふ}つてふ/なをたゝめやは",
         "en": "Because the wet robe of the [fisher]{松島のあま} of [Matsushima]{松島のあま} is [worn]{なる}, should the name be given out that she [changed]{かふ} it?"
       }
     }
@@ -5615,7 +5615,7 @@
     ],
     "highlights": {
       "556": {
-        "ja": "をくとみる/程そはかなき/ともすれは/[風]{風}にみたるゝ/萩の[上露]{露}",
+        "ja": "をくとみる/程そはかなき/ともすれは/[風]{風}にみたるゝ/萩の上[露]{露}",
         "en": "So brief, that I see it settle: the [dew]{露} on the bush clover, scattered by the [wind]{風}."
       },
       "557": {
@@ -5623,8 +5623,8 @@
         "en": "In this [world]{世} of [dew]{露}, ever racing to vanish, let us not be long apart, the one before, the one behind."
       },
       "558": {
-        "ja": "[秋風]{風}に/しはしとまらぬ/[露]{露}の[よ]{世}を/たれか草はの/うへとのみみん",
-        "en": "Who would see the [world]{世} of [dew]{露}, which the [autumn wind]{風} lets rest for no moment, as only on the grass leaves?"
+        "ja": "秋[風]{風}に/しはしとまらぬ/[露]{露}の[よ]{世}を/たれか草はの/うへとのみみん",
+        "en": "Who would see the [world]{世} of [dew]{露}, which the autumn [wind]{風} lets rest for no moment, as only on the grass leaves?"
       }
     }
   },
@@ -5656,7 +5656,7 @@
         "en": "Even that [autumn]{秋} of old feels like [now]{いま}, and more [dew]{露} settles on my wet sleeves."
       },
       "561": {
-        "ja": "[露けさ]{露}は/むかし[いま]{いま}とも/おもほえす/大方[秋]{秋}の/夜こそつらけれ",
+        "ja": "[露]{露}けさは/むかし[いま]{いま}とも/おもほえす/大方[秋]{秋}の/夜こそつらけれ",
         "en": "With so much [dew]{露}, I cannot tell past from [now]{いま}; every [autumn]{秋} night is simply hard."
       }
     }
@@ -5748,11 +5748,11 @@
     ],
     "highlights": {
       "571": {
-        "ja": "[夏衣]{衣}/[たちかへ]{かふ/かはる}てける/[けふ]{けふ}はかり/ふるき思ひも/すゝみやはせぬ",
-        "en": "[Today]{けふ}, [changing]{かふ/かはる} into [summer robes]{衣}, will not old thoughts rise up?"
+        "ja": "夏[衣]{衣}/たち[かへ]{かふ/かはる}てける/[けふ]{けふ}はかり/ふるき思ひも/すゝみやはせぬ",
+        "en": "[Today]{けふ}, [changing]{かふ/かはる} into summer [robes]{衣}, will not old thoughts rise up?"
       },
       "572": {
-        "ja": "[は衣]{衣}の/うすきに[かはる]{かふ/かはる}/[けふ]{けふ}よりは/うつ蝉の世そ/いとゝかなしき",
+        "ja": "は[衣]{衣}の/うすきに[かはる]{かふ/かはる}/[けふ]{けふ}よりは/うつ蝉の世そ/いとゝかなしき",
         "en": "From [today]{けふ}, when the [robes]{衣} [change]{かふ/かはる} to light feathery ones, this world of the cicada shell is sadder still."
       }
     }
@@ -5991,8 +5991,8 @@
         "en": "Everyone must be [turning]{うつす/うつる} their [hearts]{心} to the [flowers]{花}, while I alone am [lost]{まどふ} in the [spring]{春} night's dark."
       },
       "598": {
-        "ja": "おりからや/あはれもしらむ/[梅の花]{花}/たゝかはかりに/[うつり]{うつす/うつる}しもせし",
-        "en": "Perhaps it is the season: the [plum blossom]{花} knows sorrow, but it does not [turn]{うつす/うつる} its heart just because of this."
+        "ja": "おりからや/あはれもしらむ/梅の[花]{花}/たゝかはかりに/[うつり]{うつす/うつる}しもせし",
+        "en": "Perhaps it is the season: the plum [blossom]{花} knows sorrow, but it does not [turn]{うつす/うつる} its heart just because of this."
       },
       "611": {
         "ja": "[花]{花}をみて/[春]{春}はくらしつ/[けふ]{けふ}よりや/しけきなけきの/したに[まとは]{まどふ}む",
@@ -6087,12 +6087,12 @@
         "en": "[Flowers]{花} falling at the pond's edge, if you have a [heart]{心}, drift to our side, even if you turn to foam."
       },
       "605": {
-        "ja": "大空の/[風]{風}に[ちれ]{ちる}とも/[さくら花]{桜|花}/をのか物とそ/かきつめてみる",
-        "en": "Though the [wind]{風} of the great sky [scatters]{ちる} them, I gather the [cherry flowers]{桜|花} and look on them as ours."
+        "ja": "大空の/[風]{風}に[ちれ]{ちる}とも/[さくら]{桜}[花]{花}/をのか物とそ/かきつめてみる",
+        "en": "Though the [wind]{風} of the great sky [scatters]{ちる} them, I gather the [cherry]{桜} [flowers]{花} and look on them as ours."
       },
       "606": {
-        "ja": "[桜花]{桜|花}/にほひあまたに/[ちらさ]{ちる}しと/おほふはかりの/袖はありやは",
-        "en": "Is there a sleeve wide enough to cover the [cherry flowers]{桜|花}, so their many-hued glow will not be [scattered]{ちる}?"
+        "ja": "[桜]{桜}[花]{花}/にほひあまたに/[ちらさ]{ちる}しと/おほふはかりの/袖はありやは",
+        "en": "Is there a sleeve wide enough to cover the [cherry]{桜} [flowers]{花}, so their many-hued glow will not be [scattered]{ちる}?"
       }
     }
   },
@@ -6111,22 +6111,22 @@
     "poem_ids": [608, 609, 610],
     "context": "Kurōdo no Shōshō complains to Chūjō no Omoto, an attendant mediating access to Tamakazura's daughter, in three consecutive verses during a discussion of the daughters' Go contest.",
     "words": [
-      {"ja": "勝ち負け", "en": "winning and losing"},
       {"ja": "心", "en": "heart"},
-      {"ja": "まかする", "en": "to leave it to"}
+      {"ja": "まかする", "en": "to leave it to"},
+      {"ja": "負く", "en": "to lose"}
     ],
     "edges": [
-      {"from": 608, "to": 609, "words": ["勝ち負け", "心"]},
+      {"from": 608, "to": 609, "words": ["負く", "心"]},
       {"from": 609, "to": 610, "words": ["まかする"]}
     ],
     "highlights": {
       "608": {
-        "ja": "いてやなそ/数ならぬ身に/かなはぬは/人に[まけ]{勝ち負け}しの/[心]{心}なりけり",
-        "en": "Well then, why is it that nothing goes the way of one of no account, but a [heart]{心} determined not to [lose]{勝ち負け} to others?"
+        "ja": "いてやなそ/数ならぬ身に/かなはぬは/人に[まけ]{負く}しの/[心]{心}なりけり",
+        "en": "Well then, why is it that nothing goes the way of one of no account, but a [heart]{心} determined not to [lose]{負く} to others?"
       },
       "609": {
-        "ja": "わりなしや/つよきによらむ/[かちまけ]{勝ち負け}を/[心]{心}ひとつに/いかゝ[まかする]{まかする}",
-        "en": "How unreasonable: how can one [leave]{まかする} to a single [heart]{心} [winning]{勝ち負け} and [losing]{勝ち負け}, which go by strength?"
+        "ja": "わりなしや/つよきによらむ/かち[まけ]{負く}を/[心]{心}ひとつに/いかゝ[まかする]{まかする}",
+        "en": "How unreasonable: how can one [leave]{まかする} to a single [heart]{心} winning and [losing]{負く}, which go by strength?"
       },
       "610": {
         "ja": "あはれとて/手をゆるせかし/いきしにを/君に[まかする]{まかする}/我身とならは",
@@ -6200,12 +6200,12 @@
         "en": "Why have I been left behind in this passing world, by the [waterbird]{水鳥} that cast me off and flew away?"
       },
       "620": {
-        "ja": "いかてかく/[すたち]{巣}けるそと/思ふにも/うき[水とり]{水鳥}の/契をそしる",
-        "en": "When I wonder how we came to [leave the nest]{巣} like this, I know the sad fate of the floating [waterbird]{水鳥}."
+        "ja": "いかてかく/[す]{巣}たちけるそと/思ふにも/うき[水とり]{水鳥}の/契をそしる",
+        "en": "When I wonder how we came to leave the [nest]{巣} like this, I know the sad fate of the floating [waterbird]{水鳥}."
       },
       "621": {
-        "ja": "なく〱も/はねうちきする/君なくは/我そ[すもり]{巣}に/なりははてまし",
-        "en": "Weeping as he spreads his wings over us: without you, I would have ended as the [egg left in the nest]{巣}."
+        "ja": "なく〱も/はねうちきする/君なくは/我そ[す]{巣}もりに/なりははてまし",
+        "en": "Weeping as he spreads his wings over us: without you, I would have ended as the egg left in the [nest]{巣}."
       }
     }
   },
@@ -6237,8 +6237,8 @@
         "en": "My [heart]{心} weary of the [world]{世} goes back and forth to the [mountains]{山}, but do you keep me off with eightfold clouds?"
       },
       "624": {
-        "ja": "あとたえて/[心]{心}すむとは/なけれとも/[世]{世}を[うち山]{山}に/やとをこそかれ",
-        "en": "Though my [heart]{心} is not yet clear, with all tracks cut, I have borrowed a lodging on [Mount Uji]{山}, finding the [world]{世} wretched."
+        "ja": "あとたえて/[心]{心}すむとは/なけれとも/[世]{世}をうち[山]{山}に/やとをこそかれ",
+        "en": "Though my [heart]{心} is not yet clear, with all tracks cut, I have borrowed a lodging on [Mount]{山} Uji, finding the [world]{世} wretched."
       }
     }
   },
@@ -6268,8 +6268,8 @@
         "en": "At dawn I cannot see the road home; Mount Maki, which I came to seek, is shrouded in [mist]{霧}."
       },
       "627": {
-        "ja": "雲のゐる/嶺のかけちを/[秋きり]{霧}の/いとゝへたつる/ころにもあるかな",
-        "en": "The [autumn mist]{霧} keeps off the path along the peak where clouds rest, all the more at this season."
+        "ja": "雲のゐる/嶺のかけちを/秋[きり]{霧}の/いとゝへたつる/ころにもあるかな",
+        "en": "The autumn [mist]{霧} keeps off the path along the peak where clouds rest, all the more at this season."
       }
     }
   },
@@ -6292,7 +6292,7 @@
         "en": "Trying to fathom the lady at the bridge, I [pole]{さす} through the shallows; the [drops]{しづく} from my pole have soaked my [sleeves]{袖}."
       },
       "629": {
-        "ja": "[さしかへる]{さす}/うちの河おさ/あさ夕の/[しつく]{しづく}や[袖]{袖}を/くたしはつらむ",
+        "ja": "[さし]{さす}かへる/うちの河おさ/あさ夕の/[しつく]{しづく}や[袖]{袖}を/くたしはつらむ",
         "en": "[Poling]{さす} back and forth along the Uji River, will the [drops]{しづく} of morning and evening wear your [sleeves]{袖} away entirely?"
       }
     }
@@ -6356,12 +6356,12 @@
     ],
     "highlights": {
       "634": {
-        "ja": "[山さくら]{山|桜}/にほふあたりに/[たつね]{たづぬ}きて/おなし[かさし]{かざす}を/[おり]{をる}てける哉",
-        "en": "Coming in [search]{たづぬ} of the place where [mountain cherries]{山|桜} glow, I have [picked]{をる} the same blossoms for my [hair]{かざす}."
+        "ja": "[山]{山}[さくら]{桜}/にほふあたりに/[たつね]{たづぬ}きて/おなし[かさし]{かざす}を/[おり]{をる}てける哉",
+        "en": "Coming in [search]{たづぬ} of the place where [mountain]{山} [cherries]{桜} glow, I have [picked]{をる} the same blossoms for my [hair]{かざす}."
       },
       "635": {
-        "ja": "[かさし]{かざす}[おる]{をる}/花のたよりに/[山かつ]{山}の/かきねをすきぬ/[春]{春}のたひ人",
-        "en": "[Spring]{春} traveler, on your way to [pick]{をる} flowers for your [hair]{かざす}, you passed by the [mountain peasant]{山}'s hedge."
+        "ja": "[かさし]{かざす}[おる]{をる}/花のたよりに/[山]{山}かつの/かきねをすきぬ/[春]{春}のたひ人",
+        "en": "[Spring]{春} traveler, on your way to [pick]{をる} flowers for your [hair]{かざす}, you passed by the [mountain]{山} peasant's hedge."
       },
       "651": {
         "ja": "つてにみし/[やと]{宿}の[さくら]{桜}を/この[春]{春}は/[かすみ]{かすみ}へたてす/[おり]{をる}て[かさゝ]{かざす}む",
@@ -6414,7 +6414,7 @@
     ],
     "highlights": {
       "638": {
-        "ja": "[をしか]{鹿}[なく]{なく}/秋の[山さと]{山里}/いかならむ/こ萩か露の/かゝる夕くれ",
+        "ja": "を[しか]{鹿}[なく]{なく}/秋の[山さと]{山里}/いかならむ/こ萩か露の/かゝる夕くれ",
         "en": "What must the autumn [mountain village]{山里} be like this evening, as [deer]{鹿} [call]{なく} and dew gathers on the little bush clover?"
       },
       "639": {
@@ -6422,8 +6422,8 @@
         "en": "In this [mountain village]{山里} shrouded in a [mist]{霧} of tears, the [deer]{鹿} at the fence [cry out]{なく} together, voice answering voice."
       },
       "640": {
-        "ja": "[あさきり]{霧}に/ともまとはせる/[鹿]{鹿}の音を/おほかたにやは/あはれともきく",
-        "en": "Do you think I hear only as common sorrow the cry of the [deer]{鹿} whose mate is lost in the [morning mist]{霧}?"
+        "ja": "あさ[きり]{霧}に/ともまとはせる/[鹿]{鹿}の音を/おほかたにやは/あはれともきく",
+        "en": "Do you think I hear only as common sorrow the cry of the [deer]{鹿} whose mate is lost in the morning [mist]{霧}?"
       }
     }
   },
@@ -6477,8 +6477,8 @@
         "en": "Since you have gone and the rocky path is cut off, how should I look on the [snow]{雪} upon the [pine]{松}?"
       },
       "645": {
-        "ja": "おく山の/[松葉]{松}につもる/[雪]{雪}とたに/きえにし人を/思はましかは",
-        "en": "If only I could think of the one who vanished as [snow]{雪} piled on the [pine needles]{松} deep in the mountains."
+        "ja": "おく山の/[松]{松}葉につもる/[雪]{雪}とたに/きえにし人を/思はましかは",
+        "en": "If only I could think of the one who vanished as [snow]{雪} piled on the [pine]{松} needles deep in the mountains."
       }
     },
     "merged_from": ["CH46-07", "CH46-10"]
@@ -6497,12 +6497,12 @@
     ],
     "highlights": {
       "646": {
-        "ja": "雪ふかき/[山]{山}のかけはし/きみならて/また[ふみかよふ]{ふむ}/あとをみぬかな",
+        "ja": "雪ふかき/[山]{山}のかけはし/きみならて/また[ふみ]{ふむ}かよふ/あとをみぬかな",
         "en": "On the [mountain]{山} bridge deep in snow, I see no other tracks but yours [treading]{ふむ} back and forth."
       },
       "647": {
-        "ja": "つらゝとち/駒[ふみしたく]{ふむ}/[山川]{山}を/しるへしかてら/まつやわたらむ",
-        "en": "Shall I cross first, as your guide, the [mountain stream]{山} where my horse [tramples]{ふむ} the icicles closed over it?"
+        "ja": "つらゝとち/駒[ふみ]{ふむ}したく/[山]{山}川を/しるへしかてら/まつやわたらむ",
+        "en": "Shall I cross first, as your guide, the [mountain]{山} stream where my horse [tramples]{ふむ} the icicles closed over it?"
       }
     }
   },
@@ -6552,8 +6552,8 @@
     ],
     "highlights": {
       "655": {
-        "ja": "[山さと]{山}の/あはれしらるゝ/こゑ〱に/[とり]{鳥}あつめたる/あさほらけかな",
-        "en": "This dawn [gathers]{鳥} together the voices of [birds]{鳥} that tell the sorrow of the [mountain village]{山}."
+        "ja": "[山]{山}さとの/あはれしらるゝ/こゑ〱に/[とり]{鳥}あつめたる/あさほらけかな",
+        "en": "This dawn [gathers]{鳥} together the voices of [birds]{鳥} that tell the sorrow of the [mountain]{山} village."
       },
       "656": {
         "ja": "[鳥]{鳥}のねも/きこえぬ[山]{山}と/おもひしを/世のうきことは/たつねきにけり",
@@ -6680,12 +6680,12 @@
     ],
     "highlights": {
       "666": {
-        "ja": "[なか]{なか}[たえ]{たえ}む/ものならなくに/[はしひめ]{橋}の/かたしく袖や/よはにぬらさん",
-        "en": "It is not that the [bond]{なか} will [break]{たえ}; will the [Lady of the Bridge]{橋}, her lone sleeve spread, wet it at midnight?"
+        "ja": "[なか]{なか}[たえ]{たえ}む/ものならなくに/[はし]{橋}ひめの/かたしく袖や/よはにぬらさん",
+        "en": "It is not that the [bond]{なか} will [break]{たえ}; will the Lady of the [Bridge]{橋}, her lone sleeve spread, wet it at midnight?"
       },
       "667": {
-        "ja": "[たえ]{たえ}せしの/わかたのみにや/[うちはし]{橋}の/はるけき[中]{なか}を/まちわたるへき",
-        "en": "Trusting your \"it will not [break]{たえ},\" must I wait to cross the long [span]{なか} of the [Uji Bridge]{橋}?"
+        "ja": "[たえ]{たえ}せしの/わかたのみにや/うち[はし]{橋}の/はるけき[中]{なか}を/まちわたるへき",
+        "en": "Trusting your \"it will not [break]{たえ},\" must I wait to cross the long [span]{なか} of the Uji [Bridge]{橋}?"
       }
     }
   },
@@ -6850,12 +6850,12 @@
     ],
     "highlights": {
       "684": {
-        "ja": "きみにとて/あまたの[春]{春}を/[つみ]{摘む}しかは/つねをわすれぬ/[はつわらひ]{蕨}なり",
-        "en": "These are the [first bracken]{蕨} shoots, which do not forget their custom, since I [picked]{摘む} them many [springs]{春} for you."
+        "ja": "きみにとて/あまたの[春]{春}を/[つみ]{摘む}しかは/つねをわすれぬ/はつ[わらひ]{蕨}なり",
+        "en": "These are the first [bracken]{蕨} shoots, which do not forget their custom, since I [picked]{摘む} them many [springs]{春} for you."
       },
       "685": {
-        "ja": "この[はる]{春}は/たれにかみせむ/なき人の/かたみに[つめ]{摘む}る/みねの[さわらひ]{蕨}",
-        "en": "This [spring]{春}, whom shall I show them to, the [little bracken]{蕨} of the peak, [picked]{摘む} as a keepsake of the dead?"
+        "ja": "この[はる]{春}は/たれにかみせむ/なき人の/かたみに[つめ]{摘む}る/みねのさ[わらひ]{蕨}",
+        "en": "This [spring]{春}, whom shall I show them to, the little [bracken]{蕨} of the peak, [picked]{摘む} as a keepsake of the dead?"
       }
     }
   },
@@ -6930,7 +6930,7 @@
         "en": "Though I [throw]{身を投げ} myself and sink in the [river]{河} of [tears]{涙}, I will not [forget]{忘る} in each [shallow]{瀬} of [longing]{恋しき}."
       },
       "695": {
-        "ja": "ありふれは/うれしき[せ]{瀬}にも/あひけるを/[身を]{身を投げ}[うちかは]{河}に/[なけ]{身を投げ}てましかは",
+        "ja": "ありふれは/うれしき[せ]{瀬}にも/あひけるを/[身を]{身を投げ}うち[かは]{河}に/[なけ]{身を投げ}てましかは",
         "en": "Living on, I came to a [shallow]{瀬} of joy; what if I had [thrown]{身を投げ} myself into the [river]{河} of Uji?"
       },
       "696": {
@@ -7011,8 +7011,8 @@
         "en": "I watch them, [flowers]{花} that cling while the [settled]{おく} [dew]{露} has not [vanished]{きえ}: will they keep only this morning's color?"
       },
       "702": {
-        "ja": "よそへてそ/みるへかりける/[しら露]{露}の/ちきりか[をき]{おく}し/あさかほの[花]{花}",
-        "en": "I should have seen it as a likeness: the morning glory [flower]{花}, on which the [white dew]{露}'s bond was [laid]{おく}."
+        "ja": "よそへてそ/みるへかりける/しら[露]{露}の/ちきりか[をき]{おく}し/あさかほの[花]{花}",
+        "en": "I should have seen it as a likeness: the morning glory [flower]{花}, on which the white [dew]{露}'s bond was [laid]{おく}."
       },
       "703": {
         "ja": "[きえ]{きえ}ぬまに/かれぬる[花]{花}の/はかなさに/をくるゝ[露]{露}は/猶そまされる",
@@ -7095,7 +7095,7 @@
         "en": "I take into myself the scent from your robe and sleeves [grown close]{なれ} to another, and resent it."
       },
       "712": {
-        "ja": "[みなれ]{なれ}ぬる/中のころもと/たのめしを/かはかりにてや/かけはなれなん",
+        "ja": "み[なれ]{なれ}ぬる/中のころもと/たのめしを/かはかりにてや/かけはなれなん",
         "en": "I trusted the robe between us, sleeves [grown close]{なれ}, yet will we come so far apart over this much?"
       }
     }
@@ -7134,11 +7134,11 @@
     ],
     "highlights": {
       "714": {
-        "ja": "[やとりき]{宿り木}と/[思ひいて]{思ふ}すは/この[もと]{もと}の/たひねもいかに/さひしからまし",
+        "ja": "[やとりき]{宿り木}と/[思ひ]{思ふ}いてすは/この[もと]{もと}の/たひねもいかに/さひしからまし",
         "en": "If I did not [remember]{思ふ} [lodging]{宿り木} beneath the [mistletoe]{宿り木}, how lonely my traveler's sleep [beneath]{もと} this tree would be."
       },
       "715": {
-        "ja": "[あれはつ]{荒れはつ}る/くちきの[もと]{もと}を/[やとりき]{宿り木}と/[思ひをき]{思ふ}ける/程のかなしさ",
+        "ja": "[あれはつ]{荒れはつ}る/くちきの[もと]{もと}を/[やとりき]{宿り木}と/[思ひ]{思ふ}をきける/程のかなしさ",
         "en": "How sad that you [think]{思ふ} of the [foot]{もと} of this [ruined]{荒れはつ}, rotten tree as the [mistletoe]{宿り木} where you once [lodged]{宿り木}."
       },
       "732": {
@@ -7146,7 +7146,7 @@
         "en": "The [mistletoe]{宿り木} has [changed]{かはる} color this autumn, but the [moon]{月} shines clear as of [old]{むかし}."
       },
       "733": {
-        "ja": "里の名も/[むかし]{むかし}なからに/みし人の/[おもかはり]{かはる}せる/ねやの[月影]{月}",
+        "ja": "里の名も/[むかし]{むかし}なからに/みし人の/おも[かはり]{かはる}せる/ねやの[月]{月}影",
         "en": "Even the village name is as of [old]{むかし}, but the [moon]{月} in the bedroom shows a [changed]{かはる} face."
       },
       "758": {
@@ -7212,8 +7212,8 @@
         "en": "The [ornament]{かざし} [picked]{をる} for your [hair]{かざし}: are its [flowers]{花} not equal to the purple [clouds]{雲}?"
       },
       "721": {
-        "ja": "よのつねの/[色]{色}ともみえす/[雲ゐ]{雲}まて/たちのほりたる/[ふち]{藤}なみの[花]{花}",
-        "en": "It looks no ordinary [color]{色}, the waves of [wisteria]{藤} [flowers]{花} that have risen to the [clouds above]{雲}."
+        "ja": "よのつねの/[色]{色}ともみえす/[雲]{雲}ゐまて/たちのほりたる/[ふち]{藤}なみの[花]{花}",
+        "en": "It looks no ordinary [color]{色}, the waves of [wisteria]{藤} [flowers]{花} that have risen to the [clouds]{雲} above."
       }
     }
   },
@@ -7287,12 +7287,12 @@
     ],
     "highlights": {
       "727": {
-        "ja": "ひたふるに/うれしからまし/[世の中]{世}に/[あらぬ所]{あらぬ所}と/思はましかは",
+        "ja": "ひたふるに/うれしからまし/[世]{世}の中に/[あらぬ所]{あらぬ所}と/思はましかは",
         "en": "How simply happy I would be, if I could think it a [place]{あらぬ所} [not]{あらぬ所} of this [world]{世}."
       },
       "728": {
-        "ja": "[浮世]{世}には/[あらぬ所]{あらぬ所}を/もとめても/君かさかりを/みるよしもかな",
-        "en": "Even if I seek a [place]{あらぬ所} [not]{あらぬ所} of this [sad world]{世}, I wish for some way to see you in your prime."
+        "ja": "浮[世]{世}には/[あらぬ所]{あらぬ所}を/もとめても/君かさかりを/みるよしもかな",
+        "en": "Even if I seek a [place]{あらぬ所} [not]{あらぬ所} of this sad [world]{世}, I wish for some way to see you in your prime."
       }
     }
   },
@@ -7469,8 +7469,8 @@
         "en": "Knowing that the [village]{里}'s name applies to me, the crossing at Uji in Yamashiro is all the harder to live in."
       },
       "748": {
-        "ja": "[かきくらし]{かきくらす}/[はれせ]{晴れぬ}ぬみねの/[あまくも]{雲}に/うきてよをふる/身をもなさはや",
-        "en": "I wish I could become a [rain cloud]{雲} on the [dark]{かきくらす} peak that [never clears]{晴れぬ}, drifting through life."
+        "ja": "[かきくらし]{かきくらす}/[はれせ]{晴れぬ}ぬみねの/あま[くも]{雲}に/うきてよをふる/身をもなさはや",
+        "en": "I wish I could become a rain [cloud]{雲} on the [dark]{かきくらす} peak that [never clears]{晴れぬ}, drifting through life."
       },
       "749": {
         "ja": "つれ〱と/身をしるあめの/おやまねは/袖さへいとゝ/[みかさまさり]{水まさる}て",
@@ -7719,8 +7719,8 @@
     ],
     "highlights": {
       "775": {
-        "ja": "わすられぬ/[昔のこと]{昔のこと}も/[ふえ竹]{笛}の/つらきふしにも/[ね]{ね}そなかれける",
-        "en": "The [past]{昔のこと} I cannot forget: even the [bamboo flute]{笛}'s painful notes bring out the [sound]{ね} of my weeping."
+        "ja": "わすられぬ/[昔のこと]{昔のこと}も/[ふえ]{笛}竹の/つらきふしにも/[ね]{ね}そなかれける",
+        "en": "The [past]{昔のこと} I cannot forget: even the bamboo [flute]{笛}'s painful notes bring out the [sound]{ね} of my weeping."
       },
       "776": {
         "ja": "[笛]{笛}の[ね]{ね}に/[昔のこと]{昔のこと}も/しのはれて/かへりし程も/袖そぬれにし",
@@ -7800,7 +7800,7 @@
         "en": "Thinking of myself and others as gone, I have cast off again the [world]{世} I once cast off."
       },
       "783": {
-        "ja": "かきりそと/思なりにし/[世間]{世}を/返〱も/そむきぬるかな",
+        "ja": "かきりそと/思なりにし/[世]{世}間を/返〱も/そむきぬるかな",
         "en": "The [world]{世} I had come to think was at its end, I have turned from it again and again."
       }
     }
@@ -7820,8 +7820,8 @@
     ],
     "highlights": {
       "784": {
-        "ja": "[きし]{岸}遠く/[漕はなる]{はなる}らむ/[あま舟]{あま}に/乗をくれしと/いそかるゝかな",
-        "en": "I hurry, not to miss the [fisher]{あま}'s boat that must be [rowing away]{はなる} far from [shore]{岸}."
+        "ja": "[きし]{岸}遠く/漕[はなる]{はなる}らむ/[あま]{あま}舟に/乗をくれしと/いそかるゝかな",
+        "en": "I hurry, not to miss the [fisher]{あま}'s boat that must be rowing [away]{はなる} far from [shore]{岸}."
       },
       "785": {
         "ja": "心こそ/うき世の[岸]{岸}を/[はなる]{はなる}れと/行ゑもしらぬ/[あま]{あま}のうき木を",
@@ -7846,8 +7846,8 @@
         "en": "At the foot of the [mountain]{山} the winter wind blew over, there is not even shade to hide in."
       },
       "787": {
-        "ja": "待人も/あらしとおもふ/[山里]{山}の/梢をみつゝ/猶そ過うき",
-        "en": "I think no one will wait for me, yet looking at the treetops of the [mountain village]{山} it is hard to pass."
+        "ja": "待人も/あらしとおもふ/[山]{山}里の/梢をみつゝ/猶そ過うき",
+        "en": "I think no one will wait for me, yet looking at the treetops of the [mountain]{山} village it is hard to pass."
       }
     }
   },
@@ -7884,7 +7884,7 @@
     ],
     "highlights": {
       "790": {
-        "ja": "山里の/[雪ま]{雪}の[わかな]{若菜}/[つみ]{摘む}はやし/猶おいさきの/たのまるゝかな",
+        "ja": "山里の/[雪]{雪}まの[わかな]{若菜}/[つみ]{摘む}はやし/猶おいさきの/たのまるゝかな",
         "en": "[Picking]{摘む} the [young herbs]{若菜} between the [snow]{雪} in the mountain village and making much of them, I still trust in your future."
       },
       "791": {

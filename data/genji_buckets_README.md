@@ -75,8 +75,8 @@ A highlight is `[text]{word}`, where `word` is a label from the bucket's `words`
 
 ```
 "526": {
-  "ja": "[山さと]{山}の/あはれをそふる/[ゆふきり]{霧}に/[たちいて]{たつ}ん[空]{空}も/なき心ちして",
-  "en": "In the evening [mist]{霧} that deepens the sadness of this [mountain village]{山}, I feel I have no [sky]{空} to [set out]{たつ} into."
+  "ja": "[山]{山}さとの/あはれをそふる/ゆふ[きり]{霧}に/[たち]{たつ}いてん[空]{空}も/なき心ちして",
+  "en": "In the evening [mist]{霧} that deepens the sadness of this [mountain]{山} village, I feel I have no [sky]{空} to [set out]{たつ} into."
 }
 ```
 
@@ -84,11 +84,16 @@ A highlight is `[text]{word}`, where `word` is a label from the bucket's `words`
 - Every word of a poem's edges is marked in both its Japanese and its English,
   and nothing else is marked.
 - A Japanese highlight never crosses a `/` verse break.
-- A whole word or phrase is one highlight (`[山さと]{山}`, `[あさきり]{霧}`).
-  Two different words side by side stay separate (`[春]{春}[まつ]{待つ}`).
+- Only the characters that carry the shared word are marked, not the rest of a
+  compound: `[山]{山}さと`, `ゆふ[きり]{霧}`, `jeweled [seaweed]{藻}`. Two words in
+  one compound are marked separately: `[山]{山}[さくら]{桜}`.
+- Three kinds stay marked whole: an alternate name or pun
+  (`[とこなつ]{なでしこ/とこなつ}`, `[あふさか]{あふ}`); a compound that both poems
+  share; and English that cannot be split (`[snowbound]{雪}`, `[driftweed]{藻}`).
 - Auxiliaries stay outside the mark: `[かはら]ぬ`, `[はれ]ぬ`.
 - An iteration mark is marked when it stands for the word: `秋の[ゝ]{野}の`.
-- A span that carries two words lists both: `[ぬれきぬ]{ぬる|ぬれ衣}`.
+- Characters that carry two words list both:
+  `[ぬれ]{ぬる|ぬれ衣}[きぬ]{ぬれ衣}`.
 
 In play, a group's poems come up in story order (an earlier poem never follows
 the poem that answers it). At the reveal, one line lists every word on an edge among them, and each poem marks
@@ -105,8 +110,8 @@ Agreed with the owner for the 2026-12-04 review, and applied to every bucket:
   ふる as 経る/古る); alternate names for one thing (なでしこ/とこなつ,
   住吉/住の江, しでのたをさ/ほととぎす); a deliberate pun (いる/いるさ, あふ/あふさか,
   わくらば/わくら, 青葉/青羽, まつ, かり, しか, こと); a shared element of two place
-  names or compounds, labelled by that element and marked over the whole name
-  (河, 浦, 崎, 橋, 藻, 垣).
+  names or compounds, labelled and marked by that element alone (河, 浦, 崎,
+  橋, 藻, 垣).
 - **Not shared:** different words with similar meanings (むかし/いにしへ,
   露/涙), a general term and a specific one, the same kana as a different word
   (しほ as tide and as brine), and a setting alone (two poems that both mention
