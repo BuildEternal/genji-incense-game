@@ -309,9 +309,22 @@
     "kind": "exchange",
     "poem_ids": [28, 29],
     "context": "Genji speaks poetically to a woman at Yūgao's household.",
-    "words": [],
-    "edges": [],
-    "highlights": {}
+    "words": [
+      {"ja": "花", "en": "flower"}
+    ],
+    "edges": [
+      {"from": 28, "to": 29, "words": ["花"]}
+    ],
+    "highlights": {
+      "28": {
+        "ja": "咲[花]{花}に/うつるてふなは/つゝめとも/おらてすきうき/けさのあさかほ",
+        "en": "Though I fear being called one who shifts to every blooming [flower]{花}, I can hardly pass this morning glory by unpicked."
+      },
+      "29": {
+        "ja": "あさきりの/はれまもまたぬ/けしきにて/[花]{花}に心を/とめぬとそみる",
+        "en": "Since you leave before the morning mist even clears, it seems your heart has not settled on the [flower]{花}."
+      }
+    }
   },
   {
     "bucket_id": "CH04-03",
@@ -466,9 +479,22 @@
     "kind": "exchange",
     "poem_ids": [47, 48],
     "context": "Genji addresses the girl's grandmother about his sudden attachment.",
-    "words": [],
-    "edges": [],
-    "highlights": {}
+    "words": [
+      {"ja": "露", "en": "dew"}
+    ],
+    "edges": [
+      {"from": 47, "to": 48, "words": ["露"]}
+    ],
+    "highlights": {
+      "47": {
+        "ja": "はつ草の/わかはのうへを/みつるより/たひねの袖も/[露]{露}そかはかぬ",
+        "en": "Ever since I glimpsed the new grass with its young leaves, my traveler's sleeves have not been dry of [dew]{露}."
+      },
+      "48": {
+        "ja": "枕ゆふ/こよひはかりの/[露]{露}けさを/み山のこけに/くらへさらなむ",
+        "en": "Do not compare the [dew]{露} that wets your pillow for one night with the moss of these deep mountains."
+      }
+    }
   },
   {
     "bucket_id": "CH05-03",
@@ -498,10 +524,12 @@
     "poem_ids": [51, 52, 53],
     "context": "Formal farewell at the northern mountain temple; Sōzu and the ascetic each answer Genji's compliment.",
     "words": [
-      {"ja": "山桜", "en": "mountain cherry"}
+      {"ja": "山桜", "en": "mountain cherry"},
+      {"ja": "花", "en": "flower"}
     ],
     "edges": [
-      {"from": 51, "to": 52, "words": ["山桜"]}
+      {"from": 51, "to": 52, "words": ["山桜"]},
+      {"from": 52, "to": 53, "words": ["花"]}
     ],
     "highlights": {
       "51": {
@@ -509,8 +537,12 @@
         "en": "I will go and tell the courtiers of these [mountain cherries]{山桜}: come see them before the wind does."
       },
       "52": {
-        "ja": "うとむけの/花まちえたる/心ちして/[み山さくら]{山桜}に/めこそうつらね",
-        "en": "I feel as though I have found the rare udumbara in bloom; my eyes do not turn to the [mountain cherries]{山桜} now."
+        "ja": "うとむけの/[花]{花}まちえたる/心ちして/み[山さくら]{山桜}に/めこそうつらね",
+        "en": "I feel as though I have found the rare udumbara [flower]{花} in bloom; my eyes do not turn to the [mountain cherries]{山桜} now."
+      },
+      "53": {
+        "ja": "おく山の/松の戸ほそを/まれに明て/またみぬ[花]{花}の/かほをみるかな",
+        "en": "Opening at last my pine door deep in the mountains, I see a face like a [flower]{花} I have never seen."
       }
     }
   },
@@ -712,7 +744,7 @@
         "en": "We left Ōuchi [Mountain]{山}, the palace, together, yet you hide where you [set]{いる}, like the sixteenth-night [moon]{月}."
       },
       "71": {
-        "ja": "さとわかぬ/かけをはみれと/ゆく[月]{月}の/[いる]{いる}さの[山]{山}を/たれかたつぬる",
+        "ja": "さとわかぬ/かけをはみれと/ゆく[月]{月}の/[いるさ]{いる}の[山]{山}を/たれかたつぬる",
         "en": "The [moon]{月}'s light falls on every house alike; who would follow it to the [mountain]{山} where it [sets]{いる}?"
       }
     }
@@ -757,7 +789,7 @@
       },
       "76": {
         "ja": "[はれ]{はる}ぬよの/月まつさとを/おもひやれ/おなし心に/なかめせすとも",
-        "en": "Think of my village, waiting for the moon on a night that [will not clear]{はる}, even if you do not share my gazing."
+        "en": "Think of my village, waiting for the moon on a night that will not [clear]{はる}, even if you do not share my gazing."
       }
     }
   },
@@ -851,7 +883,7 @@
       },
       "85": {
         "ja": "から人の/[そてふる]{袖ふる}ことは/とをけれと/[たち]{たち}ゐにつけて/あはれとはみき",
-        "en": "The [waving]{袖ふる} of [sleeves]{袖ふる} by men of China is far from me, yet I watched [every movement]{たち} with feeling."
+        "en": "The [waving]{袖ふる} of [sleeves]{袖ふる} by men of China is far from me, yet I watched every [movement]{たち} with feeling."
       }
     }
   },
@@ -984,19 +1016,20 @@
     "context": "Genji sends back Tō no Chūjō's belt; the latter sends a quip in return.",
     "words": [
       {"ja": "帯", "en": "sash"},
-      {"ja": "なか絶え", "en": "broken tie"}
+      {"ja": "なか絶え", "en": "broken tie"},
+      {"ja": "かこつ", "en": "to blame"}
     ],
     "edges": [
-      {"from": 98, "to": 99, "words": ["帯", "なか絶え"]}
+      {"from": 98, "to": 99, "words": ["帯", "なか絶え", "かこつ"]}
     ],
     "highlights": {
       "98": {
-        "ja": "[なかたえ]{なか絶え}は/かことやおふと/あやふさに/はなたの[おひ]{帯}を/とりてたにみす",
-        "en": "Afraid I'll be blamed if our [tie]{なか絶え} is [broken]{なか絶え}, I won't even take back the indigo [sash]{帯}."
+        "ja": "[なかたえ]{なか絶え}は/[かこと]{かこつ}やおふと/あやふさに/はなたの[おひ]{帯}を/とりてたにみす",
+        "en": "Afraid I'll be [blamed]{かこつ} if our [tie]{なか絶え} is [broken]{なか絶え}, I won't even take back the indigo [sash]{帯}."
       },
       "99": {
-        "ja": "君にかく/ひきとられぬる/[おひ]{帯}なれは/かくて[たえ]{なか絶え}ぬる/[なか]{なか絶え}とかこたむ",
-        "en": "Since the [sash]{帯} you pulled from me is now yours, I will blame you that our [tie]{なか絶え} is [broken]{なか絶え}."
+        "ja": "君にかく/ひきとられぬる/[おひ]{帯}なれは/かくて[たえ]{なか絶え}ぬる/[なか]{なか絶え}と[かこた]{かこつ}む",
+        "en": "Since the [sash]{帯} you pulled from me is now yours, I will [blame]{かこつ} you that our [tie]{なか絶え} is [broken]{なか絶え}."
       }
     }
   },
@@ -1082,7 +1115,7 @@
     ],
     "highlights": {
       "107": {
-        "ja": "あつさ[ゆみ]{弓}/[いる]{いる}さのやまに/まとふ哉/ほのみし[月]{月}の/かけやみゆると",
+        "ja": "あつさ[ゆみ]{弓}/[いるさ]{いる}のやまに/まとふ哉/ほのみし[月]{月}の/かけやみゆると",
         "en": "On Mount [Irusa]{いる}, where catalpa [bows]{弓} shoot, I lose my way, wondering if I'll see again the [moon]{月} I glimpsed so faintly."
       },
       "108": {
@@ -1207,19 +1240,20 @@
     "poem_ids": [120, 121],
     "context": "Rokujō offers condolences after Aoi's death, and Genji responds.",
     "words": [
-      {"ja": "露", "en": "dew"}
+      {"ja": "露", "en": "dew"},
+      {"ja": "世", "en": "world"}
     ],
     "edges": [
-      {"from": 120, "to": 121, "words": ["露"]}
+      {"from": 120, "to": 121, "words": ["露", "世"]}
     ],
     "highlights": {
       "120": {
-        "ja": "人の世を/あはれときくも/[露]{露}けきに/をくるゝ袖を/おもひこそやれ",
-        "en": "Hearing of the world's sorrows wets my sleeves with [dew]{露}; I think of the sleeves of one left behind."
+        "ja": "人の[世]{世}を/あはれときくも/[露]{露}けきに/をくるゝ袖を/おもひこそやれ",
+        "en": "Hearing of the [world]{世}'s sorrows wets my sleeves with [dew]{露}; I think of the sleeves of one left behind."
       },
       "121": {
-        "ja": "とまる身も/きえしもおなし/[露]{露}の世に/心をくらむ/ほとそはかなき",
-        "en": "Those who stay and those who vanish are alike in this world of [dew]{露}; how vain to set the heart on it."
+        "ja": "とまる身も/きえしもおなし/[露]{露}の[世]{世}に/心をくらむ/ほとそはかなき",
+        "en": "Those who stay and those who vanish are alike in this [world]{世} of [dew]{露}; how vain to set the heart on it."
       }
     }
   },
@@ -1230,19 +1264,20 @@
     "context": "Aoi's brother and Genji share grief in linked verses.",
     "words": [
       {"ja": "雨となり", "en": "becoming rain"},
-      {"ja": "雲", "en": "clouds"}
+      {"ja": "雲", "en": "clouds"},
+      {"ja": "時雨", "en": "drizzle"}
     ],
     "edges": [
-      {"from": 122, "to": 123, "words": ["雨となり", "雲"]}
+      {"from": 122, "to": 123, "words": ["雨となり", "雲", "時雨"]}
     ],
     "highlights": {
       "122": {
-        "ja": "[雨となり]{雨となり}/しくるゝ空の/うき[雲]{雲}を/いつれのかたと/わきてなかめむ",
-        "en": "She has [become rain]{雨となり}; in this sky of drizzling, drifting [clouds]{雲}, how can I tell which one is hers?"
+        "ja": "[雨となり]{雨となり}/[しくるゝ]{時雨}空の/うき[雲]{雲}を/いつれのかたと/わきてなかめむ",
+        "en": "She has [become rain]{雨となり}; in this sky of [drizzling]{時雨}, drifting [clouds]{雲}, how can I tell which one is hers?"
       },
       "123": {
-        "ja": "みし人の/[雨となり]{雨となり}にし/[雲]{雲}井さへ/いとゝ時雨に/かきくらす比",
-        "en": "Even the sky where she [became rain]{雨となり} and [cloud]{雲} is darkened more by the autumn drizzle."
+        "ja": "みし人の/[雨となり]{雨となり}にし/[雲]{雲}井さへ/いとゝ[時雨]{時雨}に/かきくらす比",
+        "en": "Even the sky where she [became rain]{雨となり} and [cloud]{雲} is darkened more by the autumn [drizzle]{時雨}."
       }
     }
   },
@@ -1252,19 +1287,20 @@
     "poem_ids": [124, 125],
     "context": "Genji sends Aoi's mother a flower by the surviving child; she answers.",
     "words": [
-      {"ja": "なでしこ", "en": "pink"}
+      {"ja": "なでしこ", "en": "pink"},
+      {"ja": "垣", "en": "hedge"}
     ],
     "edges": [
-      {"from": 124, "to": 125, "words": ["なでしこ"]}
+      {"from": 124, "to": 125, "words": ["なでしこ", "垣"]}
     ],
     "highlights": {
       "124": {
-        "ja": "草かれの/まかきにのこる/[なてしこ]{なでしこ}を/わかれし秋の/かたみとそみる",
-        "en": "I see the [pink]{なでしこ} left by the withered hedge as a keepsake of the autumn when she left."
+        "ja": "草かれの/ま[かき]{垣}にのこる/[なてしこ]{なでしこ}を/わかれし秋の/かたみとそみる",
+        "en": "I see the [pink]{なでしこ} left by the withered [hedge]{垣} as a keepsake of the autumn when she left."
       },
       "125": {
-        "ja": "いまもみて/なか〱袖を/くたすかな/かきほあれにし/やまと[なてしこ]{なでしこ}",
-        "en": "Looking at it now only rots my sleeves with tears, the Yamato [pink]{なでしこ} in a ruined hedge."
+        "ja": "いまもみて/なか〱袖を/くたすかな/[かき]{垣}ほあれにし/やまと[なてしこ]{なでしこ}",
+        "en": "Looking at it now only rots my sleeves with tears, the Yamato [pink]{なでしこ} in a ruined [hedge]{垣}."
       }
     }
   },
@@ -1312,19 +1348,20 @@
     "words": [
       {"ja": "あらたむ/あたらし", "en": "new"},
       {"ja": "涙", "en": "tears"},
-      {"ja": "ふる", "en": "to fall (also \"to grow old\")"}
+      {"ja": "ふる", "en": "to fall (also \"to grow old\")"},
+      {"ja": "年", "en": "year"}
     ],
     "edges": [
-      {"from": 131, "to": 132, "words": ["あらたむ/あたらし", "涙", "ふる"]}
+      {"from": 131, "to": 132, "words": ["あらたむ/あたらし", "涙", "ふる", "年"]}
     ],
     "highlights": {
       "131": {
-        "ja": "あまた年/けふ[あらため]{あらたむ/あたらし}し/色ころも/きては[涙]{涙}そ/[ふる]{ふる}こゝちする",
-        "en": "After so many years I put on these colors [renewed]{あらたむ/あたらし} for today, and my [tears]{涙} [fall]{ふる} as if it were the [old]{ふる} days."
+        "ja": "あまた[年]{年}/けふ[あらため]{あらたむ/あたらし}し/色ころも/きては[涙]{涙}そ/[ふる]{ふる}こゝちする",
+        "en": "After so many [years]{年} I put on these colors [renewed]{あらたむ/あたらし} for today, and my [tears]{涙} [fall]{ふる} as if it were the [old]{ふる} days."
       },
       "132": {
-        "ja": "[あたらしき]{あらたむ/あたらし}/としともいはす/[ふる]{ふる}物は/[ふり]{ふる}ぬる人の/[涙]{涙}なりけり",
-        "en": "[New]{あらたむ/あたらし} year or not, what [falls]{ふる} is the [tears]{涙} of one grown [old]{ふる}."
+        "ja": "[あたらしき]{あらたむ/あたらし}/[とし]{年}ともいはす/[ふる]{ふる}物は/[ふり]{ふる}ぬる人の/[涙]{涙}なりけり",
+        "en": "[New]{あらたむ/あたらし} [year]{年} or not, what [falls]{ふる} is the [tears]{涙} of one grown [old]{ふる}."
       }
     }
   },
@@ -1412,19 +1449,21 @@
     "context": "Genji sends a parting verse during the Saigū's procession; Rokujō answers from beyond the barrier the next day.",
     "words": [
       {"ja": "すずか河", "en": "Suzuka River"},
-      {"ja": "やそせ", "en": "eighty shallows"}
+      {"ja": "やそせ", "en": "eighty shallows"},
+      {"ja": "浪", "en": "waves"},
+      {"ja": "ぬる", "en": "to get wet"}
     ],
     "edges": [
-      {"from": 140, "to": 141, "words": ["すずか河", "やそせ"]}
+      {"from": 140, "to": 141, "words": ["すずか河", "やそせ", "浪", "ぬる"]}
     ],
     "highlights": {
       "140": {
-        "ja": "ふりすてゝ/けふはゆくとも/[すゝか河]{すずか河}/[やそせ]{やそせ}の浪に/袖はぬれしや",
-        "en": "Though you shake me off and go today, will your sleeves not be wet in the [eighty shallows]{やそせ} of the [Suzuka River]{すずか河}?"
+        "ja": "ふりすてゝ/けふはゆくとも/[すゝか河]{すずか河}/[やそせ]{やそせ}の[浪]{浪}に/袖は[ぬれ]{ぬる}しや",
+        "en": "Though you shake me off and go today, will your sleeves not be [wet]{ぬる} by the [waves]{浪} in the [eighty shallows]{やそせ} of the [Suzuka River]{すずか河}?"
       },
       "141": {
-        "ja": "[すゝか河]{すずか河}/[やそせ]{やそせ}のなみに/ぬれ〱す/いせまてたれか/おもひをこせむ",
-        "en": "Whether or not my sleeves are wet in the [eighty shallows]{やそせ} of the [Suzuka River]{すずか河}, who will send his thoughts after me to Ise?"
+        "ja": "[すゝか河]{すずか河}/[やそせ]{やそせ}の[なみ]{浪}に/[ぬれ〱]{ぬる}す/いせまてたれか/おもひをこせむ",
+        "en": "Whether or not my sleeves are [wet]{ぬる} by the [waves]{浪} in the [eighty shallows]{やそせ} of the [Suzuka River]{すずか河}, who will send his thoughts after me to Ise?"
       }
     }
   },
@@ -1615,7 +1654,7 @@
       },
       "161": {
         "ja": "おほふかたの/うきにつけては/いとへとも/いつか[この世]{この世}を/そむきはつへき",
-        "en": "I shun this world for its many sorrows, but when can I turn from [this world]{この世} entirely?"
+        "en": "I shun the world for its many sorrows, but when can I turn from [this world]{この世} entirely?"
       }
     }
   },
@@ -1805,9 +1844,23 @@
     "kind": "exchange",
     "poem_ids": [178, 179],
     "context": "Fujitsubo's solemn farewell and Genji's reply.",
-    "words": [],
-    "edges": [],
-    "highlights": {}
+    "words": [
+      {"ja": "かなし", "en": "sad"},
+      {"ja": "世", "en": "world"}
+    ],
+    "edges": [
+      {"from": 178, "to": 179, "words": ["かなし", "世"]}
+    ],
+    "highlights": {
+      "178": {
+        "ja": "みしはなく/あるは[かなしき]{かなし}/[よ]{世}のはてを/そむきしかひも/なく〱そふる",
+        "en": "One I knew is gone, one who lives is [sad]{かなし}; at the [world]{世}'s end, what use was turning from it but to weep and weep?"
+      },
+      "179": {
+        "ja": "わかれしに/[かなしき]{かなし}事は/つきにしを/またそこの[世]{世}の/うさはまされる",
+        "en": "I thought all that was [sad]{かなし} in parting had run out, but the pain of this [world]{世} grows worse."
+      }
+    }
   },
   {
     "bucket_id": "CH12-06",
@@ -2013,32 +2066,33 @@
     "words": [
       {"ja": "雁", "en": "wild geese"},
       {"ja": "旅の空", "en": "traveler's sky"},
-      {"ja": "常世", "en": "eternal land"}
+      {"ja": "常世", "en": "eternal land"},
+      {"ja": "つら", "en": "line (of geese)"}
     ],
     "edges": [
-      {"from": 200, "to": 201, "words": ["雁"]},
+      {"from": 200, "to": 201, "words": ["雁", "つら"]},
       {"from": 200, "to": 202, "words": ["雁"]},
-      {"from": 200, "to": 203, "words": ["雁", "旅の空"]},
+      {"from": 200, "to": 203, "words": ["雁", "旅の空", "つら"]},
       {"from": 201, "to": 202, "words": ["雁"]},
-      {"from": 201, "to": 203, "words": ["雁"]},
+      {"from": 201, "to": 203, "words": ["雁", "つら"]},
       {"from": 202, "to": 203, "words": ["雁", "常世"]}
     ],
     "highlights": {
       "200": {
-        "ja": "はつ[かり]{雁}は/こひしき人の/つらなれや/[たひのそら]{旅の空}とふ/こゑのかなしき",
-        "en": "Are the first [wild geese]{雁} companions of the one I love? How sad their voices crossing the [traveler's sky]{旅の空}."
+        "ja": "はつ[かり]{雁}は/こひしき人の/[つら]{つら}なれや/[たひのそら]{旅の空}とふ/こゑのかなしき",
+        "en": "Are the first [wild geese]{雁} of the same [line]{つら} as the one I love? How sad their voices crossing the [traveler's sky]{旅の空}."
       },
       "201": {
-        "ja": "かきつらね/むかしのことそ/おもほゆる/[かり]{雁}はそのよの/友ならねとも",
-        "en": "Thoughts of old times come in a line, though the [wild geese]{雁} were never our friends in those days."
+        "ja": "かき[つらね]{つら}/むかしのことそ/おもほゆる/[かり]{雁}はそのよの/友ならねとも",
+        "en": "Thoughts of old times come in a [line]{つら}, though the [wild geese]{雁} were never our friends in those days."
       },
       "202": {
         "ja": "こゝろから/[とこよ]{常世}をすてゝ/なく[かり]{雁}を/くものよそにも/おもひけるかな",
         "en": "I used to think of the [wild geese]{雁} crying beyond the clouds, who left their [eternal land]{常世} by choice."
       },
       "203": {
-        "ja": "[とこよ]{常世}いてゝ/[たひのそら]{旅の空}なる/[かり]{雁}かねも/つらにをくれぬ/ほとそなくさむ",
-        "en": "Even the [wild geese]{雁}, leaving their [eternal land]{常世} for the [traveler's sky]{旅の空}, take comfort in not falling behind their line."
+        "ja": "[とこよ]{常世}いてゝ/[たひのそら]{旅の空}なる/[かり]{雁}かねも/[つら]{つら}にをくれぬ/ほとそなくさむ",
+        "en": "Even the [wild geese]{雁}, leaving their [eternal land]{常世} for the [traveler's sky]{旅の空}, take comfort in not falling behind their [line]{つら}."
       }
     }
   },
@@ -2273,19 +2327,20 @@
     "context": "Genji asks to hear from the woman herself; she answers in her own verse.",
     "words": [
       {"ja": "やよいかに", "en": "\"well, how are you?\""},
-      {"ja": "なやむ", "en": "troubled"}
+      {"ja": "なやむ", "en": "troubled"},
+      {"ja": "心", "en": "heart"}
     ],
     "edges": [
-      {"from": 226, "to": 227, "words": ["やよいかに", "なやむ"]}
+      {"from": 226, "to": 227, "words": ["やよいかに", "なやむ", "心"]}
     ],
     "highlights": {
       "226": {
-        "ja": "いふせくも/こゝろにものを/[なやむ]{なやむ}かな/[やよやいかに]{やよいかに}と/ゝふ人もなみ",
-        "en": "How gloomy my [troubled]{なやむ} heart, with no one to ask me, \"[Well, and how are you]{やよいかに}?\""
+        "ja": "いふせくも/[こゝろ]{心}にものを/[なやむ]{なやむ}かな/[やよやいかに]{やよいかに}と/ゝふ人もなみ",
+        "en": "How gloomy my [troubled]{なやむ} [heart]{心}, with no one to ask me, \"[Well, and how are you]{やよいかに}?\""
       },
       "227": {
-        "ja": "おもふらん/こゝろのほとや/[ゝよいかに]{やよいかに}/またみぬ人の/きゝか[なやま]{なやむ}む",
-        "en": "\"[Well, and how are you]{やよいかに}?\" How deep can your feelings be, [troubled]{なやむ} over one you have never seen?"
+        "ja": "おもふらん/[こゝろ]{心}のほとや/[ゝよいかに]{やよいかに}/またみぬ人の/きゝか[なやま]{なやむ}む",
+        "en": "\"[Well, and how are you]{やよいかに}?\" How deep can your [heart]{心} be, [troubled]{なやむ} over one you have never seen?"
       }
     },
     "split_from": "CH13-06"
@@ -2314,11 +2369,11 @@
     "highlights": {
       "229": {
         "ja": "むつことを/[かたり]{かたる}あはせむ/人もかな/うき世の[夢]{夢}も/なかはさむやと",
-        "en": "If only I had someone with whom to [share intimate words]{かたる}—perhaps I might wake halfway from this bitter world's [dream]{夢}."
+        "en": "If only I had someone with whom to [speak]{かたる} intimate words—perhaps I might wake halfway from this bitter world's [dream]{夢}."
       },
       "230": {
         "ja": "あけぬ夜に/やかてまとへる/心には/いつれを[夢]{夢}と/わきて[かたら]{かたる}む",
-        "en": "My heart is lost in a night that never dawns; how could I tell which part is [dream]{夢} and [put it into words]{かたる}?"
+        "en": "My heart is lost in a night that never dawns; how could I tell which part is [dream]{夢}, and [speak]{かたる} of it?"
       }
     }
   },
@@ -2402,7 +2457,7 @@
       },
       "240": {
         "ja": "かたみにそ/かふへかりける/あふことの/日かすへたてん/中の[ころも]{衣}を",
-        "en": "Let us exchange robes as keepsakes; this [robe]{衣} will lie between us through the days until we meet."
+        "en": "We should exchange as keepsakes the [robe]{衣} that will lie between us through the days until we meet."
       }
     }
   },
@@ -2493,7 +2548,7 @@
     "highlights": {
       "250": {
         "ja": "いつしかも/[袖]{袖}うちかけむ/おとめこか/世をへて[なつる]{なづる}/いはのおひさき",
-        "en": "When can I cover her with my [sleeves]{袖}, the maiden whose future grows like rock [stroked]{なづる} by angels' sleeves over ages?"
+        "en": "When can I cover her with my [sleeves]{袖}? Her future will last like the rock a heavenly maiden [strokes]{なづる} through the ages."
       },
       "251": {
         "ja": "ひとりして/[なつる]{なづる}は[袖]{袖}の/ほとなきに/おほふはかりの/かけをしそまつ",
@@ -2669,19 +2724,20 @@
     "words": [
       {"ja": "待つ", "en": "to wait (also \"pine\")"},
       {"ja": "しるし", "en": "sign"},
-      {"ja": "宿", "en": "house"}
+      {"ja": "宿", "en": "house"},
+      {"ja": "すぐ", "en": "to pass by"}
     ],
     "edges": [
-      {"from": 269, "to": 270, "words": ["待つ", "しるし", "宿"]}
+      {"from": 269, "to": 270, "words": ["待つ", "しるし", "宿", "すぐ"]}
     ],
     "highlights": {
       "269": {
-        "ja": "ふちなみの/うちすきかたく/みえつるは/[まつ]{待つ}こそ[やと]{宿}の/[しるし]{しるし}なりけれ",
-        "en": "I could hardly pass by these waves of wisteria; they must be the [sign]{しるし} of a [house]{宿} that has [waited]{待つ} for me."
+        "ja": "ふちなみの/うち[すき]{すぐ}かたく/みえつるは/[まつ]{待つ}こそ[やと]{宿}の/[しるし]{しるし}なりけれ",
+        "en": "I could hardly [pass]{すぐ} by these waves of wisteria; they must be the [sign]{しるし} of a [house]{宿} that has [waited]{待つ} for me."
       },
       "270": {
-        "ja": "としをへて/[まつ]{待つ}[しるし]{しるし}なき/わか[やと]{宿}を/花のたよりに/すきぬはかりか",
-        "en": "For years my [house]{宿} has [waited]{待つ} without a [sign]{しるし} of reward; have you only stopped by because the flowers gave you a reason?"
+        "ja": "としをへて/[まつ]{待つ}[しるし]{しるし}なき/わか[やと]{宿}を/花のたよりに/[すき]{すぐ}ぬはかりか",
+        "en": "For years my [house]{宿} has [waited]{待つ} without a [sign]{しるし} of reward; have you only [passed]{すぐ} by because the flowers gave you a reason?"
       }
     }
   },
@@ -2764,7 +2820,7 @@
     "highlights": {
       "278": {
         "ja": "[いせ]{伊勢}のうみの/ふかき心を/たとらすて/[ふり]{ふる}にしあとゝ/なみやけつへき",
-        "en": "Without fathoming the deep heart of the [Ise]{伊勢} sea, should the waves wash out the [old]{ふる} traces as worn?"
+        "en": "Without fathoming the deep heart of the [Ise]{伊勢} sea, should the waves wash it away as traces grown [old]{ふる}?"
       },
       "280": {
         "ja": "みるめこそ/うら[ふり]{ふる}ぬらめ/としへにし/[いせ]{伊勢}をのあまの/なをやしつめむ",
@@ -2909,12 +2965,13 @@
     "context": "At the moonlit gathering, Genji evokes his former exile; Tō no Chūjō and the older official follow with related poems.",
     "words": [
       {"ja": "月", "en": "moon"},
-      {"ja": "雲", "en": "clouds"}
+      {"ja": "雲", "en": "clouds"},
+      {"ja": "影", "en": "light"}
     ],
     "edges": [
       {"from": 296, "to": 297, "words": ["月"]},
       {"from": 296, "to": 298, "words": ["月"]},
-      {"from": 297, "to": 298, "words": ["月", "雲"]}
+      {"from": 297, "to": 298, "words": ["月", "雲", "影"]}
     ],
     "highlights": {
       "296": {
@@ -2922,12 +2979,12 @@
         "en": "Come round again, the [moon]{月} I saw faintly at Awaji Island is now so clear I could hold it."
       },
       "297": {
-        "ja": "うき[雲]{雲}に/しはしまかひし/[月]{月}かけの/すみはつるよそ/のとけかるへき",
-        "en": "The [moonlight]{月}, hidden a while by drifting [clouds]{雲}, will be calm now that it shines clear for good."
+        "ja": "うき[雲]{雲}に/しはしまかひし/[月]{月}[かけ]{影}の/すみはつるよそ/のとけかるへき",
+        "en": "The [moonlight]{月|影}, hidden a while by drifting [clouds]{雲}, will be calm now that it shines clear for good."
       },
       "298": {
-        "ja": "[雲]{雲}のうへの/すみかをすてゝ/よはの[月]{月}/いつれのたにゝ/かけかくしけむ",
-        "en": "Leaving its dwelling above the [clouds]{雲}, into which valley did the midnight [moon]{月} hide its light?"
+        "ja": "[雲]{雲}のうへの/すみかをすてゝ/よはの[月]{月}/いつれのたにゝ/[かけ]{影}かくしけむ",
+        "en": "Leaving its dwelling above the [clouds]{雲}, into which valley did the midnight [moon]{月} hide its [light]{影}?"
       }
     }
   },
@@ -2985,19 +3042,20 @@
     "context": "Murasaki playfully doubts Genji's promise to return on the morrow; Genji counters.",
     "words": [
       {"ja": "をちかた人", "en": "one on the far shore"},
-      {"ja": "あす", "en": "tomorrow"}
+      {"ja": "あす", "en": "tomorrow"},
+      {"ja": "来", "en": "to come"}
     ],
     "edges": [
-      {"from": 303, "to": 304, "words": ["をちかた人", "あす"]}
+      {"from": 303, "to": 304, "words": ["をちかた人", "あす", "来"]}
     ],
     "highlights": {
       "303": {
-        "ja": "舟とむる/[をちかた人]{をちかた人}の/なくはこそ/[あす]{あす}かへりこむ/せなとまちみめ",
-        "en": "If there were no one on the [far shore]{をちかた人} to stop your boat, I could wait for you to return [tomorrow]{あす}."
+        "ja": "舟とむる/[をちかた人]{をちかた人}の/なくはこそ/[あす]{あす}かへり[こ]{来}む/せなとまちみめ",
+        "en": "If there were no one on the [far shore]{をちかた人} to stop your boat, I could wait for you to [come]{来} back [tomorrow]{あす}."
       },
       "304": {
-        "ja": "行てみて/[あす]{あす}もさねこむ/中〱に/[をちかた人]{をちかた人}は/心をくとも",
-        "en": "I will go and see, and come back [tomorrow]{あす} without fail, even if the one on the [far shore]{をちかた人} resents it."
+        "ja": "行てみて/[あす]{あす}もさね[こ]{来}む/中〱に/[をちかた人]{をちかた人}は/心をくとも",
+        "en": "I will go and see, and [come]{来} back [tomorrow]{あす} without fail, even if the one on the [far shore]{をちかた人} resents it."
       }
     }
   },
@@ -3025,19 +3083,20 @@
     "poem_ids": [307, 308],
     "context": "At Akashi Lady's new home, fishing fires call back the Akashi shore; Genji responds.",
     "words": [
-      {"ja": "かがり火", "en": "cresset flames"}
+      {"ja": "かがり火", "en": "cresset flames"},
+      {"ja": "影", "en": "light"}
     ],
     "edges": [
-      {"from": 307, "to": 308, "words": ["かがり火"]}
+      {"from": 307, "to": 308, "words": ["かがり火", "影"]}
     ],
     "highlights": {
       "307": {
-        "ja": "いさりせし/かけわすられぬ/[かゝり火]{かがり火}は/身のうき舟や/したひきにけん",
-        "en": "The [flares]{かがり火} that show the fishers' work by night seem to have followed my sad boat here."
+        "ja": "いさりせし/[かけ]{影}わすられぬ/[かゝり火]{かがり火}は/身のうき舟や/したひきにけん",
+        "en": "The [flares]{かがり火}, whose [light]{影} from the fishing nights I cannot forget, seem to have followed my sad boat here."
       },
       "308": {
-        "ja": "あさからぬ/したの思ひを/しらねはや/猶[かゝり火]{かがり火}の/かけはさはける",
-        "en": "Is it because you do not know my deep hidden feelings that the [flares]{かがり火}' light still flickers so?"
+        "ja": "あさからぬ/したの思ひを/しらねはや/猶[かゝり火]{かがり火}の/[かけ]{影}はさはける",
+        "en": "Is it because you do not know my deep hidden feelings that the [flares]{かがり火}' [light]{影} still flickers so?"
       }
     }
   },
@@ -3100,19 +3159,20 @@
     "poem_ids": [314, 315],
     "context": "The elderly lady-in-waiting teases Genji about their old promise; he replies playfully.",
     "words": [
-      {"ja": "親", "en": "parent"}
+      {"ja": "親", "en": "parent"},
+      {"ja": "忘る", "en": "to forget"}
     ],
     "edges": [
-      {"from": 314, "to": 315, "words": ["親"]}
+      {"from": 314, "to": 315, "words": ["親", "忘る"]}
     ],
     "highlights": {
       "314": {
-        "ja": "としふれと/この契こそ/わすられね/[おや]{親}の[おや]{親}とか/いひしひとこと",
-        "en": "Years have passed, yet I cannot forget our bond: the word you spoke of a [parent]{親}'s [parent]{親}."
+        "ja": "としふれと/この契こそ/[わすら]{忘る}れね/[おや]{親}の[おや]{親}とか/いひしひとこと",
+        "en": "Years have passed, yet I cannot [forget]{忘る} our bond: the word you spoke of a [parent]{親}'s [parent]{親}."
       },
       "315": {
-        "ja": "身をかへて/後もまちみよ/このよにて/[おや]{親}をわするゝ/ためしありや",
-        "en": "Wait and see in the next life: in this world, is there any case of a child forgetting a [parent]{親}?"
+        "ja": "身をかへて/後もまちみよ/このよにて/[おや]{親}を[わする]{忘る}ゝ/ためしありや",
+        "en": "Wait and see in the next life: in this world, is there any case of a child [forgetting]{忘る} a [parent]{親}?"
       }
     }
   },
@@ -3274,31 +3334,33 @@
       {"ja": "鴬", "en": "warbler"},
       {"ja": "さへづる", "en": "singing"},
       {"ja": "花", "en": "flowers"},
-      {"ja": "かはる", "en": "to change"}
+      {"ja": "かはる", "en": "to change"},
+      {"ja": "声", "en": "voice"},
+      {"ja": "むかし", "en": "the past"}
     ],
     "edges": [
-      {"from": 332, "to": 333, "words": ["鴬"]},
+      {"from": 332, "to": 333, "words": ["鴬", "声"]},
       {"from": 332, "to": 334, "words": ["さへづる", "かはる"]},
-      {"from": 332, "to": 335, "words": ["鴬", "さへづる", "花"]},
+      {"from": 332, "to": 335, "words": ["鴬", "さへづる", "花", "むかし"]},
       {"from": 333, "to": 335, "words": ["鴬"]},
       {"from": 334, "to": 335, "words": ["さへづる"]}
     ],
     "highlights": {
       "332": {
-        "ja": "[うくひす]{鴬}の/[さえつる]{さへづる}こゑは/むかしにて/むつれし[花]{花}の/かけそ[かはれ]{かはる}る",
-        "en": "The [warbler]{鴬}'s [singing]{さへづる} is as it was of old, but the shade of the [blossoms]{花} we loved has [changed]{かはる}."
+        "ja": "[うくひす]{鴬}の/[さえつる]{さへづる}[こゑ]{声}は/[むかし]{むかし}にて/むつれし[花]{花}の/かけそ[かはれ]{かはる}る",
+        "en": "The [warbler]{鴬}'s [singing]{さへづる} [voice]{声} is as it was in the [past]{むかし}, but the shade of the [blossoms]{花} we loved has [changed]{かはる}."
       },
       "333": {
-        "ja": "こゝのへを/かすみへたつる/すみかにも/春とつけくる/[鴬]{鴬}のこゑ",
-        "en": "Even to my dwelling, shut off from the palace by mist, the [warbler]{鴬}'s voice comes to tell of spring."
+        "ja": "こゝのへを/かすみへたつる/すみかにも/春とつけくる/[鴬]{鴬}の[こゑ]{声}",
+        "en": "Even to my dwelling, shut off from the palace by mist, the [warbler]{鴬}'s [voice]{声} comes to tell of spring."
       },
       "334": {
         "ja": "いにしへを/ふきつたへたる/ふえ竹に/[さえつる]{さへづる}鳥の/ねさへ[かはら]{かはる}ぬ",
         "en": "In the bamboo flute that has handed down the past, even the [singing]{さへづる} bird's tune is [unchanged]{かはる}."
       },
       "335": {
-        "ja": "[鴬]{鴬}の/むかしをこひて/[さえつる]{さへづる}は/こつたふ[花]{花}の/色やあせたる",
-        "en": "The [warbler]{鴬} [sings]{さへづる} longing for the past; have the colors of the [blossoms]{花} it flits among faded?"
+        "ja": "[鴬]{鴬}の/[むかし]{むかし}をこひて/[さえつる]{さへづる}は/こつたふ[花]{花}の/色やあせたる",
+        "en": "The [warbler]{鴬} [sings]{さへづる} longing for the [past]{むかし}; have the colors of the [blossoms]{花} it flits among faded?"
       }
     }
   },
@@ -3312,25 +3374,26 @@
       {"ja": "風", "en": "wind"},
       {"ja": "春", "en": "spring"},
       {"ja": "こてふ", "en": "butterfly"},
-      {"ja": "待つ", "en": "to wait"}
+      {"ja": "待つ", "en": "to wait"},
+      {"ja": "園", "en": "garden"}
     ],
     "edges": [
       {"from": 336, "to": 337, "words": ["紅葉", "風", "春"]},
-      {"from": 336, "to": 364, "words": ["待つ"]},
+      {"from": 336, "to": 364, "words": ["待つ", "園"]},
       {"from": 364, "to": 365, "words": ["こてふ"]}
     ],
     "highlights": {
       "336": {
-        "ja": "心から/[春]{春}[まつ]{待つ}そのは/わかやとの/[紅葉]{紅葉}を[風]{風}の/つてにたにみよ",
-        "en": "You who [wait]{待つ} for [spring]{春} in your garden by choice, at least see my [autumn leaves]{紅葉} carried by the [wind]{風}."
+        "ja": "心から/[春]{春}[まつ]{待つ}[その]{園}は/わかやとの/[紅葉]{紅葉}を[風]{風}の/つてにたにみよ",
+        "en": "You who [wait]{待つ} for [spring]{春} in your [garden]{園} by choice, at least see my [autumn leaves]{紅葉} carried by the [wind]{風}."
       },
       "337": {
         "ja": "[風]{風}にちる/[紅葉]{紅葉}はかろし/[春]{春}の色を/いはねの松に/かけてこそみめ",
         "en": "The [autumn leaves]{紅葉} scattered by the [wind]{風} are light; see instead the [spring]{春} color in the pine on the rock."
       },
       "364": {
-        "ja": "はなそのゝ/[こてふ]{こてふ}をさへや/したくさに/秋[まつ]{待つ}むしは/うとくみるらむ",
-        "en": "Would even a [butterfly]{こてふ} from the flower garden seem a stranger to the crickets [waiting]{待つ} for autumn deep among the grasses?"
+        "ja": "はな[その]{園}ゝ/[こてふ]{こてふ}をさへや/したくさに/秋[まつ]{待つ}むしは/うとくみるらむ",
+        "en": "Would even a [butterfly]{こてふ} from the flower [garden]{園} seem a stranger to the crickets [waiting]{待つ} for autumn deep among the grasses?"
       },
       "365": {
         "ja": "[こてふ]{こてふ}にも/さそはれなまし/こゝろありて/やへ山ふきを/へたてさりせは",
@@ -3366,19 +3429,21 @@
     "poem_ids": [340, 341],
     "context": "The provincial suitor Taiu no Gen proposes in verse; Tamakazura's nurse reluctantly answers.",
     "words": [
-      {"ja": "鏡の神", "en": "mirror god"}
+      {"ja": "鏡の神", "en": "mirror god"},
+      {"ja": "心", "en": "heart"},
+      {"ja": "たがふ", "en": "to prove false"}
     ],
     "edges": [
-      {"from": 340, "to": 341, "words": ["鏡の神"]}
+      {"from": 340, "to": 341, "words": ["鏡の神", "心", "たがふ"]}
     ],
     "highlights": {
       "340": {
-        "ja": "君にもし/心たかはゝ/まつらなる/[かゝみの神]{鏡の神}を/かけてちかはむ",
-        "en": "If my heart should ever turn from you, I swear by the [mirror god]{鏡の神} of Matsura."
+        "ja": "君にもし/[心]{心}[たかは]{たがふ}ゝ/まつらなる/[かゝみの神]{鏡の神}を/かけてちかはむ",
+        "en": "If my [heart]{心} should ever [prove false]{たがふ} to you, I swear by the [mirror god]{鏡の神} of Matsura."
       },
       "341": {
-        "ja": "としをへて/いのる心の/たかひなは/[かゝみの神]{鏡の神}を/つらしとやみむ",
-        "en": "If the prayers of years go wrong, I will think the [mirror god]{鏡の神} cruel."
+        "ja": "としをへて/いのる[心]{心}の/[たかひ]{たがふ}なは/[かゝみの神]{鏡の神}を/つらしとやみむ",
+        "en": "If the [heart]{心} that has prayed for years is [proved false]{たがふ}, I will think the [mirror god]{鏡の神} cruel."
       }
     }
   },
@@ -3564,16 +3629,18 @@
     "context": "Four ladies-in-waiting exchange poems as their boat moves across the garden pond during the spring festivities.",
     "words": [
       {"ja": "山吹", "en": "kerria"},
-      {"ja": "舟", "en": "boat"}
+      {"ja": "舟", "en": "boat"},
+      {"ja": "花", "en": "flowers"}
     ],
     "edges": [
       {"from": 358, "to": 359, "words": ["山吹"]},
-      {"from": 360, "to": 361, "words": ["舟"]}
+      {"from": 360, "to": 361, "words": ["舟"]},
+      {"from": 358, "to": 361, "words": ["花"]}
     ],
     "highlights": {
       "358": {
-        "ja": "かせふけは/なみの花さへ/色みえて/こやなにたてる/[やまふき]{山吹}のさき",
-        "en": "When the wind blows, even the flowers of the waves show color: is this the famous Cape of [Kerria]{山吹}?"
+        "ja": "かせふけは/なみの[花]{花}さへ/色みえて/こやなにたてる/[やまふき]{山吹}のさき",
+        "en": "When the wind blows, even the [flowers]{花} of the waves show color: is this the famous Cape of [Kerria]{山吹}?"
       },
       "359": {
         "ja": "はるのいけや/ゐてのかはせに/かよふらん/きしの[山ふき]{山吹}/そこもにほへり",
@@ -3584,8 +3651,8 @@
         "en": "In this [boat]{舟}, which needs no search for the turtle-borne mountain of the immortals, let us leave our names as ageless."
       },
       "361": {
-        "ja": "春の日の/うらゝにさして/ゆく[ふね]{舟}は/さほのしつくも/花そちりける",
-        "en": "In the soft spring sun, the [boat]{舟} glides on, and even the drops from its pole scatter like flowers."
+        "ja": "春の日の/うらゝにさして/ゆく[ふね]{舟}は/さほのしつくも/[花]{花}そちりける",
+        "en": "In the soft spring sun, the [boat]{舟} glides on, and even the drops from its pole scatter like [flowers]{花}."
       }
     }
   },
@@ -4137,7 +4204,7 @@
     "highlights": {
       "412": {
         "ja": "いまはとて/やとかれぬとも/[なれき]{なれき}つる/[まきのはしら]{真木の柱}は/われをわするな",
-        "en": "Though I leave my home now, [cypress pillar]{真木の柱} I have [grown so used to]{なれき}, do not forget me."
+        "en": "Though I leave my home now, [cypress pillar]{真木の柱} I have [grown used to]{なれき}, do not forget me."
       },
       "413": {
         "ja": "[なれき]{なれき}とは/おもひいつとも/なにゝより/たちとまるへき/[まきの柱]{真木の柱}そ",
@@ -4183,19 +4250,20 @@
     "context": "Emperor Reizei exchanges poems with Tamakazura when he gives her a high court rank, using purple dye as a metaphor for frustrated desire.",
     "words": [
       {"ja": "紫", "en": "purple"},
-      {"ja": "染め", "en": "to dye"}
+      {"ja": "染め", "en": "to dye"},
+      {"ja": "心", "en": "heart"}
     ],
     "edges": [
-      {"from": 417, "to": 418, "words": ["紫", "染め"]}
+      {"from": 417, "to": 418, "words": ["紫", "染め", "心"]}
     ],
     "highlights": {
       "417": {
-        "ja": "なとてかく/はひあひかたき/[むらさき]{紫}を/心にふかく/思ひ[そめ]{染め}けむ",
-        "en": "Why did I set my heart on the [purple]{紫}, which is so hard to bring near, and [dye]{染め} it so deep?"
+        "ja": "なとてかく/はひあひかたき/[むらさき]{紫}を/[心]{心}にふかく/思ひ[そめ]{染め}けむ",
+        "en": "Why did I set my [heart]{心} on the [purple]{紫}, which is so hard to bring near, and [dye]{染め} it so deep?"
       },
       "418": {
-        "ja": "いかならん/色ともしらぬ/[むらさき]{紫}を/心してこそ/人は[そめ]{染め}けれ",
-        "en": "Not knowing what shade the [purple]{紫} would be, I took care with how it was [dyed]{染め}."
+        "ja": "いかならん/色ともしらぬ/[むらさき]{紫}を/[心]{心}してこそ/人は[そめ]{染め}けれ",
+        "en": "Not knowing what shade the [purple]{紫} would be, I [dyed]{染め} it with a careful [heart]{心}."
       }
     }
   },
@@ -4422,19 +4490,26 @@
     "poem_ids": [441, 442, 443],
     "context": "At Naidaijin's wisteria banquet he gives Yūgiri a verse signifying consent to the marriage; Yūgiri answers and Kashiwagi follows with a celebratory verse.",
     "words": [
-      {"ja": "藤の花", "en": "wisteria flower"}
+      {"ja": "藤の花", "en": "wisteria flower"},
+      {"ja": "花", "en": "flower"}
     ],
     "edges": [
-      {"from": 441, "to": 443, "words": ["藤の花"]}
+      {"from": 441, "to": 443, "words": ["藤の花"]},
+      {"from": 441, "to": 442, "words": ["花"]},
+      {"from": 442, "to": 443, "words": ["花"]}
     ],
     "highlights": {
       "441": {
-        "ja": "紫に/かことはかけむ/[ふちのはな]{藤の花}/まつよりすきて/うれたけれとも",
-        "en": "I will lay the blame on purple: the [wisteria flower]{藤の花} bloomed later than the pine, though it vexed me."
+        "ja": "紫に/かことはかけむ/[ふちの]{藤の花}[はな]{藤の花|花}/まつよりすきて/うれたけれとも",
+        "en": "I will lay the blame on purple: the [wisteria]{藤の花} [flower]{藤の花|花} bloomed later than the pine, though it vexed me."
       },
       "443": {
-        "ja": "たをやめの/袖にまかへる/[藤の花]{藤の花}/みる人からや/色もまさらむ",
-        "en": "The [wisteria flower]{藤の花} that rivals a maiden's sleeves: may its color grow deeper with the one who sees it."
+        "ja": "たをやめの/袖にまかへる/[藤の]{藤の花}[花]{藤の花|花}/みる人からや/色もまさらむ",
+        "en": "The [wisteria]{藤の花} [flower]{藤の花|花} that rivals a maiden's sleeves: may its color grow deeper with the one who sees it."
+      },
+      "442": {
+        "ja": "幾かへり/露けき春を/すくしきて/[はな]{花}のひもとく/をりにあふらん",
+        "en": "After so many springs heavy with dew, have I come at last to the time the [flower]{花} opens?"
       }
     }
   },
@@ -4663,9 +4738,22 @@
     "kind": "exchange",
     "poem_ids": [463, 464],
     "context": "Murasaki no Ue writes a private poem on the fragility of her bond with Genji after he marries the Third Princess; he reads the writing and answers.",
-    "words": [],
-    "edges": [],
-    "highlights": {}
+    "words": [
+      {"ja": "世", "en": "world"}
+    ],
+    "edges": [
+      {"from": 463, "to": 464, "words": ["世"]}
+    ],
+    "highlights": {
+      "463": {
+        "ja": "めにちかく/うつれはかはる/[世]{世}の中を/行すゑとをく/たのみけるかな",
+        "en": "How far I trusted the future, in a [world]{世} that changes before our eyes."
+      },
+      "464": {
+        "ja": "命こそ/たゆともたえめ/さためなき/[よ]{世}のつねならぬ/中の契を",
+        "en": "Life may end, but not the bond between us, unlike the common bonds of an uncertain [world]{世}."
+      }
+    }
   },
   {
     "bucket_id": "CH34-04",
@@ -4729,7 +4817,7 @@
     ],
     "highlights": {
       "469": {
-        "ja": "とし月を/中にへたてゝ/[あふ]{あふ}さかの/さも[せき]{関}[かたく]{かたし}/おつる[涙]{涙}か",
+        "ja": "とし月を/中にへたてゝ/[あふさか]{あふ}の/さも[せき]{関}[かたく]{かたし}/おつる[涙]{涙}か",
         "en": "After the long years between us, the [barrier]{関} of [Meeting]{あふ} is so [hard]{かたし} to pass that my [tears]{涙} fall."
       },
       "470": {
@@ -4832,7 +4920,7 @@
     "highlights": {
       "479": {
         "ja": "いかなれは/[花]{花}にこつたふ/うくひすの/桜をわきて/[ねくら]{ねぐら}とはせぬ",
-        "en": "Why does the warbler, flitting from [flower]{花} to flower, not choose the cherry above all to [roost]{ねぐら} in?"
+        "en": "Why does the warbler, flitting among the [flowers]{花}, not choose the cherry above all to [roost]{ねぐら} in?"
       },
       "480": {
         "ja": "み山木に/[ねくら]{ねぐら}さたむる/はこ鳥も/いかてか[花]{花}の/いろにあくへき",
@@ -5261,19 +5349,20 @@
     "poem_ids": [522, 523],
     "context": "After Genji releases bell crickets into the Third Princess's garden, she addresses him with a poem on their sound and his changing affection; he replies.",
     "words": [
-      {"ja": "すずむし", "en": "bell cricket"}
+      {"ja": "すずむし", "en": "bell cricket"},
+      {"ja": "声", "en": "voice"}
     ],
     "edges": [
-      {"from": 522, "to": 523, "words": ["すずむし"]}
+      {"from": 522, "to": 523, "words": ["すずむし", "声"]}
     ],
     "highlights": {
       "522": {
-        "ja": "大かたの/秋をはうしと/しりにしを/ふりすてかたき/[すゝむし]{すずむし}のこゑ",
-        "en": "I knew autumn was bitter in general, yet the [bell cricket]{すずむし}'s voice is hard to shake off."
+        "ja": "大かたの/秋をはうしと/しりにしを/ふりすてかたき/[すゝむし]{すずむし}の[こゑ]{声}",
+        "en": "I knew autumn was bitter in general, yet the [bell cricket]{すずむし}'s [voice]{声} is hard to shake off."
       },
       "523": {
-        "ja": "心もて/草のやとりを/いとへとも/なを[すゝむし]{すずむし}の/声そふりせぬ",
-        "en": "Though you shun your lodging in the grass by your own will, the [bell cricket]{すずむし}'s voice never grows old."
+        "ja": "心もて/草のやとりを/いとへとも/なを[すゝむし]{すずむし}の/[声]{声}そふりせぬ",
+        "en": "Though you shun your lodging in the grass by your own will, the [bell cricket]{すずむし}'s [voice]{声} never grows old."
       }
     }
   },
@@ -5547,7 +5636,7 @@
       },
       "551": {
         "ja": "人の[よ]{世のうさ}の/[うき]{世のうさ}をあはれと/みしかとも/[み]{身}にかへんとは/おもはさりしを",
-        "en": "I pitied others for the [world's sorrow]{世のうさ}, but never thought it would take [my own]{身} place."
+        "en": "I pitied others for the [world's sorrow]{世のうさ}, but never thought I would bear it [myself]{身}."
       }
     }
   },
@@ -5666,9 +5755,22 @@
     "kind": "exchange",
     "poem_ids": [562, 563],
     "context": "Akikonomu, the Autumn Consort, consoles Genji over Murasaki no Ue's death with a poem on autumn and withered fields; he replies by asking the departed woman's rising spirit to look back.",
-    "words": [],
-    "edges": [],
-    "highlights": {}
+    "words": [
+      {"ja": "秋", "en": "autumn"}
+    ],
+    "edges": [
+      {"from": 562, "to": 563, "words": ["秋"]}
+    ],
+    "highlights": {
+      "562": {
+        "ja": "かれはつる/のへをうしとや/なき人の/[秋]{秋}に心を/とゝめさりけん",
+        "en": "Did she dislike the withered moor, so that she set no heart on [autumn]{秋}?"
+      },
+      "563": {
+        "ja": "のほりにし/雲井なからも/かへりみよ/我[秋]{秋}はてぬ/つねならぬよに",
+        "en": "Though you have risen into the clouds, look back: my [autumn]{秋} has ended, and I am weary of this inconstant world."
+      }
+    }
   },
   {
     "bucket_id": "CH41-01",
@@ -5992,7 +6094,7 @@
       },
       "598": {
         "ja": "おりからや/あはれもしらむ/梅の[花]{花}/たゝかはかりに/[うつり]{うつす/うつる}しもせし",
-        "en": "Perhaps it is the season: the plum [blossom]{花} knows sorrow, but it does not [turn]{うつす/うつる} its heart just because of this."
+        "en": "Perhaps it is the season: the plum [blossom]{花} knows sorrow, but it will not [turn]{うつす/うつる} for this alone."
       },
       "611": {
         "ja": "[花]{花}をみて/[春]{春}はくらしつ/[けふ]{けふ}よりや/しけきなけきの/したに[まとは]{まどふ}む",
@@ -6072,7 +6174,7 @@
     "highlights": {
       "601": {
         "ja": "[桜]{桜}ゆへ/[風]{風}に[心]{心}の/さはくかな/おもひくまなき/[花]{花}とみる〱",
-        "en": "Because of the [cherry]{桜}, my [heart]{心} is troubled by the [wind]{風}, though I see the [flowers]{花} as heartless."
+        "en": "Because of the [cherry]{桜}, my [heart]{心} is troubled by the [wind]{風}, though I see the [flowers]{花} as thoughtless."
       },
       "602": {
         "ja": "さくとみて/かつは[ちり]{ちる}ぬる/[花]{花}なれは/まくるをふかき/うらみともせす",
@@ -6315,19 +6417,20 @@
       {"ja": "をち", "en": "far shore"},
       {"ja": "浪", "en": "waves"},
       {"ja": "吹く", "en": "to blow"},
-      {"ja": "へだつ", "en": "to divide"}
+      {"ja": "へだつ", "en": "to divide"},
+      {"ja": "風", "en": "wind"}
     ],
     "edges": [
-      {"from": 632, "to": 633, "words": ["をち", "浪", "吹く", "へだつ"]}
+      {"from": 632, "to": 633, "words": ["をち", "浪", "吹く", "へだつ", "風"]}
     ],
     "highlights": {
       "632": {
-        "ja": "山風に/かすみ[ふき]{吹く}とく/こゑはあれと/[へたて]{へだつ}ゝみゆる/[をち]{をち}のしら[浪]{浪}",
-        "en": "The mountain wind can be heard [blowing]{吹く} the mist apart, yet the white [waves]{浪} [across the distance]{をち} still seem to [keep]{へだつ} us [apart]{へだつ}."
+        "ja": "山[風]{風}に/かすみ[ふき]{吹く}とく/こゑはあれと/[へたて]{へだつ}ゝみゆる/[をち]{をち}のしら[浪]{浪}",
+        "en": "The mountain [wind]{風} can be heard [blowing]{吹く} the mist apart, yet the white [waves]{浪} of the [far]{をち} shore still seem to [keep]{へだつ} us [apart]{へだつ}."
       },
       "633": {
-        "ja": "[をち]{をち}こちの/汀に[なみ]{浪}は/[へたつ]{へだつ}とも/なを[ふき]{吹く}かよへ/うちの河風",
-        "en": "Though [waves]{浪} [separate]{へだつ} the [shores]{をち} on either side, keep [blowing]{吹く} between us, wind over the Uji River."
+        "ja": "[をち]{をち}こちの/汀に[なみ]{浪}は/[へたつ]{へだつ}とも/なを[ふき]{吹く}かよへ/うちの河[風]{風}",
+        "en": "Though [waves]{浪} [separate]{へだつ} the shores, [far]{をち} and near, keep [blowing]{吹く} between us, [wind]{風} over the Uji River."
       }
     }
   },
@@ -6387,7 +6490,7 @@
     ],
     "highlights": {
       "636": {
-        "ja": "我なくて/[草の庵]{草の庵}りは/あれぬとも/このひとことは/[かれ]{かれ}しとそ思",
+        "ja": "我なくて/[草の庵り]{草の庵}は/あれぬとも/このひとことは/[かれ]{かれ}しとそ思",
         "en": "Though without me the [grass hut]{草の庵} fall to ruin, I believe this single word will not [wither]{かれ}."
       },
       "637": {
@@ -6469,7 +6572,9 @@
       {"ja": "雪", "en": "snow"}
     ],
     "edges": [
-      {"from": 644, "to": 645, "words": ["松", "雪"]}
+      {"from": 644, "to": 645, "words": ["松", "雪"]},
+      {"from": 644, "to": 650, "words": ["雪"]},
+      {"from": 645, "to": 650, "words": ["雪"]}
     ],
     "highlights": {
       "644": {
@@ -6479,6 +6584,10 @@
       "645": {
         "ja": "おく山の/[松]{松}葉につもる/[雪]{雪}とたに/きえにし人を/思はましかは",
         "en": "If only I could think of the one who vanished as [snow]{雪} piled on the [pine]{松} needles deep in the mountains."
+      },
+      "650": {
+        "ja": "[雪]{雪}ふかき/汀のこせり/たかために/つみかはやさん/おやなしにして",
+        "en": "For whom shall I pick the little parsley by the [snowy]{雪} shore and make much of it, being without a parent?"
       }
     },
     "merged_from": ["CH46-07", "CH46-10"]
@@ -6706,7 +6815,9 @@
       {"from": 668, "to": 669, "words": ["花"]},
       {"from": 668, "to": 672, "words": ["木のもと", "さびし", "秋"]},
       {"from": 669, "to": 670, "words": ["もみぢ"]},
-      {"from": 670, "to": 671, "words": ["山里"]}
+      {"from": 670, "to": 671, "words": ["山里"]},
+      {"from": 668, "to": 670, "words": ["秋"]},
+      {"from": 670, "to": 672, "words": ["秋"]}
     ],
     "highlights": {
       "668": {
@@ -6718,8 +6829,8 @@
         "en": "The cherries teach us that [blossoms]{花} that bloom and glow, and [autumn leaves]{もみぢ} too, are not lasting in this world."
       },
       "670": {
-        "ja": "いつこより/秋は行けむ/[やまさと]{山里}の/[紅葉]{もみぢ}のかけは/すきうきものを",
-        "en": "Where has autumn gone? It is hard to pass by the shade of the [autumn leaves]{もみぢ} in the [mountain village]{山里}."
+        "ja": "いつこより/[秋]{秋}は行けむ/[やまさと]{山里}の/[紅葉]{もみぢ}のかけは/すきうきものを",
+        "en": "Where has [autumn]{秋} gone? It is hard to pass by the shade of the [autumn leaves]{もみぢ} in the [mountain village]{山里}."
       },
       "671": {
         "ja": "みし人も/なき[山さと]{山里}の/岩かきに/心なかくも/はへるくす哉",
@@ -6953,7 +7064,7 @@
     ],
     "highlights": {
       "693": {
-        "ja": "人はみな/いそきたつめる/[そて]{袖}のうらに/ひとりも[しほを]{しほたるるあま}/[たるゝあま]{しほたるるあま}哉",
+        "ja": "人はみな/いそきたつめる/[そて]{袖}のうらに/ひとりも[しほ]{しほたるるあま}を/[たるゝあま]{しほたるるあま}哉",
         "en": "Everyone seems to hurry off, while on the bay of my [sleeve]{袖} one [fisher-nun]{しほたるるあま} alone [drips with brine]{しほたるるあま}."
       },
       "694": {
@@ -7092,11 +7203,11 @@
     "highlights": {
       "711": {
         "ja": "また人に/[なれ]{なれ}ける袖の/うつりかを/わか身にしめて/うらみつる哉",
-        "en": "I take into myself the scent from your robe and sleeves [grown close]{なれ} to another, and resent it."
+        "en": "I take into myself the scent of sleeves [grown close]{なれ} to another, and resent it."
       },
       "712": {
         "ja": "み[なれ]{なれ}ぬる/中のころもと/たのめしを/かはかりにてや/かけはなれなん",
-        "en": "I trusted the robe between us, sleeves [grown close]{なれ}, yet will we come so far apart over this much?"
+        "en": "I trusted in the robe between us that had [grown close]{なれ} with wear; will we come so far apart over just this much?"
       }
     }
   },
@@ -7360,9 +7471,22 @@
     "kind": "exchange",
     "poem_ids": [737, 738],
     "context": "At their separation, Niou says tears darken the path before him; Ukifune counters that her sleeves are too small to dam her tears or stop him leaving.",
-    "words": [],
-    "edges": [],
-    "highlights": {}
+    "words": [
+      {"ja": "涙", "en": "tears"}
+    ],
+    "edges": [
+      {"from": 737, "to": 738, "words": ["涙"]}
+    ],
+    "highlights": {
+      "737": {
+        "ja": "よにしらす/まとふへきかな/さきにたつ/[なみた]{涙}もみちを/かきくらしつゝ",
+        "en": "I must wander lost as never before, with [tears]{涙} running ahead and darkening the road."
+      },
+      "738": {
+        "ja": "[なみた]{涙}をも/ほとなきそてに/せきかねて/いかにわかれを/とゝむへき身そ",
+        "en": "How can I, unable to stop my [tears]{涙} with my narrow sleeves, hold back our parting?"
+      }
+    }
   },
   {
     "bucket_id": "CH51-04",
@@ -7570,13 +7694,14 @@
       {"ja": "みだる", "en": "to sway"},
       {"ja": "露", "en": "dew"},
       {"ja": "あだ名", "en": "fickle name"},
-      {"ja": "うつる", "en": "to change (also \"to turn one's heart\")"}
+      {"ja": "うつる", "en": "to change (also \"to turn one's heart\")"},
+      {"ja": "寝", "en": "to sleep"}
     ],
     "edges": [
       {"from": 762, "to": 763, "words": ["をみなへし", "みだる", "露", "あだ名"]},
       {"from": 762, "to": 764, "words": ["をみなへし"]},
       {"from": 763, "to": 764, "words": ["をみなへし"]},
-      {"from": 764, "to": 765, "words": ["うつる"]}
+      {"from": 764, "to": 765, "words": ["うつる", "寝"]}
     ],
     "highlights": {
       "762": {
@@ -7588,12 +7713,12 @@
         "en": "When called a flower, its [name]{あだ名} is [fickle]{あだ名}, but does the [maidenflower]{をみなへし} [sway]{みだる} for every [dew]{露}?"
       },
       "764": {
-        "ja": "旅ねして/猶心みよ/[をみなへし]{をみなへし}/さかりの色に/[うつりうつら]{うつる}す",
-        "en": "Spend a night and test it again: will the [maidenflower]{をみなへし} [change]{うつる} in the color of its prime or not?"
+        "ja": "旅[ね]{寝}して/猶心みよ/[をみなへし]{をみなへし}/さかりの色に/[うつりうつら]{うつる}す",
+        "en": "[Sleep]{寝} a night here as a traveler and test it again: will the [maidenflower]{をみなへし} [change]{うつる} in the color of its prime or not?"
       },
       "765": {
-        "ja": "宿かさは/ひとよはねなん/大方の/花に[うつら]{うつる}ぬ/こゝろなりとも",
-        "en": "If you lend me lodging I would sleep a night, though my heart does not [turn]{うつる} to ordinary flowers."
+        "ja": "宿かさは/ひとよは[ね]{寝}なん/大方の/花に[うつら]{うつる}ぬ/こゝろなりとも",
+        "en": "If you lend me lodging I would [sleep]{寝} a night, though my heart does not [turn]{うつる} to ordinary flowers."
       }
     }
   },

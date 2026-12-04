@@ -40,7 +40,7 @@ edge that the run skips over (556 → 558 when 556, 557 and 558 are shown).
 
 `src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds.
-With the current data there are 363 pairs, 78 runs of three, 24 of four and 6 of
+With the current data there are 377 pairs, 84 runs of three, 25 of four and 6 of
 five (15 of the fours and all the fives come from the CH44-04 cherry-blossom
 contest).
 
@@ -136,8 +136,14 @@ agreed with the owner. On 2026-12-04 they were replaced by shared words, edges a
 highlights (version 4.0.0): every bucket was reviewed again under the rules
 above, weak links were dropped (for example 195 with 197, which shared only a
 setting and a same-kana word), and three pairs lost their only edge (CH13-09,
-CH34-12, CH48-04), so those poems now appear only alone. To join two poems
-later, add the shared words, an edge, and both poems' highlights.
+CH34-12, CH48-04), so those poems now appear only alone. A second pass the same
+day read every bucket and gloss again by hand. It added 14 edges where one poem
+plainly takes up another's word (47 and 48 share 露, 737 and 738 share 涙), added
+23 shared words that existing edges had missed (140 and 141 are both wet by the 浪
+of the eighty shallows), corrected marks, and revised 33 glosses, two of which
+said the opposite of the Japanese (403 数ならば, 563 秋果てぬ). It left 心 off
+206 → 207 because the practice round shows 26 (心あてに) beside that pair. To
+join two poems later, add the shared words, an edge, and both poems' highlights.
 
 ## English glosses (`genji_glosses.json`)
 
