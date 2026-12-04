@@ -2122,19 +2122,20 @@
     "words": [
       {"ja": "綱", "en": "towrope"},
       {"ja": "たゆたふ", "en": "to waver"},
-      {"ja": "ひく", "en": "to pull"}
+      {"ja": "ひく", "en": "to pull"},
+      {"ja": "心", "en": "heart"}
     ],
     "edges": [
-      {"from": 206, "to": 207, "words": ["綱", "たゆたふ", "ひく"]}
+      {"from": 206, "to": 207, "words": ["綱", "たゆたふ", "ひく", "心"]}
     ],
     "highlights": {
       "206": {
-        "ja": "ことのねに/[ひき]{ひく}とめらるゝ/[つな]{綱}てなは/[たゆたふ]{たゆたふ}心/君しるらめや",
-        "en": "If the koto's sound [pulls]{ひく} me back like a [towrope]{綱}, would you know how my heart [wavers]{たゆたふ}?"
+        "ja": "ことのねに/[ひき]{ひく}とめらるゝ/[つな]{綱}てなは/[たゆたふ]{たゆたふ}[心]{心}/君しるらめや",
+        "en": "If the koto's sound [pulls]{ひく} me back like a [towrope]{綱}, would you know how my [heart]{心} [wavers]{たゆたふ}?"
       },
       "207": {
-        "ja": "こゝろありて/[ひき]{ひく}ての[つな]{綱}の/[たゆたは]{たゆたふ}ゝ/うちすきましや/すまのうら浪",
-        "en": "If the [towrope]{綱} [pulling]{ひく} your boat truly [wavered]{たゆたふ} out of feeling, could it simply pass beyond the waves of Suma?"
+        "ja": "[こゝろ]{心}ありて/[ひき]{ひく}ての[つな]{綱}の/[たゆたは]{たゆたふ}ゝ/うちすきましや/すまのうら浪",
+        "en": "If the [towrope]{綱} [pulling]{ひく} your boat had a [heart]{心} and [wavered]{たゆたふ}, could it simply pass beyond the waves of Suma?"
       }
     }
   },

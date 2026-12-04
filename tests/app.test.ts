@@ -190,10 +190,10 @@ describe('reveal labels', () => {
 describe('tutorial round', () => {
   it('is the fixed A B C B A round with an edge for both pairs', () => {
     const cards = tutorialCards(db);
-    expect(cards.map(card => card.poem.poem_id)).toEqual([26, 206, 483, 207, 27]);
+    expect(cards.map(card => card.poem.poem_id)).toEqual([26, 644, 483, 645, 27]);
     expect(correctLabels(cards)).toEqual(['A', 'B', 'C', 'B', 'A']);
     expect(cards[0].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['26>27']);
-    expect(cards[1].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['206>207']);
+    expect(cards[1].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['644>645']);
     expect(cards[2].edges).toHaveLength(0);
     const groups = [0, 1, 2].map(g => cards.filter(card => card.groupIndex === g))
       .map(group => ({ bucket: group[0].bucket, poemIds: group.map(card => card.poem.poem_id).sort((a, b) => a - b), edges: group[0].edges }));

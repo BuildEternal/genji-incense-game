@@ -42,10 +42,10 @@ export const DYES = [
   { id: 'matsuba', name: 'Pine', mark: '四' },
   { id: 'fuji', name: 'Wisteria', mark: '五' },
 ] as const;
-// Tutorial: a fixed round with a known answer (A B C B A, the pattern 真木柱). It follows the
-// project's fixture [26, 206, 638, 207, 27] but swaps 638 for 483: 638 says "evening",
-// which echoes the evening-face pair and would break the echo rule.
-const TUTORIAL_IDS = [26, 206, 483, 207, 27];
+// Tutorial: a fixed round with a known answer (A B C B A, the pattern 真木柱). It began as the
+// project's fixture [26, 206, 638, 207, 27]. 483 replaced 638, whose "evening" echoes the
+// evening-face pair, and 644 and 645 replaced 206 and 207, whose shared 心 echoes 26's 心あてに.
+const TUTORIAL_IDS = [26, 644, 483, 645, 27];
 
 const escape = (value: string | number) => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
@@ -211,7 +211,7 @@ export function mountGame(root: HTMLElement, db: Database) {
       return `
       <section class="grouping">
         <h1 tabindex="-1">Which poems <em>belong together?</em></h1>
-        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both speak of a towing rope. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
+        ${tip('Poems 1 and 5 both speak of the evening-face flower; poems 2 and 4 both speak of snow on the pine. Poem 3, the little cat, matches nothing. Give 1 and 5 one color, 2 and 4 another, and 3 a third: the pattern 真木柱, Makibashira.')}
         <p class="lead">Tap a poem's circle to give it a color; tap again for the next color. Poems of one color are one group. Right-click or long-press to step back.</p>
         <div class="answer-board">
           <div class="live-pattern" aria-live="polite">${patternSvg(groups, pattern ? `${pattern.ja} ${pattern.romaji}` : 'Your pattern so far', { wide: true, faint: empty })}<p class="live-name">${pattern ? patternName(pattern) : `<span class="pgloss">${empty.length === 5 ? 'Color all 5 poems.' : `Color ${empty.length} more poem${empty.length === 1 ? '' : 's'}.`}</span>`}</p></div>

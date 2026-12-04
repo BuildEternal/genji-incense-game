@@ -141,9 +141,9 @@ day read every bucket and gloss again by hand. It added 14 edges where one poem
 plainly takes up another's word (47 and 48 share 露, 737 and 738 share 涙), added
 23 shared words that existing edges had missed (140 and 141 are both wet by the 浪
 of the eighty shallows), corrected marks, and revised 33 glosses, two of which
-said the opposite of the Japanese (403 数ならば, 563 秋果てぬ). It left 心 off
-206 → 207 because the practice round shows 26 (心あてに) beside that pair. To
-join two poems later, add the shared words, an edge, and both poems' highlights.
+said the opposite of the Japanese (403 数ならば, 563 秋果てぬ). 心 was added to
+206 → 207 afterwards, and the practice round moved to 644 and 645 so that 26
+(心あてに) never sits beside it. To join two poems later, add the shared words, an edge, and both poems' highlights.
 
 ## English glosses (`genji_glosses.json`)
 
