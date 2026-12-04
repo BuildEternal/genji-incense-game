@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawPoems from '../data/genji_poems.json';
 import { edgeBetween, parseDatabase } from '../src/buckets';
-import { candidateGroups, echoOf, edgesAmong, generateRound, roundViolation, TEMPLATES } from '../src/round';
+import { candidateGroups, echoOf, edgesAmong, generateGameRound, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords, hookTokens, normalizeText } from '../src/normalize';
 
 const db = parseDatabase(rawPoems, rawBuckets);
@@ -100,5 +100,28 @@ describe('round generator', () => {
     expect(found.length).toBeGreaterThan(0);
     const [a, b] = found[0];
     expect(roundViolation(db, [a, b, single[0]], true)).toMatch(/chapter/);
+  });
+
+  it('keeps the buckets of a game\'s rounds apart, unless no group of a needed size is left', () => {
+    for (let i = 0; i < 200; i++) {
+      const rounds = [0, 1, 2, 3, 4].map(r => generateGameRound(db, `game-${i}`, r));
+      expect(rounds[0]).toEqual(generateRound(db, `game-${i}#1`));
+      const used = new Set<string>();
+      for (const cards of rounds) {
+        const big = cards.some(card => cards.filter(other => other.groupIndex === card.groupIndex).length >= 4);
+        for (const card of cards) if (!big) expect(used.has(card.bucket.bucket_id)).toBe(false);
+        for (const card of cards) used.add(card.bucket.bucket_id);
+      }
+    }
+  });
+
+  it('draws a bucket before one of its runs, so CH44-04 is not favored', () => {
+    let cherry = 0;
+    for (let i = 0; i < 2000; i++) {
+      const cards = generateRound(db, `three-${i}`, { template: [3, 1, 1] });
+      if (cards.some(card => card.bucket.bucket_id === 'CH44-04' && card.edges.length)) cherry++;
+    }
+    // CH44-04 holds 20 of the 78 runs of three but is only one of the 29 buckets that have one.
+    expect(cherry / 2000).toBeLessThan(0.1);
   });
 });

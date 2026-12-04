@@ -5,8 +5,8 @@ import rawGlosses from '../data/genji_glosses.json';
 import rawPoems from '../data/genji_poems.json';
 import { parseDatabase, pieces, unmarked } from '../src/buckets';
 import { mountGame } from '../src/app';
-import { candidateGroups, correctLabels, echoOf, generateRound, roundViolation, TEMPLATES } from '../src/round';
-import { englishWords } from '../src/normalize';
+import { candidateGroups, correctLabels, echoOf, generateGameRound, generateRound, roundViolation, TEMPLATES } from '../src/round';
+import { englishWords, stockImages } from '../src/normalize';
 
 const db = parseDatabase(rawPoems, rawBuckets, rawGlosses);
 
@@ -110,6 +110,25 @@ describe('English echo check', () => {
         const words = card.edges.flatMap(edge => echoOf(card.bucket, edge).en);
         for (const other of cards) if (other.groupIndex !== card.groupIndex)
           for (const word of words) expect(englishWords(db.glosses.get(other.poem.poem_id)!.english).has(word)).toBe(false);
+      }
+    }
+  });
+
+  it('keeps apart unrelated poems that share two stock images', () => {
+    const single = (id: number) => ({ bucket: db.bucketOf.get(id)!, poemIds: [id], edges: [] });
+    // 597 and 635 both speak of flowers in spring; neither is linked to the other.
+    expect([...stockImages(db.glosses.get(597)!.english)]).toEqual(expect.arrayContaining(['flowers', 'spring']));
+    expect(roundViolation(db, [single(597), single(635), single(26)])).toMatch(/^stock imagery: 597 and 635/);
+    // One shared image is allowed: 556 and 557 (dew) against 157 (sky).
+    expect(roundViolation(db, [single(556), single(157)])).toBeNull();
+    // Within one group, shared images are the point.
+    const run = candidateGroups(db, 2).find(group => group.poemIds.join() === '597,611')!;
+    expect(roundViolation(db, [run, single(157)])).toBeNull();
+    for (let i = 0; i < 100; i++) for (let r = 0; r < 5; r++) {
+      const cards = generateGameRound(db, `images-${i}`, r);
+      for (const a of cards) for (const b of cards) if (a.groupIndex !== b.groupIndex) {
+        const x = stockImages(db.glosses.get(a.poem.poem_id)!.english), y = stockImages(db.glosses.get(b.poem.poem_id)!.english);
+        expect([...x].filter(image => y.has(image)).length).toBeLessThan(2);
       }
     }
   });

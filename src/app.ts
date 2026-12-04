@@ -1,6 +1,6 @@
 import { pieces, type Bucket, type Database, type Edge, type Piece } from './buckets';
 import { chapterEnglish, PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
-import { correctLabels, edgesAmong, generateRound, scoreRound, type Card } from './round';
+import { correctLabels, edgesAmong, generateGameRound, scoreRound, type Card } from './round';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
 import './style.css';
 
@@ -381,9 +381,6 @@ export function mountGame(root: HTMLElement, db: Database) {
     return `<div class="veil"></div><div class="popup slip" role="dialog" aria-modal="true" aria-label="Poem ${i + 1}" tabindex="-1"><p class="slip-no">${i + 1}</p>${slip(cards[i].poem)}<div class="actions"><button type="button" class="secondary" id="close-popup">Close</button></div></div>`;
   }
 
-  // Each round's generator seed is the game seed plus its number, e.g. "4f7k2q#3".
-  const roundSeed = (index: number) => `${seed}#${index + 1}`;
-
   // Play a short exit animation on the matched elements, then continue. Skipped where motion
   // is reduced or unsupported, so the change is immediate there (and in tests).
   let leaving = false;
@@ -405,7 +402,7 @@ export function mountGame(root: HTMLElement, db: Database) {
   }
 
   function startRound() {
-    cards = tutorial ? tutorialCards(db) : generateRound(db, roundSeed(round));
+    cards = tutorial ? tutorialCards(db) : generateGameRound(db, seed, round);
     colors = Array(5).fill(null);
     position = 0;
     readingHeight = 0;

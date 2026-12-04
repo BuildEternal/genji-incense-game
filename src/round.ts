@@ -1,6 +1,6 @@
 import { pieces, type Bucket, type Database, type Edge, type Poem } from './buckets';
 import { drawPackets } from './genjiko';
-import { contentWords, englishWords, hookTokens, normalizeText } from './normalize';
+import { contentWords, englishWords, hookTokens, normalizeText, stockImages } from './normalize';
 
 // Round generator for the poem database. Round rules (data/genji_buckets_README.md):
 // 1. A group is a run of poems from one bucket in story order, each joined to the next by an edge.
@@ -8,6 +8,9 @@ import { contentWords, englishWords, hookTokens, normalizeText } from './normali
 // 3. Echo check: no poem outside a group may repeat the shared words on the edges among its poems
 //    (in its Japanese text, and in its English gloss when glosses are loaded).
 // 4. No two poems from the same chapter unless they are in one group (option sameChapterRule).
+// 5. Stock imagery: no two poems from different groups may share two or more stock images
+//    (flowers, spring, dew, sleeves...) in their English glosses, when glosses are loaded.
+// Within a game, each round avoids the buckets of the game's earlier rounds (generateGameRound).
 
 export type Template = readonly number[]; // group sizes, e.g. [2, 2, 1]; must sum to 5
 export const TEMPLATES: Record<string, Template> = {
@@ -19,7 +22,11 @@ export const TEMPLATES: Record<string, Template> = {
 
 /** One poem in a round. `edges` are every edge among its group's poems (empty for a singleton). */
 export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; edges: Edge[] };
-export type RoundOptions = { template?: Template; sameChapterRule?: boolean; maxAttempts?: number };
+export type RoundOptions = {
+  template?: Template; sameChapterRule?: boolean; maxAttempts?: number;
+  /** Buckets to leave out, such as those of a game's earlier rounds. Ignored for a group size they would leave empty. */
+  avoidBuckets?: ReadonlySet<string>;
+};
 
 /** A showable group: poems in story order (a run, each joined to the next), and every edge among them. */
 export type Group = { bucket: Bucket; poemIds: number[]; edges: Edge[] };
@@ -109,6 +116,16 @@ function glossWords(db: Database, id: number): Set<string> | undefined {
   return cache.get(id);
 }
 
+const imageCache = new WeakMap<Database, Map<number, Set<string>>>();
+function imagesOf(db: Database, id: number): Set<string> | undefined {
+  const gloss = db.glosses.get(id);
+  if (!gloss) return undefined;
+  let cache = imageCache.get(db);
+  if (!cache) imageCache.set(db, (cache = new Map()));
+  if (!cache.has(id)) cache.set(id, stockImages(gloss.english));
+  return cache.get(id);
+}
+
 /** Returns the first broken rule for a proposed set of groups, or null when the round is fair. */
 export function roundViolation(db: Database, groups: readonly Group[], sameChapterRule = true): string | null {
   const buckets = new Set(groups.map(group => group.bucket.bucket_id));
@@ -130,6 +147,12 @@ export function roundViolation(db: Database, groups: readonly Group[], sameChapt
   if (sameChapterRule) for (const x of all) for (const y of all)
     if (x.id < y.id && x.index !== y.index && db.poems.get(x.id)!.chapter_number === db.poems.get(y.id)!.chapter_number)
       return `same chapter: ${x.id} and ${y.id}`;
+  for (const x of all) for (const y of all) {
+    if (x.id >= y.id || x.index === y.index) continue;
+    const a = imagesOf(db, x.id), b = imagesOf(db, y.id);
+    const shared = a && b ? [...a].filter(image => b.has(image)) : [];
+    if (shared.length >= 2) return `stock imagery: ${x.id} and ${y.id} share ${shared.join(', ')}`;
+  }
   return null;
 }
 
@@ -151,9 +174,16 @@ export function generateRound(db: Database, seed: string, options: RoundOptions 
   }
   if (template.reduce((sum, size) => sum + size, 0) !== 5 || template.some(size => size < 1 || size > 5))
     throw new Error('A template needs group sizes of 1–5 summing to 5');
-  const pools = new Map(template.map(size => [size, poolCache(db, size)]));
+  const avoid = options.avoidBuckets;
+  const pools = new Map(template.map(size => {
+    const pool = poolCache(db, size);
+    const kept = avoid?.size ? pool.filter(runs => !avoid.has(runs[0].bucket.bucket_id)) : pool;
+    return [size, kept.length ? kept : pool];
+  }));
   for (let attempt = 0; attempt < (options.maxAttempts ?? 4000); attempt++) {
-    const groups = template.map(size => pick(pools.get(size)!, random));
+    // Bucket first, then one of its runs, so a bucket with many runs (CH44-04) is not drawn
+    // more often than any other. Lone poems are drawn evenly.
+    const groups = template.map(size => pick(pick(pools.get(size)!, random), random));
     if (roundViolation(db, groups, options.sameChapterRule ?? true)) continue;
     const card = (group: Group, groupIndex: number, id: number): Card => ({
       poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, edges: group.edges,
@@ -166,11 +196,35 @@ export function generateRound(db: Database, seed: string, options: RoundOptions 
   throw new Error('No fair round found for this seed');
 }
 
-const pools = new WeakMap<Database, Map<number, Group[]>>();
-function poolCache(db: Database, size: number): Group[] {
+/**
+ * Round `index` (from 0) of the game with this seed. Round seeds are "<seed>#1" to "<seed>#5", and
+ * each round avoids the buckets of the earlier ones, so a game does not repeat a poem or a scene
+ * (unless no group of a needed size is left, as for a group of five).
+ */
+export function generateGameRound(db: Database, seed: string, index: number): Card[] {
+  const used = new Set<string>();
+  let cards: Card[] = [];
+  for (let i = 0; i <= index; i++) {
+    cards = generateRound(db, `${seed}#${i + 1}`, { avoidBuckets: used });
+    for (const card of cards) used.add(card.bucket.bucket_id);
+  }
+  return cards;
+}
+
+/** Candidate groups of one size, as one list of runs per bucket (each lone poem its own list). */
+const pools = new WeakMap<Database, Map<number, Group[][]>>();
+function poolCache(db: Database, size: number): Group[][] {
   let cache = pools.get(db);
   if (!cache) pools.set(db, (cache = new Map()));
-  if (!cache.has(size)) cache.set(size, candidateGroups(db, size));
+  if (!cache.has(size)) {
+    const groups = candidateGroups(db, size);
+    const byBucket = new Map<string, Group[]>();
+    for (const group of groups) {
+      const key = size === 1 ? `${group.poemIds[0]}` : group.bucket.bucket_id;
+      byBucket.set(key, [...(byBucket.get(key) ?? []), group]);
+    }
+    cache.set(size, [...byBucket.values()]);
+  }
   return cache.get(size)!;
 }
 

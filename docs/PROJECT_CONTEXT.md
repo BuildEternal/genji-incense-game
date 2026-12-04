@@ -303,6 +303,7 @@ Aaron's strongest forward-looking concern is the **algorithm choosing which poem
 - **Sound and fonts:** Freesound recordings (CC0 and CC BY 4.0) and two OFL fonts, credited in `ASSETS.md` and the in-game credits. No AI-generated art.
 - **Database:** all 795 waka, grouped into buckets with hand-placed shared words, edges and highlights (`data/genji_buckets_README.md`).
 - **Provisional notice:** said once, in the credits, rather than on every poem card.
+- **Round picking:** a game never repeats a scene (bucket) across its five rounds; groups are drawn bucket first, so a scene with many links is not favored; and two poems that are not one group never share two stock images (such as flowers and spring) in their English.
 
 ### Still open
 

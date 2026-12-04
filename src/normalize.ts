@@ -63,3 +63,23 @@ export function contentWords(text: string): Set<string> {
   return new Set((text.toLowerCase().replaceAll("'s", '').match(/[a-z]+/g) ?? [])
     .filter(word => word.length > 2 && !STOPWORDS.has(word)).map(englishStem));
 }
+
+// Stock images of the poems, as they appear in the English glosses: word -> image. Two poems
+// that share two of these read as a pair, so the generator keeps such poems in separate rounds
+// unless they really are one group. Very common words (heart, world, life) are left out.
+const STOCK: Record<string, string> = {
+  flower: 'flowers', blossom: 'flowers', bloom: 'flowers', cherry: 'cherry', plum: 'plum',
+  spring: 'spring', autumn: 'autumn', moon: 'moon', moonlight: 'moon', dew: 'dew', dewdrop: 'dew',
+  tear: 'tears', sleeve: 'sleeves', snow: 'snow', pine: 'pine', warbler: 'warbler', mist: 'mist',
+  haze: 'mist', cuckoo: 'cuckoo', wind: 'wind', cloud: 'clouds', wave: 'waves', river: 'river',
+  stream: 'river', sky: 'sky', dream: 'dream', color: 'color', scent: 'scent', fragrance: 'scent',
+  fragrant: 'scent', smoke: 'smoke', goose: 'geese', geese: 'geese', deer: 'deer', frost: 'frost',
+  rain: 'rain', drizzle: 'rain', mountain: 'mountains', peak: 'mountains', shore: 'shore', bay: 'shore',
+  beach: 'shore', fisher: 'fisher', robe: 'robe', dawn: 'dawn', evening: 'evening', dusk: 'evening',
+  village: 'village', moor: 'moor', seaweed: 'seaweed', willow: 'willow', wisteria: 'wisteria',
+};
+
+/** The stock images of an English gloss, e.g. "flowers" and "spring". */
+export function stockImages(text: string): Set<string> {
+  return new Set([...englishWords(text)].map(word => STOCK[word]).filter(Boolean));
+}
