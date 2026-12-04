@@ -24,13 +24,13 @@ const CREDITS = `<h2>Credits</h2>
 <h3>Poems</h3>
 <p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes, from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>.</p>
 <h3>English</h3>
-<p>The English glosses of the poems and of their shared wording were drafted for this project with AI assistance and are not a published translation. No specialist has reviewed them, so they, the groupings and the shared wording that links poems are all provisional.</p>
+<p>The English glosses of the poems and of their shared wording were drafted for this project with AI assistance and are not a published translation. No specialist has reviewed them, so the glosses, the groupings and the links between poems are all provisional.</p>
 <h3>Sounds</h3>
 <ul class="credit-list">
-<li><span class="credit-what">Wood block</span><span><a href="https://freesound.org/s/205999/" target="_blank" rel="noopener noreferrer">Fischtrommel_Muyu.mp3</a> by the_very_Real_Horst, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, trimmed and level-adjusted</span></li>
+<li><span class="credit-what">Wood block</span><span><a href="https://freesound.org/s/205999/" target="_blank" rel="noopener noreferrer">Fischtrommel_<wbr>Muyu.mp3</a> by the_very_Real_Horst, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, trimmed and level-adjusted</span></li>
 <li><span class="credit-what">Paper</span><span><a href="https://freesound.org/s/181774/" target="_blank" rel="noopener noreferrer">rustling paper.wav</a> by keweldog, CC0</span></li>
-<li><span class="credit-what">Singing bowls</span><span><a href="https://freesound.org/s/116315/" target="_blank" rel="noopener noreferrer">Big Singing Bowl</a> by Garuda1982 and <a href="https://freesound.org/s/365416/" target="_blank" rel="noopener noreferrer">Tibetan_Singing_Bowls_Improv.wav</a> by RutgerMuller, CC0</span></li>
-<li><span class="credit-what">Koto</span><span><a href="https://freesound.org/s/365215/" target="_blank" rel="noopener noreferrer">Japan_Koto_My_Amateur_Improv_Session_2.wav</a> by RutgerMuller, CC0</span></li>
+<li><span class="credit-what">Singing bowls</span><span><a href="https://freesound.org/s/116315/" target="_blank" rel="noopener noreferrer">Big Singing Bowl</a> by Garuda1982 and <a href="https://freesound.org/s/365416/" target="_blank" rel="noopener noreferrer">Tibetan_<wbr>Singing_<wbr>Bowls_<wbr>Improv.wav</a> by RutgerMuller, CC0</span></li>
+<li><span class="credit-what">Koto</span><span><a href="https://freesound.org/s/365215/" target="_blank" rel="noopener noreferrer">Japan_<wbr>Koto_<wbr>My_<wbr>Amateur_<wbr>Improv_<wbr>Session_<wbr>2.wav</a> by RutgerMuller, CC0</span></li>
 </ul>
 <p class="fine">All from Freesound.</p>
 <h3>Fonts</h3>
