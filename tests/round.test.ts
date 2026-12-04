@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { edgeBetween, parseDatabase } from '../src/buckets';
-import { candidateGroups, echoOf, generateRound, roundViolation, TEMPLATES } from '../src/round';
+import { candidateGroups, echoOf, edgesAmong, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords, hookTokens, normalizeText } from '../src/normalize';
 
 const db = parseDatabase(poemsJsonl, rawBuckets);
-// A run of poems in story order, joined edge to edge.
-const group = (...ids: number[]) => ({
-  bucket: db.bucketOf.get(ids[0])!, poemIds: ids, edges: ids.slice(1).map((to, i) => edgeBetween(db, ids[i], to)!),
-});
+// A group of poems in story order, with every edge among them.
+const group = (...ids: number[]) => ({ bucket: db.bucketOf.get(ids[0])!, poemIds: ids, edges: edgesAmong(db.bucketOf.get(ids[0])!, ids) });
+// True when the poems, in story order, are joined edge to edge.
+const isRun = (ids: number[]) => ids.slice(1).every((to, i) => edgeBetween(db, ids[i], to));
 
 describe('normalization', () => {
   it('expands iteration marks and maps common kanji without touching stored text', () => {
@@ -41,7 +41,8 @@ describe('round generator', () => {
       }
       for (const card of cards) {
         const run = cards.filter(c => c.groupIndex === card.groupIndex).map(c => c.poem.poem_id).sort((a, b) => a - b);
-        expect(card.edges.map(edge => [edge.from, edge.to])).toEqual(run.slice(1).map((to, i) => [run[i], to]));
+        expect(isRun(run)).toBe(true);
+        expect(card.edges).toEqual(edgesAmong(card.bucket, run));
       }
     }
   });
@@ -65,8 +66,10 @@ describe('round generator', () => {
     expect(runs(3)).toContain('526-530-531');    // mist, then dew: one thread of the conversation
     expect(runs(3)).toContain('528-529-531');    // wet sleeves, then the wet robe
     expect(runs(3)).not.toContain('194-196-197'); // two answers to 194 do not answer each other
-    for (const size of [3, 4, 5]) for (const { poemIds, edges } of candidateGroups(db, size))
-      expect(edges.map(edge => [edge.from, edge.to])).toEqual(poemIds.slice(1).map((to, i) => [poemIds[i], to]));
+    for (const size of [3, 4, 5]) for (const { bucket, poemIds, edges } of candidateGroups(db, size)) {
+      expect(isRun(poemIds)).toBe(true);
+      expect(edges).toEqual(edgesAmong(bucket, poemIds)); // a skipping edge such as 556 → 558 counts too
+    }
   });
 
   it('checks a group\'s shared words in their marked forms as well as their labels', () => {

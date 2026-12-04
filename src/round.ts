@@ -5,7 +5,7 @@ import { contentWords, englishWords, hookTokens, normalizeText } from './normali
 // Round generator for the poem database. Round rules (data/genji_buckets_README.md):
 // 1. A group is a run of poems from one bucket in story order, each joined to the next by an edge.
 // 2. Each group, singletons included, comes from a different bucket.
-// 3. Echo check: no poem outside a group may repeat the shared words on that group's edges
+// 3. Echo check: no poem outside a group may repeat the shared words on the edges among its poems
 //    (in its Japanese text, and in its English gloss when glosses are loaded).
 // 4. No two poems from the same chapter unless they are in one group (option sameChapterRule).
 
@@ -17,11 +17,11 @@ export const TEMPLATES: Record<string, Template> = {
   '3+2': [3, 2],
 };
 
-/** One poem in a round. `edges` join its group's poems in story order, one to the next (empty for a singleton). */
+/** One poem in a round. `edges` are every edge among its group's poems (empty for a singleton). */
 export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; edges: Edge[] };
 export type RoundOptions = { template?: Template; sameChapterRule?: boolean; maxAttempts?: number };
 
-/** A showable group: poems in story order, and the edge joining each to the next. */
+/** A showable group: poems in story order (a run, each joined to the next), and every edge among them. */
 export type Group = { bucket: Bucket; poemIds: number[]; edges: Edge[] };
 
 function seededRandom(seed: string) {
@@ -49,14 +49,18 @@ export function candidateGroups(db: Database, size: number): Group[] {
   if (size === 1) return [...db.poems.keys()].map(id => ({ bucket: db.bucketOf.get(id)!, poemIds: [id], edges: [] }));
   const groups: Group[] = [];
   for (const bucket of db.buckets) {
-    const extend = (poemIds: number[], edges: Edge[]) => {
-      if (poemIds.length === size) { groups.push({ bucket, poemIds, edges }); return; }
-      for (const edge of bucket.edges) if (edge.from === poemIds.at(-1)) extend([...poemIds, edge.to], [...edges, edge]);
+    const extend = (poemIds: number[]) => {
+      if (poemIds.length === size) { groups.push({ bucket, poemIds, edges: edgesAmong(bucket, poemIds) }); return; }
+      for (const edge of bucket.edges) if (edge.from === poemIds.at(-1)) extend([...poemIds, edge.to]);
     };
-    for (const id of bucket.poem_ids) extend([id], []);
+    for (const id of bucket.poem_ids) extend([id]);
   }
   return groups;
 }
+
+/** Every edge of the bucket between two of the given poems. */
+export const edgesAmong = (bucket: Bucket, poemIds: readonly number[]) =>
+  bucket.edges.filter(edge => poemIds.includes(edge.from) && poemIds.includes(edge.to));
 
 /** The poems' marked forms of one shared word, as text: Japanese or English spans. */
 const spansOf = (bucket: Bucket, id: number, side: 'ja' | 'en', word: string) =>

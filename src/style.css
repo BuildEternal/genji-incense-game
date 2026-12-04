@@ -263,8 +263,7 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .hooks { margin: 0; line-height: 1.7; }
 .hook { font-size: 1.2rem; color: var(--gold); }
 .hook-en { font-style: italic; color: var(--text-soft); }
-.hooks .sep, .hooks .then { color: var(--text-soft); }
-.hooks .then { margin: 0 .2rem; }
+.hooks .sep { color: var(--text-soft); }
 /* Hook words inside the revealed poems: a soft gold underlay, like a brush mark, not a highlighter. */
 .revealed mark { color: inherit; background: linear-gradient(transparent 58%, rgba(200, 163, 90, .45) 58%); border-radius: 1px; }
 .revealed .ja mark { background: linear-gradient(90deg, transparent 58%, rgba(200, 163, 90, .45) 58%); }

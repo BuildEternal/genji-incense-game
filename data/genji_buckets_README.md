@@ -34,9 +34,9 @@ For any two poems shown in one round:
 4. Same chapter: never in the same round unless they are in one group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateRound` keeps a `sameChapterRule: false` option.)
 5. Otherwise: free.
 
-Rule 3 applies to every shared word on a shown group's edges, including common
-words such as 月 in a moon-viewing chorus. Words on edges that are not part of
-the shown run do not count.
+Rule 3 applies to every shared word on an edge among a shown group's poems,
+including common words such as 月 in a moon-viewing chorus, and including an
+edge that the run skips over (556 → 558 when 556, 557 and 558 are shown).
 
 `src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds.
@@ -90,8 +90,10 @@ A highlight is `[text]{word}`, where `word` is a label from the bucket's `words`
 - An iteration mark is marked when it stands for the word: `秋の[ゝ]{野}の`.
 - A span that carries two words lists both: `[ぬれきぬ]{ぬる|ぬれ衣}`.
 
-At the reveal, each poem marks only the words on its own edges within the shown
-run, and a poem shown alone marks nothing. `src/buckets.ts` checks all of the
+At the reveal, a group's poems appear in story order (each keeps its number from
+the round), one line lists every word on an edge among them, and each poem marks
+the words it shares with another poem of the group. A poem shown alone marks
+nothing. `src/buckets.ts` checks all of the
 above when the data loads, so a broken highlight stops the game from starting.
 
 ## What counts as shared wording
