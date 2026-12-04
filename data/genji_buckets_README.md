@@ -120,8 +120,10 @@ Agreed with the owner for the 2026-12-04 review, and applied to every bucket:
 - **One basic word is not enough for a new edge.** Two poems are not joined by a
   single common word such as 世, 心, 花, 露 or 秋 alone, even when the reply plays
   on it: a player could not fairly be expected to pair them on it, and every
-  such word makes the echo check reject more rounds. A common word may be added
-  to an edge that other words already justify, when its echo cost is small.
+  such word makes the echo check reject more rounds. When in doubt, leave two
+  poems unjoined: poems in one bucket with no edge between them never share a
+  round. A common word may still be added to an edge that other words already
+  justify; that only makes the echo check stricter, at some cost in variety.
   Older single-word edges reviewed with the owner before this rule are kept.
 - **Labels:** a label with two forms joined by `/` names both spellings of one
   word. The English rendering notes a pun in parentheses, e.g. `pine (also
