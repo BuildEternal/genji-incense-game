@@ -40,7 +40,7 @@ edge that the run skips over (556 → 558 when 556, 557 and 558 are shown).
 
 `src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds.
-With the current data there are 377 pairs, 84 runs of three, 25 of four and 6 of
+With the current data there are 364 pairs, 78 runs of three, 24 of four and 6 of
 five (15 of the fours and all the fives come from the CH44-04 cherry-blossom
 contest).
 
@@ -117,6 +117,12 @@ Agreed with the owner for the 2026-12-04 review, and applied to every bucket:
   (しほ as tide and as brine), and a setting alone (two poems that both mention
   Ise). Generic verbs such as みる or おもふ do not make an edge unless the
   wording is clearly parallel.
+- **One basic word is not enough for a new edge.** Two poems are not joined by a
+  single common word such as 世, 心, 花, 露 or 秋 alone, even when the reply plays
+  on it: a player could not fairly be expected to pair them on it, and every
+  such word makes the echo check reject more rounds. A common word may be added
+  to an edge that other words already justify, when its echo cost is small.
+  Older single-word edges reviewed with the owner before this rule are kept.
 - **Labels:** a label with two forms joined by `/` names both spellings of one
   word. The English rendering notes a pun in parentheses, e.g. `pine (also
   "first")`. One bucket renders a word one way; another bucket may render the
@@ -137,18 +143,19 @@ highlights (version 4.0.0): every bucket was reviewed again under the rules
 above, weak links were dropped (for example 195 with 197, which shared only a
 setting and a same-kana word), and three pairs lost their only edge (CH13-09,
 CH34-12, CH48-04), so those poems now appear only alone. A second pass the same
-day read every bucket and gloss again by hand. It added 14 edges where one poem
-plainly takes up another's word (47 and 48 share 露, 737 and 738 share 涙), added
-23 shared words that existing edges had missed (140 and 141 are both wet by the 浪
+day read every bucket and gloss again by hand. It added 23 shared words that existing edges had missed (140 and 141 are both wet by the 浪
 of the eighty shallows), corrected marks, and revised 33 glosses, two of which
 said the opposite of the Japanese (403 数ならば, 563 秋果てぬ). 心 was added to
 206 → 207 afterwards, and the practice round moved to 644 and 645 so that 26
-(心あてに) never sits beside it. Thirteen borderline cases were reviewed with the
-owner and left out on purpose, because one common word (世, 心, 花, 秋) is too
-subtle a clue and would make the echo check reject more rounds: 148–149,
-316–317, 759–760, 763–765, 592–593, 283–284, 475–477, 433–434 and 126–127 stay
-unjoined, and 336–337 (まつ), 152–153 (かく), 556–558 (上) and 26–27 (花) keep
-their current words. To join two poems later, add the shared words, an edge, and both poems' highlights.
+(心あてに) never sits beside it. That pass also added edges that rested on one
+basic word; under the rule above they were removed again (28–29, 52–53, 358–361,
+441–442, 442–443 花; 47–48 露; 463–464 世; 562–563, 668–670, 670–672 秋;
+644–650, 645–650 雪; 737–738 涙), leaving 178–179 (かなし, 世). Thirteen
+borderline cases were reviewed with the owner: 上 was added to 556 → 558, whose
+草葉の上 answers 萩の上露; 148–149, 316–317, 759–760, 763–765, 592–593, 283–284,
+475–477, 433–434 and 126–127 stay unjoined; and 336–337 (まつ), 152–153 (かく) and
+26–27 (花) keep their current words, because those words would cost the echo
+check too many rounds. To join two poems later, add the shared words, an edge, and both poems' highlights.
 
 ## English glosses (`genji_glosses.json`)
 

@@ -309,22 +309,9 @@
     "kind": "exchange",
     "poem_ids": [28, 29],
     "context": "Genji speaks poetically to a woman at Yūgao's household.",
-    "words": [
-      {"ja": "花", "en": "flower"}
-    ],
-    "edges": [
-      {"from": 28, "to": 29, "words": ["花"]}
-    ],
-    "highlights": {
-      "28": {
-        "ja": "咲[花]{花}に/うつるてふなは/つゝめとも/おらてすきうき/けさのあさかほ",
-        "en": "Though I fear being called one who shifts to every blooming [flower]{花}, I can hardly pass this morning glory by unpicked."
-      },
-      "29": {
-        "ja": "あさきりの/はれまもまたぬ/けしきにて/[花]{花}に心を/とめぬとそみる",
-        "en": "Since you leave before the morning mist even clears, it seems your heart has not settled on the [flower]{花}."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH04-03",
@@ -479,22 +466,9 @@
     "kind": "exchange",
     "poem_ids": [47, 48],
     "context": "Genji addresses the girl's grandmother about his sudden attachment.",
-    "words": [
-      {"ja": "露", "en": "dew"}
-    ],
-    "edges": [
-      {"from": 47, "to": 48, "words": ["露"]}
-    ],
-    "highlights": {
-      "47": {
-        "ja": "はつ草の/わかはのうへを/みつるより/たひねの袖も/[露]{露}そかはかぬ",
-        "en": "Ever since I glimpsed the new grass with its young leaves, my traveler's sleeves have not been dry of [dew]{露}."
-      },
-      "48": {
-        "ja": "枕ゆふ/こよひはかりの/[露]{露}けさを/み山のこけに/くらへさらなむ",
-        "en": "Do not compare the [dew]{露} that wets your pillow for one night with the moss of these deep mountains."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH05-03",
@@ -524,12 +498,10 @@
     "poem_ids": [51, 52, 53],
     "context": "Formal farewell at the northern mountain temple; Sōzu and the ascetic each answer Genji's compliment.",
     "words": [
-      {"ja": "山桜", "en": "mountain cherry"},
-      {"ja": "花", "en": "flower"}
+      {"ja": "山桜", "en": "mountain cherry"}
     ],
     "edges": [
-      {"from": 51, "to": 52, "words": ["山桜"]},
-      {"from": 52, "to": 53, "words": ["花"]}
+      {"from": 51, "to": 52, "words": ["山桜"]}
     ],
     "highlights": {
       "51": {
@@ -537,12 +509,8 @@
         "en": "I will go and tell the courtiers of these [mountain cherries]{山桜}: come see them before the wind does."
       },
       "52": {
-        "ja": "うとむけの/[花]{花}まちえたる/心ちして/み[山さくら]{山桜}に/めこそうつらね",
-        "en": "I feel as though I have found the rare udumbara [flower]{花} in bloom; my eyes do not turn to the [mountain cherries]{山桜} now."
-      },
-      "53": {
-        "ja": "おく山の/松の戸ほそを/まれに明て/またみぬ[花]{花}の/かほをみるかな",
-        "en": "Opening at last my pine door deep in the mountains, I see a face like a [flower]{花} I have never seen."
+        "ja": "うとむけの/花まちえたる/心ちして/み[山さくら]{山桜}に/めこそうつらね",
+        "en": "I feel as though I have found the rare udumbara flower in bloom; my eyes do not turn to the [mountain cherries]{山桜} now."
       }
     }
   },
@@ -3630,18 +3598,16 @@
     "context": "Four ladies-in-waiting exchange poems as their boat moves across the garden pond during the spring festivities.",
     "words": [
       {"ja": "山吹", "en": "kerria"},
-      {"ja": "舟", "en": "boat"},
-      {"ja": "花", "en": "flowers"}
+      {"ja": "舟", "en": "boat"}
     ],
     "edges": [
       {"from": 358, "to": 359, "words": ["山吹"]},
-      {"from": 360, "to": 361, "words": ["舟"]},
-      {"from": 358, "to": 361, "words": ["花"]}
+      {"from": 360, "to": 361, "words": ["舟"]}
     ],
     "highlights": {
       "358": {
-        "ja": "かせふけは/なみの[花]{花}さへ/色みえて/こやなにたてる/[やまふき]{山吹}のさき",
-        "en": "When the wind blows, even the [flowers]{花} of the waves show color: is this the famous Cape of [Kerria]{山吹}?"
+        "ja": "かせふけは/なみの花さへ/色みえて/こやなにたてる/[やまふき]{山吹}のさき",
+        "en": "When the wind blows, even the flowers of the waves show color: is this the famous Cape of [Kerria]{山吹}?"
       },
       "359": {
         "ja": "はるのいけや/ゐてのかはせに/かよふらん/きしの[山ふき]{山吹}/そこもにほへり",
@@ -3652,8 +3618,8 @@
         "en": "In this [boat]{舟}, which needs no search for the turtle-borne mountain of the immortals, let us leave our names as ageless."
       },
       "361": {
-        "ja": "春の日の/うらゝにさして/ゆく[ふね]{舟}は/さほのしつくも/[花]{花}そちりける",
-        "en": "In the soft spring sun, the [boat]{舟} glides on, and even the drops from its pole scatter like [flowers]{花}."
+        "ja": "春の日の/うらゝにさして/ゆく[ふね]{舟}は/さほのしつくも/花そちりける",
+        "en": "In the soft spring sun, the [boat]{舟} glides on, and even the drops from its pole scatter like flowers."
       }
     }
   },
@@ -4491,26 +4457,19 @@
     "poem_ids": [441, 442, 443],
     "context": "At Naidaijin's wisteria banquet he gives Yūgiri a verse signifying consent to the marriage; Yūgiri answers and Kashiwagi follows with a celebratory verse.",
     "words": [
-      {"ja": "藤の花", "en": "wisteria flower"},
-      {"ja": "花", "en": "flower"}
+      {"ja": "藤の花", "en": "wisteria flower"}
     ],
     "edges": [
-      {"from": 441, "to": 443, "words": ["藤の花"]},
-      {"from": 441, "to": 442, "words": ["花"]},
-      {"from": 442, "to": 443, "words": ["花"]}
+      {"from": 441, "to": 443, "words": ["藤の花"]}
     ],
     "highlights": {
       "441": {
-        "ja": "紫に/かことはかけむ/[ふちの]{藤の花}[はな]{藤の花|花}/まつよりすきて/うれたけれとも",
-        "en": "I will lay the blame on purple: the [wisteria]{藤の花} [flower]{藤の花|花} bloomed later than the pine, though it vexed me."
+        "ja": "紫に/かことはかけむ/[ふちの]{藤の花}[はな]{藤の花}/まつよりすきて/うれたけれとも",
+        "en": "I will lay the blame on purple: the [wisteria]{藤の花} [flower]{藤の花} bloomed later than the pine, though it vexed me."
       },
       "443": {
-        "ja": "たをやめの/袖にまかへる/[藤の]{藤の花}[花]{藤の花|花}/みる人からや/色もまさらむ",
-        "en": "The [wisteria]{藤の花} [flower]{藤の花|花} that rivals a maiden's sleeves: may its color grow deeper with the one who sees it."
-      },
-      "442": {
-        "ja": "幾かへり/露けき春を/すくしきて/[はな]{花}のひもとく/をりにあふらん",
-        "en": "After so many springs heavy with dew, have I come at last to the time the [flower]{花} opens?"
+        "ja": "たをやめの/袖にまかへる/[藤の]{藤の花}[花]{藤の花}/みる人からや/色もまさらむ",
+        "en": "The [wisteria]{藤の花} [flower]{藤の花} that rivals a maiden's sleeves: may its color grow deeper with the one who sees it."
       }
     }
   },
@@ -4739,22 +4698,9 @@
     "kind": "exchange",
     "poem_ids": [463, 464],
     "context": "Murasaki no Ue writes a private poem on the fragility of her bond with Genji after he marries the Third Princess; he reads the writing and answers.",
-    "words": [
-      {"ja": "世", "en": "world"}
-    ],
-    "edges": [
-      {"from": 463, "to": 464, "words": ["世"]}
-    ],
-    "highlights": {
-      "463": {
-        "ja": "めにちかく/うつれはかはる/[世]{世}の中を/行すゑとをく/たのみけるかな",
-        "en": "How far I trusted the future, in a [world]{世} that changes before our eyes."
-      },
-      "464": {
-        "ja": "命こそ/たゆともたえめ/さためなき/[よ]{世}のつねならぬ/中の契を",
-        "en": "Life may end, but not the bond between us, unlike the common bonds of an uncertain [world]{世}."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH34-04",
@@ -5696,25 +5642,26 @@
     "words": [
       {"ja": "露", "en": "dew"},
       {"ja": "風", "en": "wind"},
-      {"ja": "世", "en": "world"}
+      {"ja": "世", "en": "world"},
+      {"ja": "上", "en": "upon"}
     ],
     "edges": [
       {"from": 556, "to": 557, "words": ["露"]},
-      {"from": 556, "to": 558, "words": ["風", "露"]},
+      {"from": 556, "to": 558, "words": ["風", "露", "上"]},
       {"from": 557, "to": 558, "words": ["露", "世"]}
     ],
     "highlights": {
       "556": {
-        "ja": "をくとみる/程そはかなき/ともすれは/[風]{風}にみたるゝ/萩の上[露]{露}",
-        "en": "So brief, that I see it settle: the [dew]{露} on the bush clover, scattered by the [wind]{風}."
+        "ja": "をくとみる/程そはかなき/ともすれは/[風]{風}にみたるゝ/萩の[上]{上}[露]{露}",
+        "en": "So brief, that I see it settle: the [dew]{露} [upon]{上} the bush clover, scattered by the [wind]{風}."
       },
       "557": {
         "ja": "やゝもせは/きえをあらそふ/[露]{露}の[よ]{世}に/をくれさきたつ/程へすもかな",
         "en": "In this [world]{世} of [dew]{露}, ever racing to vanish, let us not be long apart, the one before, the one behind."
       },
       "558": {
-        "ja": "秋[風]{風}に/しはしとまらぬ/[露]{露}の[よ]{世}を/たれか草はの/うへとのみみん",
-        "en": "Who would see the [world]{世} of [dew]{露}, which the autumn [wind]{風} lets rest for no moment, as only on the grass leaves?"
+        "ja": "秋[風]{風}に/しはしとまらぬ/[露]{露}の[よ]{世}を/たれか草はの/[うへ]{上}とのみみん",
+        "en": "Who would see the [world]{世} of [dew]{露}, which the autumn [wind]{風} lets rest for no moment, as only [upon]{上} the grass leaves?"
       }
     }
   },
@@ -5756,22 +5703,9 @@
     "kind": "exchange",
     "poem_ids": [562, 563],
     "context": "Akikonomu, the Autumn Consort, consoles Genji over Murasaki no Ue's death with a poem on autumn and withered fields; he replies by asking the departed woman's rising spirit to look back.",
-    "words": [
-      {"ja": "秋", "en": "autumn"}
-    ],
-    "edges": [
-      {"from": 562, "to": 563, "words": ["秋"]}
-    ],
-    "highlights": {
-      "562": {
-        "ja": "かれはつる/のへをうしとや/なき人の/[秋]{秋}に心を/とゝめさりけん",
-        "en": "Did she dislike the withered moor, so that she set no heart on [autumn]{秋}?"
-      },
-      "563": {
-        "ja": "のほりにし/雲井なからも/かへりみよ/我[秋]{秋}はてぬ/つねならぬよに",
-        "en": "Though you have risen into the clouds, look back: my [autumn]{秋} has ended, and I am weary of this inconstant world."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH41-01",
@@ -6573,9 +6507,7 @@
       {"ja": "雪", "en": "snow"}
     ],
     "edges": [
-      {"from": 644, "to": 645, "words": ["松", "雪"]},
-      {"from": 644, "to": 650, "words": ["雪"]},
-      {"from": 645, "to": 650, "words": ["雪"]}
+      {"from": 644, "to": 645, "words": ["松", "雪"]}
     ],
     "highlights": {
       "644": {
@@ -6585,10 +6517,6 @@
       "645": {
         "ja": "おく山の/[松]{松}葉につもる/[雪]{雪}とたに/きえにし人を/思はましかは",
         "en": "If only I could think of the one who vanished as [snow]{雪} piled on the [pine]{松} needles deep in the mountains."
-      },
-      "650": {
-        "ja": "[雪]{雪}ふかき/汀のこせり/たかために/つみかはやさん/おやなしにして",
-        "en": "For whom shall I pick the little parsley by the [snowy]{雪} shore and make much of it, being without a parent?"
       }
     },
     "merged_from": ["CH46-07", "CH46-10"]
@@ -6816,9 +6744,7 @@
       {"from": 668, "to": 669, "words": ["花"]},
       {"from": 668, "to": 672, "words": ["木のもと", "さびし", "秋"]},
       {"from": 669, "to": 670, "words": ["もみぢ"]},
-      {"from": 670, "to": 671, "words": ["山里"]},
-      {"from": 668, "to": 670, "words": ["秋"]},
-      {"from": 670, "to": 672, "words": ["秋"]}
+      {"from": 670, "to": 671, "words": ["山里"]}
     ],
     "highlights": {
       "668": {
@@ -6830,8 +6756,8 @@
         "en": "The cherries teach us that [blossoms]{花} that bloom and glow, and [autumn leaves]{もみぢ} too, are not lasting in this world."
       },
       "670": {
-        "ja": "いつこより/[秋]{秋}は行けむ/[やまさと]{山里}の/[紅葉]{もみぢ}のかけは/すきうきものを",
-        "en": "Where has [autumn]{秋} gone? It is hard to pass by the shade of the [autumn leaves]{もみぢ} in the [mountain village]{山里}."
+        "ja": "いつこより/秋は行けむ/[やまさと]{山里}の/[紅葉]{もみぢ}のかけは/すきうきものを",
+        "en": "Where has autumn gone? It is hard to pass by the shade of the [autumn leaves]{もみぢ} in the [mountain village]{山里}."
       },
       "671": {
         "ja": "みし人も/なき[山さと]{山里}の/岩かきに/心なかくも/はへるくす哉",
@@ -7472,22 +7398,9 @@
     "kind": "exchange",
     "poem_ids": [737, 738],
     "context": "At their separation, Niou says tears darken the path before him; Ukifune counters that her sleeves are too small to dam her tears or stop him leaving.",
-    "words": [
-      {"ja": "涙", "en": "tears"}
-    ],
-    "edges": [
-      {"from": 737, "to": 738, "words": ["涙"]}
-    ],
-    "highlights": {
-      "737": {
-        "ja": "よにしらす/まとふへきかな/さきにたつ/[なみた]{涙}もみちを/かきくらしつゝ",
-        "en": "I must wander lost as never before, with [tears]{涙} running ahead and darkening the road."
-      },
-      "738": {
-        "ja": "[なみた]{涙}をも/ほとなきそてに/せきかねて/いかにわかれを/とゝむへき身そ",
-        "en": "How can I, unable to stop my [tears]{涙} with my narrow sleeves, hold back our parting?"
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH51-04",

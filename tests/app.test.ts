@@ -222,13 +222,13 @@ describe('shared wording line', () => {
   const edges = bucket.edges.filter(edge => [556, 557, 558].includes(edge.from) && [556, 557, 558].includes(edge.to));
 
   it('lists every word shared among the shown poems once, the skipping edge included', () => {
-    expect(sharedWords(bucket, edges).map(word => word.ja)).toEqual(['露', '風', '世']);
+    expect(sharedWords(bucket, edges).map(word => word.ja)).toEqual(['露', '風', '世', '上']);
   });
 
   it('marks in each poem the words it shares with any other shown poem', () => {
-    expect([...shownWords(edges, 556)].sort()).toEqual(['風', '露'].sort());
+    expect([...shownWords(edges, 556)].sort()).toEqual(['上', '風', '露'].sort());
     expect([...shownWords(edges, 557)].sort()).toEqual(['世', '露'].sort());
-    expect([...shownWords(edges, 558)].sort()).toEqual(['世', '風', '露'].sort());
+    expect([...shownWords(edges, 558)].sort()).toEqual(['上', '世', '風', '露'].sort());
   });
 });
 
