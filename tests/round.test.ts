@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { areLinked, parseDatabase } from '../src/buckets';
-import { candidateGroups, generateRound, roundViolation, TEMPLATES } from '../src/round';
+import { edgeBetween, parseDatabase } from '../src/buckets';
+import { candidateGroups, echoOf, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords, hookTokens, normalizeText } from '../src/normalize';
 
 const db = parseDatabase(poemsJsonl, rawBuckets);
-const group = (...ids: number[]) => {
-  const bucket = db.bucketOf.get(ids[0])!;
-  return { bucket, poemIds: ids, links: bucket.links.filter(l => l.poems.every(id => ids.includes(id))) };
-};
+// A run of poems in story order, joined edge to edge.
+const group = (...ids: number[]) => ({
+  bucket: db.bucketOf.get(ids[0])!, poemIds: ids, edges: ids.slice(1).map((to, i) => edgeBetween(db, ids[i], to)!),
+});
 
 describe('normalization', () => {
   it('expands iteration marks and maps common kanji without touching stored text', () => {
@@ -39,9 +39,9 @@ describe('round generator', () => {
           expect(a.poem.chapter_number).not.toBe(b.poem.chapter_number);
         }
       }
-      for (const card of cards.filter(c => cards.filter(d => d.groupIndex === c.groupIndex).length === 2)) {
-        const partner = cards.find(d => d !== card && d.groupIndex === card.groupIndex)!;
-        expect(areLinked(db, card.poem.poem_id, partner.poem.poem_id)).toBe(true);
+      for (const card of cards) {
+        const run = cards.filter(c => c.groupIndex === card.groupIndex).map(c => c.poem.poem_id).sort((a, b) => a - b);
+        expect(card.edges.map(edge => [edge.from, edge.to])).toEqual(run.slice(1).map((to, i) => [run[i], to]));
       }
     }
   });
@@ -52,20 +52,37 @@ describe('round generator', () => {
     expect(new Set(Array.from({ length: 20 }, (_, i) => ids(String(i)).join())).size).toBeGreaterThan(15);
   });
 
-  it('never offers an unlinked pair as a group', () => {
+  it('never offers a pair without an edge as a group', () => {
     const pairs = candidateGroups(db, 2).map(g => g.poemIds.join('-'));
     expect(pairs).toContain('597-612');
     expect(pairs).not.toContain('598-611');
     expect(pairs).not.toContain('567-568');
+    expect(pairs).toHaveLength(db.buckets.reduce((sum, bucket) => sum + bucket.edges.length, 0));
+  });
+
+  it('groups three or more poems only as a run in story order, joined edge to edge', () => {
+    const runs = (size: number) => candidateGroups(db, size).map(g => g.poemIds.join('-'));
+    expect(runs(3)).toContain('526-530-531');    // mist, then dew: one thread of the conversation
+    expect(runs(3)).toContain('528-529-531');    // wet sleeves, then the wet robe
+    expect(runs(3)).not.toContain('194-196-197'); // two answers to 194 do not answer each other
+    for (const size of [3, 4, 5]) for (const { poemIds, edges } of candidateGroups(db, size))
+      expect(edges.map(edge => [edge.from, edge.to])).toEqual(poemIds.slice(1).map((to, i) => [poemIds[i], to]));
+  });
+
+  it('checks a group\'s shared words in their marked forms as well as their labels', () => {
+    // 契 is one kanji, too short to search for; the poems' own ちきり is not.
+    const bucket = db.bucketOf.get(292)!;
+    expect(echoOf(bucket, edgeBetween(db, 292, 293)!).ja).toContain('ちきり');
+    expect(echoOf(bucket, edgeBetween(db, 292, 293)!).ja).not.toContain('契');
   });
 
   it('rejects the known traps', () => {
     // Same bucket shown as two groups (plum suitor bucket).
     expect(roundViolation(db, [group(597, 598), group(611, 612)])).toMatch(/bucket/);
-    // Suma letters to different women share あま/しほ: same chapter, and an echo of the hook.
+    // Suma letters to different women share あま: same chapter, and an echo of a shared word.
     expect(roundViolation(db, [group(189, 191), group(190, 192)])).not.toBeNull();
     expect(roundViolation(db, [group(189, 191), group(190, 192)], false)).toMatch(/echo/);
-    // A common-word hook still blocks other poems that repeat it: 竹河 appears only in its bucket.
+    // A rare shared word blocks only poems that repeat it: 竹河 appears only in its bucket.
     expect(roundViolation(db, [group(599, 600), group(26, 27), group(206)])).toBeNull();
   });
 

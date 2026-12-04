@@ -62,21 +62,19 @@ and the full player flow in a simulated DOM.
 ├── README.md
 ├── data/
 │   ├── genji_poems_v2.jsonl          # All 795 waka (text, speaker, sources)
-│   ├── genji_buckets.json            # 428 buckets with links and hooks
-│   ├── genji_buckets_README.md       # How buckets, links, hooks and glosses work
+│   ├── genji_buckets.json            # 428 buckets: shared words, edges, highlights
+│   ├── genji_buckets_README.md       # How buckets, shared words, edges and glosses work
 │   └── genji_glosses.json            # Provisional English gloss per poem
 ├── docs/PROJECT_CONTEXT.md           # Design rationale, trials, decisions
 ├── scripts/
 │   ├── make-demo.mjs                 # Package the single-file offline demo
-│   ├── derive_hook_en.py             # Fill English hook words for each link
-│   ├── english_stopwords.txt         # Stopwords for derive_hook_en.py
 │   └── subset_fonts.py               # Rebuild the bundled font subsets
 ├── src/
 │   ├── main.ts                       # Validate the data and start the game
 │   ├── app.ts                        # The game: title, reading, coloring, reveal
 │   ├── round.ts                      # Round generator and round rules
 │   ├── genjiko.ts                    # The 52 patterns, draw odds, diagram SVG
-│   ├── buckets.ts                    # Bucket, link and gloss schemas and checks
+│   ├── buckets.ts                    # Bucket, shared-word and gloss schemas and checks
 │   ├── normalize.ts                  # Kana and English normalization for the echo check
 │   ├── sound.ts                      # Sound playback and the on/off setting
 │   ├── style.css                     # Game styles and fonts

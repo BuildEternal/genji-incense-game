@@ -1,12 +1,12 @@
-import type { Bucket, Link, Database, Poem } from './buckets';
+import { pieces, type Bucket, type Database, type Edge, type Poem } from './buckets';
 import { drawPackets } from './genjiko';
-import { englishWords, hookTokens, normalizeText } from './normalize';
+import { contentWords, englishWords, hookTokens, normalizeText } from './normalize';
 
 // Round generator for the poem database. Round rules (data/genji_buckets_README.md):
-// 1. Poems are grouped only through listed links (a 3-poem group must be connected by links).
+// 1. A group is a run of poems from one bucket in story order, each joined to the next by an edge.
 // 2. Each group, singletons included, comes from a different bucket.
-// 3. Echo check: no poem outside a group may contain one of that group's hook words
-//    (Japanese hook in the Japanese text; hook_en words in the English gloss, when glosses are loaded).
+// 3. Echo check: no poem outside a group may repeat the shared words on that group's edges
+//    (in its Japanese text, and in its English gloss when glosses are loaded).
 // 4. No two poems from the same chapter unless they are in one group (option sameChapterRule).
 
 export type Template = readonly number[]; // group sizes, e.g. [2, 2, 1]; must sum to 5
@@ -17,11 +17,12 @@ export const TEMPLATES: Record<string, Template> = {
   '3+2': [3, 2],
 };
 
-/** One poem in a round. `links` are the links among the poems of its group that are shown (empty for a singleton). */
-export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; links: Link[] };
+/** One poem in a round. `edges` join its group's poems in story order, one to the next (empty for a singleton). */
+export type Card = { poem: Poem; bucket: Bucket; groupIndex: number; edges: Edge[] };
 export type RoundOptions = { template?: Template; sameChapterRule?: boolean; maxAttempts?: number };
 
-type Group = { bucket: Bucket; poemIds: number[]; links: Link[] };
+/** A showable group: poems in story order, and the edge joining each to the next. */
+export type Group = { bucket: Bucket; poemIds: number[]; edges: Edge[] };
 
 function seededRandom(seed: string) {
   let state = 2166136261;
@@ -43,31 +44,47 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
   return result;
 }
 
-/** Every showable group of a given size: one poem, or 2–5 poems of one bucket connected by its links. */
+/** Every showable group of a given size: one poem, or a run of 2–5 poems of one bucket joined edge to edge. */
 export function candidateGroups(db: Database, size: number): Group[] {
-  if (size === 1) return [...db.poems.keys()].map(id => ({ bucket: db.bucketOf.get(id)!, poemIds: [id], links: [] }));
+  if (size === 1) return [...db.poems.keys()].map(id => ({ bucket: db.bucketOf.get(id)!, poemIds: [id], edges: [] }));
   const groups: Group[] = [];
-  const choose = (ids: number[], k: number, start = 0, picked: number[] = []): number[][] =>
-    picked.length === k ? [picked] : ids.slice(start).flatMap((id, i) => choose(ids, k, start + i + 1, [...picked, id]));
   for (const bucket of db.buckets) {
-    if (bucket.poem_ids.length < size) continue;
-    for (const members of choose(bucket.poem_ids, size)) {
-      const links = bucket.links.filter(link => link.poems.every(id => members.includes(id)));
-      if (connected(members, links)) groups.push({ bucket, poemIds: members, links });
-    }
+    const extend = (poemIds: number[], edges: Edge[]) => {
+      if (poemIds.length === size) { groups.push({ bucket, poemIds, edges }); return; }
+      for (const edge of bucket.edges) if (edge.from === poemIds.at(-1)) extend([...poemIds, edge.to], [...edges, edge]);
+    };
+    for (const id of bucket.poem_ids) extend([id], []);
   }
   return groups;
 }
 
-// Every member reachable from the first through links (for three poems: at least two of three pairs linked).
-function connected(members: number[], links: Link[]): boolean {
-  const seen = new Set([members[0]]);
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const { poems: [a, b] } of links)
-      if (seen.has(a) !== seen.has(b)) { seen.add(a); seen.add(b); grew = true; }
+/** The poems' marked forms of one shared word, as text: Japanese or English spans. */
+const spansOf = (bucket: Bucket, id: number, side: 'ja' | 'en', word: string) =>
+  pieces(bucket.highlights[id][side]).filter(piece => piece.words.includes(word)).map(piece => piece.text);
+
+type Echo = { ja: string[]; en: string[] };
+const echoCache = new WeakMap<Edge, Echo>();
+/**
+ * What an edge's shared words look like elsewhere. Japanese: each word's label (tokens of 2+
+ * characters) and the forms both poems mark (3+ characters), as normalized kana. English: the
+ * content words both poems' marked renderings share, or all of them when the two share none.
+ */
+export function echoOf(bucket: Bucket, edge: Edge): Echo {
+  let echo = echoCache.get(edge);
+  if (echo) return echo;
+  const ja = new Set<string>(), en = new Set<string>();
+  for (const word of edge.words) {
+    for (const token of hookTokens(word)) ja.add(token);
+    for (const id of [edge.from, edge.to]) for (const span of spansOf(bucket, id, 'ja', word)) {
+      const token = normalizeText(span);
+      if (token.length >= 3) ja.add(token);
+    }
+    const [a, b] = [edge.from, edge.to].map(id => new Set(spansOf(bucket, id, 'en', word).flatMap(span => [...contentWords(span)])));
+    const shared = [...a].filter(w => b.has(w));
+    for (const w of shared.length ? shared : [...a, ...b]) en.add(w);
   }
-  return seen.size === members.length;
+  echoCache.set(edge, (echo = { ja: [...ja], en: [...en] }));
+  return echo;
 }
 
 const textCache = new WeakMap<Database, Map<number, string>>();
@@ -95,17 +112,15 @@ export function roundViolation(db: Database, groups: readonly Group[], sameChapt
   const all = groups.flatMap((group, index) => group.poemIds.map(id => ({ id, index })));
   if (new Set(all.map(entry => entry.id)).size !== all.length) return 'repeated poem';
   for (const [index, group] of groups.entries()) {
-    const tokens = group.links.flatMap(link => hookTokens(link.hook));
+    const echoes = group.edges.map(edge => echoOf(group.bucket, edge));
+    const tokens = [...new Set(echoes.flatMap(echo => echo.ja))];
+    const english = [...new Set(echoes.flatMap(echo => echo.en))];
     for (const other of all) {
       if (other.index === index) continue;
       const token = tokens.find(t => normalizedText(db, other.id).includes(t));
-      if (token) return `echo: poem ${other.id} repeats hook ${token}`;
-    }
-    const english = [...new Set(group.links.flatMap(link => link.hook_en ?? []).flatMap(word => [...englishWords(word)]))];
-    for (const other of all) {
-      if (other.index === index) continue;
+      if (token) return `echo: poem ${other.id} repeats shared word ${token}`;
       const word = english.find(w => glossWords(db, other.id)?.has(w));
-      if (word) return `echo: poem ${other.id} repeats English hook "${word}"`;
+      if (word) return `echo: poem ${other.id} repeats shared English word "${word}"`;
     }
   }
   if (sameChapterRule) for (const x of all) for (const y of all)
@@ -137,7 +152,7 @@ export function generateRound(db: Database, seed: string, options: RoundOptions 
     const groups = template.map(size => pick(pools.get(size)!, random));
     if (roundViolation(db, groups, options.sameChapterRule ?? true)) continue;
     const card = (group: Group, groupIndex: number, id: number): Card => ({
-      poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, links: group.links,
+      poem: db.poems.get(id)!, bucket: group.bucket, groupIndex, edges: group.edges,
     });
     if (!positions) return shuffled(groups.flatMap((group, i) => group.poemIds.map(id => card(group, i, id))), random);
     const queues = groups.map(group => shuffled(group.poemIds, random));

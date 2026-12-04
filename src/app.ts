@@ -1,4 +1,4 @@
-import type { Database } from './buckets';
+import { pieces, type Bucket, type Database, type Edge } from './buckets';
 import { chapterEnglish, PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
 import { correctLabels, generateRound, scoreRound, type Card } from './round';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
@@ -60,19 +60,21 @@ const keep = (pieces: readonly string[], separator = ' ·') =>
   pieces.map((piece, i) => `<span class="keep">${piece}${i < pieces.length - 1 ? separator : ''}</span>`).join(separator.startsWith(' ') ? ' ' : '');
 /** Plain text with " · " between its parts (or "・" in Japanese), kept whole part by part. */
 const keepText = (text: string, separator = ' · ') => keep(text.split(separator).map(escape), separator.trimEnd());
-/** The hand-chosen hook words of one poem in a group, from every shown link that includes it. */
-export const marksFor = (links: Card['links'], poemId: number) => ({
-  ja: links.flatMap(link => link.marks?.[poemId]?.ja ?? []),
-  en: links.flatMap(link => link.marks?.[poemId]?.en ?? []),
-});
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** Escaped text with every occurrence of the given words wrapped in <mark>; English matches whole words only. */
-function withMarks(text: string, words: readonly string[], wholeWords: boolean): string {
-  if (!words.length) return escape(text);
-  const alternatives = [...new Set(words)].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
-  const pattern = wholeWords ? `((?<![A-Za-z])(?:${alternatives})(?![A-Za-z]))` : `(${alternatives})`;
-  return text.split(new RegExp(pattern)).map((part, i) => (i % 2 ? `<mark>${escape(part)}</mark>` : escape(part))).join('');
+/**
+ * A group's shared words for the reveal's single line, step by step along its run: the first edge's
+ * words, then each later edge's words not yet listed (an empty step adds nothing). A pair is one step.
+ */
+export function wordSteps(bucket: Bucket, edges: readonly Edge[]): Bucket['words'][] {
+  const named = new Set<string>();
+  return edges.map(edge => edge.words.filter(word => !named.has(word) && named.add(word))
+    .map(word => bucket.words.find(w => w.ja === word)!)).filter(step => step.length);
 }
+/** The shared words to mark in one poem of a group: those on its own edges within the run. */
+export const shownWords = (edges: readonly Edge[], poemId: number) =>
+  new Set(edges.filter(edge => edge.from === poemId || edge.to === poemId).flatMap(edge => edge.words));
+/** Escaped highlight markup, with a <mark> on each span that carries one of the shown words. */
+const withMarks = (marked: string, shown: ReadonlySet<string>) => pieces(marked).map(({ text, words }) =>
+  words.some(word => shown.has(word)) ? `<mark>${escape(text)}</mark>` : escape(text)).join('');
 const RIGHT_TO_LEFT = [4, 3, 2, 1, 0]; // display order: poem 1 on the right
 
 /**
@@ -98,8 +100,9 @@ export function tutorialCards(db: Database): Card[] {
     const bucket = db.bucketOf.get(id)!;
     const shown = TUTORIAL_IDS.filter(other => db.bucketOf.get(other) === bucket);
     if (!groupOf.has(bucket.poem_ids[0])) groupOf.set(bucket.poem_ids[0], groupOf.size);
-    const links = bucket.links.filter(link => link.poems.every(p => shown.includes(p)));
-    return { poem: db.poems.get(id)!, bucket, groupIndex: groupOf.get(bucket.poem_ids[0])!, links };
+    const run = [...shown].sort((a, b) => bucket.poem_ids.indexOf(a) - bucket.poem_ids.indexOf(b));
+    const edges = run.slice(1).map((to, i) => bucket.edges.find(edge => edge.from === run[i] && edge.to === to)!);
+    return { poem: db.poems.get(id)!, bucket, groupIndex: groupOf.get(bucket.poem_ids[0])!, edges };
   });
 }
 
@@ -139,23 +142,26 @@ export function mountGame(root: HTMLElement, db: Database) {
   const roundLabel = () => tutorial ? 'Practice' : phase === 'summary' ? 'Evening complete' : `Round ${round + 1} of ${ROUNDS_PER_GAME}`;
   const tip = (text: string) => tutorial ? `<aside class="tip"><span class="tip-mark">Practice</span> ${text}</aside>` : '';
 
-  // Japanese in its five verse units. At the reveal, the hook words are marked in both languages.
-  const japanese = (text: string, words: readonly string[] = []) =>
-    `<p class="ja" lang="ja">${text.split('/').map(unit => `<span>${withMarks(unit, words, false)}</span>`).join('')}</p>`;
-  const slip = (poem: Card['poem'], extra = '', marks: ReturnType<typeof marksFor> = { ja: [], en: [] }) => {
+  // Japanese in its five verse units (highlight spans never cross a unit).
+  const japanese = (marked: string, shown: ReadonlySet<string>) =>
+    `<p class="ja" lang="ja">${marked.split('/').map(unit => `<span>${withMarks(unit, shown)}</span>`).join('')}</p>`;
+  // A poem's English gloss and Japanese. At the reveal, `card` marks its shared words in both languages.
+  const slip = (poem: Card['poem'], extra = '', card?: Card) => {
     const gloss = db.glosses.get(poem.poem_id);
-    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${withMarks(gloss.english, marks.en, true)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese, marks.ja)}</div>${extra}`;
+    const shown = card ? shownWords(card.edges, poem.poem_id) : new Set<string>();
+    const marked = shown.size ? card!.bucket.highlights[poem.poem_id] : { ja: poem.japanese, en: gloss?.english ?? '' };
+    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${withMarks(marked.en, shown)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(marked.ja, shown)}</div>${extra}`;
   };
   const noteFor = (poem: Card['poem']) => {
     const note = db.glosses.get(poem.poem_id)?.note;
     return note ? `<p class="gloss-note"><strong>Note:</strong> ${escape(note)}</p>` : '';
   };
-  // The hooks of a group's shown links, each in Japanese with its provisional English beside it.
-  const sharedWording = (links: Card['links']) => {
-    const hooks = new Map(links.map(link => [link.hook, link.hook_gloss]));
-    return `<div class="hook-line"><p class="hook-label">Shared wording</p><ul class="hooks">${[...hooks].map(([ja, en]) =>
-      `<li><span class="hook" lang="ja">${keepText(ja, '・')}</span>${en ? `<span class="hook-en">${keepText(en)}</span>` : ''}</li>`).join('')}</ul></div>`;
-  };
+  // A group's shared words on one line, each in Japanese with its provisional English beside it;
+  // an arrow marks where a longer run takes up new words.
+  const sharedWording = (bucket: Bucket, edges: readonly Edge[]) =>
+    `<div class="hook-line"><p class="hook-label">Shared wording</p><p class="hooks">${wordSteps(bucket, edges).map((step, i) =>
+      `${i ? '<span class="then" aria-label="then">→</span> ' : ''}${step.map((word, j) =>
+        `<span class="keep word"><span class="hook" lang="ja">${escape(word.ja)}</span> <span class="hook-en">${escape(word.en)}</span>${j < step.length - 1 ? '<span class="sep"> ·</span>' : ''}</span>`).join(' ')}`).join(' ')}</p></div>`;
   const patternName = (p: GenjiPattern) => `<span class="pname"><span class="keep" lang="ja">${p.ja}</span> <span class="romaji keep">${escape(p.romaji)}</span></span><span class="pgloss">${keepText(`${p.english} · Chapter ${p.chapter}`)}</span>`;
 
   function render(focus = true) {
@@ -257,14 +263,14 @@ export function mountGame(root: HTMLElement, db: Database) {
         <div class="pairs"><p>${escape(groupFeedback(poemsInRightGroup(result.correct, result.submitted)))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a <span lang="ja">玉</span> needs the exact pattern.</p>'}</div>
         <div class="groups">${groupIndexes.map(groupIndex => {
           const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
-          const { bucket, links } = selected[0].card;
+          const { bucket, edges } = selected[0].card;
           const first = selected[0].card.poem;
           return `<article class="group-card">
             <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1))}</p>
             <h2><span class="keep" lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">${keepText(`${chapterEnglish(first.chapter_number)} · Chapter ${first.chapter_number}`)}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
-            ${links.length ? sharedWording(links) : '<p class="fine">No other poem in this round belongs with this one.</p>'}
-            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`, marksFor(links, card.poem.poem_id))}</div>`).join('')}</div>
+            ${edges.length ? sharedWording(bucket, edges) : '<p class="fine">No other poem in this round belongs with this one.</p>'}
+            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`, card)}</div>`).join('')}</div>
           </article>`;
         }).join('')}</div>
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {

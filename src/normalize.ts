@@ -33,7 +33,7 @@ export function hookTokens(hook: string): string[] {
     .filter(token => token.length >= 2);
 }
 
-// English side of the echo check. Must match scripts/derive_hook_en.py.
+// English side of the echo check.
 const englishStem = (word: string) => {
   if (word.endsWith('ies') && word.length > 4) return word.slice(0, -3) + 'y';
   if (word.endsWith('es') && /(sh|ch|ss|x)$/.test(word.slice(0, -2))) return word.slice(0, -2);
@@ -44,4 +44,22 @@ const englishStem = (word: string) => {
 /** Lowercased, plural-stripped words of an English gloss. */
 export function englishWords(text: string): Set<string> {
   return new Set((text.toLowerCase().replaceAll("'s", '').match(/[a-z]+/g) ?? []).map(englishStem));
+}
+
+// Words too common to count as an echo of shared wording.
+const STOPWORDS = new Set(`
+the a an of to in on and is my your i you me it its that this for with as by be are was were not no
+so do does did at from all what how will who would even if or but there their one ones has have had
+than when only like can could still more his her he she him they them we us our out up down into
+over too very just then now yet though why where which whose own other such let may must should
+shall am been being nor ever never again also any each every much many most some same these those
+through about after before while until without within upon off once see seen saw know knew known
+think thought say said tell told seem seems seemed make made come came go goes went gone take took
+give gave keep kept look looks find found feel felt way thing things time
+`.trim().split(/\s+/));
+
+/** The words of an English phrase that can echo shared wording: no stopwords, nothing under 3 letters. */
+export function contentWords(text: string): Set<string> {
+  return new Set((text.toLowerCase().replaceAll("'s", '').match(/[a-z]+/g) ?? [])
+    .filter(word => word.length > 2 && !STOPWORDS.has(word)).map(englishStem));
 }

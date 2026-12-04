@@ -2,7 +2,10 @@ import { z } from 'zod';
 
 // Schema for the poem database (data/genji_buckets.json + data/genji_poems_v2.jsonl).
 // A bucket = poems that must never be shown as different groups in one round.
-// A link = a pair that may be shown together as a group; its hook is the shared wording.
+// Its words = the wording its poems share, each with a Japanese label and one English rendering.
+// An edge = an earlier poem whose wording a later poem takes up, naming the words they share.
+// A group = a run of poems in story order, each joined to the next by an edge.
+// Highlights = each linked poem's Japanese and English with every shared word marked in place.
 
 const text = z.string().trim().min(1);
 const poemId = z.number().int().min(1);
@@ -20,27 +23,19 @@ const poemSchema = z.object({
   original_page_url: z.url(),
 }).loose();
 
-const linkSchema = z.object({
-  poems: z.tuple([poemId, poemId]).refine(([a, b]) => a !== b, 'A link needs two different poems'),
-  hook: text,
-  /** Provisional English rendering of the hook, shown beside it in the reveal. */
-  hook_gloss: text.optional(),
-  /** English words both linked glosses share; the echo check keeps them out of unrelated poems. */
-  hook_en: z.array(text).optional(),
-  /**
-   * The hook's words in each linked poem, chosen by hand, marked at the reveal: `ja` as written
-   * in the Japanese (every occurrence is marked), `en` as whole words or phrases of its gloss.
-   */
-  marks: z.record(z.string(), z.object({ ja: z.array(text).min(1), en: z.array(text) })).optional(),
-}).refine(link => !link.marks || Object.keys(link.marks).sort().join() === link.poems.map(String).sort().join(),
-  'Marks must be given for exactly the two linked poems');
+const wordSchema = z.object({ ja: text, en: text }).strict();
+const edgeSchema = z.object({ from: poemId, to: poemId, words: z.array(text).min(1) }).strict();
+/** A poem's text with its shared words marked: `[text]{word}`, or `[text]{word|word}` for a span that carries two. */
+const highlightSchema = z.object({ ja: text, en: text }).strict();
 
 const bucketSchema = z.object({
   bucket_id: text,
   kind: z.enum(['single', 'exchange', 'chorus', 'solo']),
   poem_ids: z.array(poemId).min(1),
   context: text,
-  links: z.array(linkSchema),
+  words: z.array(wordSchema),
+  edges: z.array(edgeSchema),
+  highlights: z.record(z.string(), highlightSchema),
   split_from: text.optional(),
   merged_from: z.array(text).optional(),
 });
@@ -53,7 +48,8 @@ const bucketFileSchema = z.object({
 }).loose();
 
 export type Poem = z.infer<typeof poemSchema>;
-export type Link = z.infer<typeof linkSchema>;
+export type Word = z.infer<typeof wordSchema>;
+export type Edge = z.infer<typeof edgeSchema>;
 export type Bucket = z.infer<typeof bucketSchema>;
 export type Gloss = { english: string; note?: string };
 export type Database = {
@@ -69,7 +65,23 @@ const glossFileSchema = z.object({
   glosses: z.array(z.object({ poem_id: poemId, english: text, note: text.optional() })),
 }).loose();
 
-const pairKey = ([a, b]: readonly [number, number]) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+/** A piece of a highlighted text: plain text (no words), or a span marking the shared words it carries. */
+export type Piece = { text: string; words: string[] };
+const SPAN = /\[([^[\]{}]+)\]\{([^[\]{}]+)\}/g;
+/** Splits highlight markup into plain and marked pieces. */
+export function pieces(marked: string): Piece[] {
+  const result: Piece[] = [];
+  let at = 0;
+  for (const match of marked.matchAll(SPAN)) {
+    if (match.index > at) result.push({ text: marked.slice(at, match.index), words: [] });
+    result.push({ text: match[1], words: match[2].split('|') });
+    at = match.index + match[0].length;
+  }
+  if (at < marked.length) result.push({ text: marked.slice(at), words: [] });
+  return result;
+}
+/** The text without its markup. */
+export const unmarked = (marked: string) => pieces(marked).map(piece => piece.text).join('');
 
 export function parseDatabase(poemsJsonl: string, bucketsJson: unknown, glossesJson?: unknown): Database {
   const poemList = poemsJsonl.split('\n').filter(line => line.trim()).map(line => poemSchema.parse(JSON.parse(line)));
@@ -89,15 +101,6 @@ export function parseDatabase(poemsJsonl: string, bucketsJson: unknown, glossesJ
       if (bucketOf.has(id)) throw new Error(`Poem ${id} is in ${bucketOf.get(id)!.bucket_id} and ${bucket.bucket_id}`);
       bucketOf.set(id, bucket);
     }
-    const members = new Set(bucket.poem_ids);
-    const seen = new Set<string>();
-    for (const link of bucket.links) {
-      for (const id of link.poems)
-        if (!members.has(id)) throw new Error(`${bucket.bucket_id}: link poem ${id} is not in the bucket`);
-      const key = pairKey(link.poems);
-      if (seen.has(key)) throw new Error(`${bucket.bucket_id}: pair ${key} listed twice`);
-      seen.add(key);
-    }
     if (bucket.kind === 'single' && bucket.poem_ids.length !== 1)
       throw new Error(`${bucket.bucket_id}: kind "single" needs exactly one poem`);
   }
@@ -111,13 +114,59 @@ export function parseDatabase(poemsJsonl: string, bucketsJson: unknown, glossesJ
       glosses.set(poem_id, note ? { english, note } : { english });
     }
   }
+  for (const bucket of buckets) checkSharedWords(bucket, poems, glosses);
   return { poems, buckets, bucketOf, glosses };
 }
 
-/** True when the two poems may be shown together as one group. */
-export function areLinked(db: Database, a: number, b: number): boolean {
-  const bucket = db.bucketOf.get(a);
-  if (!bucket || bucket !== db.bucketOf.get(b)) return false;
-  const key = pairKey([a, b]);
-  return bucket.links.some(link => pairKey(link.poems) === key);
+// Words, edges and highlights must agree with each other and with the poems (data/genji_buckets_README.md).
+function checkSharedWords(bucket: Bucket, poems: Map<number, Poem>, glosses: Map<number, Gloss>) {
+  const fail = (message: string) => { throw new Error(`${bucket.bucket_id}: ${message}`); };
+  const labels = new Set<string>();
+  for (const word of bucket.words) {
+    if (labels.has(word.ja)) fail(`word ${word.ja} listed twice`);
+    labels.add(word.ja);
+  }
+  const order = new Map(bucket.poem_ids.map((id, i) => [id, i]));
+  const seen = new Set<string>();
+  const used = new Set<string>();
+  const onEdges = new Map<number, Set<string>>(); // poem → the words of its edges
+  for (const { from, to, words } of bucket.edges) {
+    const key = `${from} > ${to}`;
+    if (!order.has(from) || !order.has(to)) fail(`edge ${key} leaves the bucket`);
+    if (order.get(from)! >= order.get(to)!) fail(`edge ${key} must run forward in story order`);
+    if (seen.has(key)) fail(`edge ${key} listed twice`);
+    seen.add(key);
+    if (new Set(words).size !== words.length) fail(`edge ${key} repeats a word`);
+    for (const word of words) {
+      if (!labels.has(word)) fail(`edge ${key} names unknown word ${word}`);
+      used.add(word);
+      for (const id of [from, to]) onEdges.set(id, (onEdges.get(id) ?? new Set()).add(word));
+    }
+  }
+  for (const label of labels) if (!used.has(label)) fail(`word ${label} is on no edge`);
+  const marked = Object.keys(bucket.highlights).map(Number).sort((a, b) => a - b);
+  const linked = [...onEdges.keys()].sort((a, b) => a - b);
+  if (marked.join() !== linked.join()) fail(`highlights must be given for exactly the linked poems ${linked.join(', ')}`);
+  for (const [id, words] of onEdges) {
+    const { ja, en } = bucket.highlights[id];
+    const gloss = glosses.get(id)?.english;
+    const sides: [string, string, string | undefined][] = [['Japanese', ja, poems.get(id)!.japanese], ['English', en, gloss]];
+    for (const [side, text, source] of sides) {
+      if (source === undefined) continue; // no gloss loaded
+      if (unmarked(text) !== source) fail(`poem ${id}: ${side} highlights do not match its text`);
+      const spans = pieces(text).filter(piece => piece.words.length);
+      if (side === 'Japanese' && spans.some(piece => piece.text.includes('/'))) fail(`poem ${id}: a highlight crosses a verse break`);
+      for (const word of spans.flatMap(piece => piece.words))
+        if (!words.has(word)) fail(`poem ${id}: ${side} highlight ${word} is on none of its edges`);
+      for (const word of words)
+        if (!spans.some(piece => piece.words.includes(word))) fail(`poem ${id}: ${side} does not highlight ${word}`);
+    }
+  }
+}
+
+/** The edge from an earlier poem to a later one in the same bucket, if they share wording. */
+export function edgeBetween(db: Database, from: number, to: number): Edge | undefined {
+  const bucket = db.bucketOf.get(from);
+  if (!bucket || bucket !== db.bucketOf.get(to)) return undefined;
+  return bucket.edges.find(edge => edge.from === from && edge.to === to);
 }

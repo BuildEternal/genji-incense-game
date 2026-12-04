@@ -52,9 +52,9 @@
   legitimate singleton groups. The game has two difficulties, Easy and Normal.
   Hide answer metadata until submission and explain actual exchanges afterward.
 - The database (`data/genji_buckets.json`) has buckets of one to seven poems: show poems as a
-  group only through a listed `link`, never show two poems of one bucket as
-  different groups, and never fabricate links without a hook. See
-  `data/genji_buckets_README.md`.
+  group only as a run joined by listed `edges`, never show two poems of one bucket as
+  different groups, and never add an edge without shared wording marked in both
+  poems. See `data/genji_buckets_README.md`.
 - Use recorded random seeds for reproducible generation. Compare partitions by
   group relationships so equivalent relabelings score identically. Treat
   difficulty ratings as uncalibrated until supported by player evidence.

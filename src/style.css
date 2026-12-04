@@ -259,10 +259,12 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .context { color: var(--text-soft); margin: .25rem 0 .75rem; }
 .hook-line { margin: 0 0 .25rem; }
 .hook-label { margin: 0 0 .2rem; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-soft); }
-.hooks { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
-.hooks li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; }
+/* One line per group: each word in Japanese with its English beside it, kept whole when the line wraps. */
+.hooks { margin: 0; line-height: 1.7; }
 .hook { font-size: 1.2rem; color: var(--gold); }
 .hook-en { font-style: italic; color: var(--text-soft); }
+.hooks .sep, .hooks .then { color: var(--text-soft); }
+.hooks .then { margin: 0 .2rem; }
 /* Hook words inside the revealed poems: a soft gold underlay, like a brush mark, not a highlighter. */
 .revealed mark { color: inherit; background: linear-gradient(transparent 58%, rgba(200, 163, 90, .45) 58%); border-radius: 1px; }
 .revealed .ja mark { background: linear-gradient(90deg, transparent 58%, rgba(200, 163, 90, .45) 58%); }

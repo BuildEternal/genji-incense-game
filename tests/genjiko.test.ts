@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { areLinked, parseDatabase } from '../src/buckets';
+import { edgeBetween, parseDatabase } from '../src/buckets';
 import { barLevels, canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjiko';
 import { correctLabels, generateRound } from '../src/round';
 
@@ -68,8 +68,8 @@ describe('rounds built from the real draw', () => {
       patternFor(labels);
       for (const a of cards) for (const b of cards) if (a !== b && a.groupIndex !== b.groupIndex) expect(a.bucket).not.toBe(b.bucket);
       for (const g of new Set(cards.map(c => c.groupIndex))) {
-        const ids = cards.filter(c => c.groupIndex === g).map(c => c.poem.poem_id);
-        if (ids.length > 1) expect(ids.some(x => ids.some(y => x !== y && areLinked(db, x, y)))).toBe(true);
+        const ids = cards.filter(c => c.groupIndex === g).map(c => c.poem.poem_id).sort((a, b) => a - b);
+        for (let k = 1; k < ids.length; k++) expect(edgeBetween(db, ids[k - 1], ids[k])).toBeDefined();
       }
     }
     for (const s of ['2+1+1+1', '2+2+1', '3+1+1', '1+1+1+1+1', '3+2', '4+1']) expect(seen).toContain(s);

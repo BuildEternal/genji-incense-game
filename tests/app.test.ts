@@ -2,10 +2,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
-import { parseDatabase } from '../src/buckets';
+import { parseDatabase, pieces } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { listed, marksFor, mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
-import { correctLabels, generateRound } from '../src/round';
+import { listed, mountGame, shownWords, wordSteps, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
+import { correctLabels, generateRound, roundViolation } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
 const db = parseDatabase(poemsJsonl, rawBuckets);
@@ -41,9 +41,9 @@ describe('game', () => {
     for (let i = 0; i < 5; i++) {
       expect(root.querySelectorAll('main .ja')).toHaveLength(1);
       expect(root.querySelector('main .ja')!.textContent).toBe(cards[i].poem.japanese.split('/').join(''));
-      for (const card of cards) {
-        expect(root.textContent).not.toContain(card.bucket.bucket_id);
-        expect(root.textContent).not.toContain(card.poem.speaker);
+      for (const card of cards) { // the header and footer name Genji, so look only at the stage
+        expect(root.querySelector('main')!.textContent).not.toContain(card.bucket.bucket_id);
+        expect(root.querySelector('main')!.textContent).not.toContain(card.poem.speaker);
       }
       button('#next').click();
     }
@@ -53,21 +53,24 @@ describe('game', () => {
     button('#submit-answer').click();
     expect(root.querySelector('.seal.stamp')).not.toBeNull();
     expect(root.textContent).toContain(patternFor(correctLabels(cards)).romaji);
-    const hooks = [...root.querySelectorAll('.hooks li')].map(li => [li.querySelector('.hook')!.textContent, li.querySelector('.hook-en')?.textContent]);
-    const expected = new Map(cards.flatMap(card => card.links).map(link => [link.hook, link.hook_gloss]));
-    for (const [ja, en] of expected) expect(hooks).toContainEqual([ja, en]);
-    expect(hooks).toHaveLength(expected.size); // each hook once, even when a group shares it across links
-    // Each poem shown with a partner has its hand-chosen hook words marked, and nothing else.
+    // Each group shows its shared words on one line, and each poem with a partner marks the words
+    // on its own edges in the run, exactly where its highlights place them, and nothing else.
     for (const group of root.querySelectorAll('.group-card')) {
       const slips = [...group.querySelectorAll('.revealed .slip')];
+      const cardOf = (slip: Element) => cards[Number(slip.querySelector('.slip-no')!.textContent) - 1];
+      const { bucket, edges } = cardOf(slips[0]);
+      const words = wordSteps(bucket, edges).flat();
+      expect([...group.querySelectorAll('.hooks .hook')].map(el => el.textContent)).toEqual(words.map(word => word.ja));
+      expect([...group.querySelectorAll('.hooks .hook-en')].map(el => el.textContent)).toEqual(words.map(word => word.en));
       for (const slip of slips) {
-        const card = cards[Number(slip.querySelector('.slip-no')!.textContent) - 1];
-        const { ja, en } = marksFor(card.links, card.poem.poem_id);
-        const shown = (selector: string) => new Set([...slip.querySelectorAll(`${selector} mark`)].map(mark => mark.textContent));
-        if (slips.length === 1) expect(slip.querySelector('mark')).toBeNull();
-        else expect(shown('.ja').size).toBeGreaterThan(0);
-        for (const word of shown('.ja')) expect(ja).toContain(word);
-        for (const word of shown('.en')) expect(en).toContain(word);
+        const card = cardOf(slip);
+        const marked = [...slip.querySelectorAll('.ja mark')].map(mark => mark.textContent);
+        if (slips.length === 1) { expect(slip.querySelector('mark')).toBeNull(); continue; }
+        const shown = shownWords(card.edges, card.poem.poem_id);
+        const expected = pieces(card.bucket.highlights[card.poem.poem_id].ja).filter(piece => piece.words.some(word => shown.has(word)));
+        expect(marked).toEqual(expected.map(piece => piece.text));
+        expect(marked.length).toBeGreaterThan(0);
+        expect(slip.querySelector('.ja')!.textContent).toBe(card.poem.japanese.split('/').join(''));
       }
     }
   });
@@ -182,12 +185,38 @@ describe('reveal labels', () => {
 });
 
 describe('tutorial round', () => {
-  it('is the fixed A B C B A round with links for both pairs', () => {
+  it('is the fixed A B C B A round with an edge for both pairs', () => {
     const cards = tutorialCards(db);
     expect(cards.map(card => card.poem.poem_id)).toEqual([26, 206, 483, 207, 27]);
     expect(correctLabels(cards)).toEqual(['A', 'B', 'C', 'B', 'A']);
-    expect(cards[0].links).toHaveLength(1);
-    expect(cards[2].links).toHaveLength(0);
+    expect(cards[0].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['26>27']);
+    expect(cards[1].edges.map(edge => `${edge.from}>${edge.to}`)).toEqual(['206>207']);
+    expect(cards[2].edges).toHaveLength(0);
+    const groups = [0, 1, 2].map(g => cards.filter(card => card.groupIndex === g))
+      .map(group => ({ bucket: group[0].bucket, poemIds: group.map(card => card.poem.poem_id).sort((a, b) => a - b), edges: group[0].edges }));
+    expect(roundViolation(db, groups)).toBeNull();
+  });
+});
+
+describe('shared wording line', () => {
+  const bucket = db.bucketOf.get(526)!;
+  const run = (...ids: number[]) => ids.slice(1).map((to, i) => bucket.edges.find(edge => edge.from === ids[i] && edge.to === to)!);
+  const line = (...ids: number[]) => wordSteps(bucket, run(...ids)).map(step => step.map(word => word.ja).join('・')).join(' → ');
+
+  it('lists a pair\'s words once, in order', () => {
+    expect(line(526, 527)).toBe('山・霧・たつ・空');
+  });
+
+  it('adds an arrow only where a longer run takes up new words', () => {
+    expect(line(526, 530, 531)).toBe('霧・たつ → 露・わけゆく');
+    expect(line(526, 527, 530)).toBe('山・霧・たつ・空'); // the second step repeats words already listed
+  });
+
+  it('marks in each poem only the words on its own edges', () => {
+    const edges = run(526, 530, 531);
+    expect([...shownWords(edges, 526)]).toEqual(['霧', 'たつ']);
+    expect([...shownWords(edges, 530)]).toEqual(['霧', 'たつ', '露', 'わけゆく']);
+    expect([...shownWords(edges, 531)]).toEqual(['露', 'わけゆく']);
   });
 });
 
