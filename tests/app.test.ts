@@ -305,6 +305,7 @@ describe('credits', () => {
     const popup = root.querySelector('.popup.credits')!;
     expect(popup.textContent).toContain('the_very_Real_Horst');
     expect(popup.textContent).toContain('CC BY 4.0');
+    expect(popup.textContent).toContain('provisional');
     button('#close-popup').click();
     expect(root.querySelector('.popup')).toBeNull();
   });

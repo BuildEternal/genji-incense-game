@@ -36,7 +36,7 @@ describe('English glosses', () => {
     for (let i = 0; i < 5; i++) {
       expect(root.querySelector('blockquote')!.textContent).toBe(db.glosses.get(cards[i].poem.poem_id)!.english);
       expect(root.querySelectorAll('main .ja')).toHaveLength(1);
-      expect(root.textContent).toContain('Provisional English gloss');
+      expect(root.textContent).not.toContain('Provisional');
       expect(root.querySelector('.gloss-note')).toBeNull();
       root.querySelector<HTMLButtonElement>('#next')!.click();
     }
