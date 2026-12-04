@@ -40,7 +40,7 @@ edge that the run skips over (556 → 558 when 556, 557 and 558 are shown).
 
 `src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds.
-With the current data there are 364 pairs, 78 runs of three, 24 of four and 6 of
+With the current data there are 360 pairs, 78 runs of three, 24 of four and 6 of
 five (15 of the fours and all the fives come from the CH44-04 cherry-blossom
 contest).
 
@@ -124,7 +124,10 @@ Agreed with the owner for the 2026-12-04 review, and applied to every bucket:
   poems unjoined: poems in one bucket with no edge between them never share a
   round. A common word may still be added to an edge that other words already
   justify; that only makes the echo check stricter, at some cost in variety.
-  Older single-word edges reviewed with the owner before this rule are kept.
+  The older single-word edges were checked against this rule the same day.
+  Most keep a word both poems are built on (smoke, geese, cuckoo, the cherry
+  contest's flowers); four whose word was only incidental were removed
+  (49–50 and 786–787 山, 294–295 里, 767–793 涙).
 - **Labels:** a label with two forms joined by `/` names both spellings of one
   word. The English rendering notes a pun in parentheses, e.g. `pine (also
   "first")`. One bucket renders a word one way; another bucket may render the

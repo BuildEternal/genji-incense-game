@@ -475,22 +475,9 @@
     "kind": "exchange",
     "poem_ids": [49, 50],
     "context": "Religious chanting and a mountain stream at dawn.",
-    "words": [
-      {"ja": "山", "en": "mountain"}
-    ],
-    "edges": [
-      {"from": 49, "to": 50, "words": ["山"]}
-    ],
-    "highlights": {
-      "49": {
-        "ja": "吹まよふ/み[やま]{山}おろしに/夢さめて/涙もよほす/たきのをとかな",
-        "en": "Woken from my dream by the wind blowing down the [mountain]{山}, I am moved to tears by the sound of the falls."
-      },
-      "50": {
-        "ja": "さしくみに/袖ぬらしける/[山]{山}水に/すめる心は/さはきやはする",
-        "en": "You wet your sleeves at once in the [mountain]{山} water, but a heart that has settled here is not stirred by its falls."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH05-04",
@@ -2910,22 +2897,9 @@
     "kind": "exchange",
     "poem_ids": [294, 295],
     "context": "A poem sent in an imperial message praises Genji's stay near the Katsura River; Genji sends a deferential answer.",
-    "words": [
-      {"ja": "里", "en": "village"}
-    ],
-    "edges": [
-      {"from": 294, "to": 295, "words": ["里"]}
-    ],
-    "highlights": {
-      "294": {
-        "ja": "月のすむ/かはのをちなる/[里]{里}なれは/かつらのかけは/のとけかるらむ",
-        "en": "A [village]{里} across the river where the moon shines clear must have a calm light from the moon-laurel."
-      },
-      "295": {
-        "ja": "ひさかたの/ひかりにちかき/名のみして/あさゆふきりも/はれぬ山[里]{里}",
-        "en": "Katsura has only the name of being near the light; mist hangs morning and evening on this mountain [village]{里}."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH18-07",
@@ -7650,22 +7624,9 @@
     "kind": "solo",
     "poem_ids": [767, 793],
     "context": "Ukifune privately recalls casting herself into the fast Uji River and wonders what barrier prevented her death. Much later, while Ukifune remains hidden, Kaoru inscribes a poem beside the same river lamenting the woman who has vanished from its surface and adding his own tears; the poem is subsequently reported within Ukifune's hearing.",
-    "words": [
-      {"ja": "涙", "en": "tears"}
-    ],
-    "edges": [
-      {"from": 767, "to": 793, "words": ["涙"]}
-    ],
-    "highlights": {
-      "767": {
-        "ja": "身をなけし/[涙]{涙}の河の/はやき瀬を/しからみかけて/たれかとゝめし",
-        "en": "Who laid a weir across the swift shallows of the river of [tears]{涙} I threw myself into, and held me back?"
-      },
-      "793": {
-        "ja": "みし人は/影もとまらぬ/水の上に/落そふ[涙]{涙}/いとゝせきあへす",
-        "en": "On the water where the one I knew left not even a shadow, my falling [tears]{涙} cannot be dammed."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH53-02",
@@ -7873,22 +7834,9 @@
     "kind": "exchange",
     "poem_ids": [786, 787],
     "context": "After Ukifune has taken vows, the younger nun tells visiting Chūjō that a tree stripped by autumn wind has no shelter left for him; he answers that he has still lingered looking at the mountain village's branches although nobody waits.",
-    "words": [
-      {"ja": "山", "en": "mountain"}
-    ],
-    "edges": [
-      {"from": 786, "to": 787, "words": ["山"]}
-    ],
-    "highlights": {
-      "786": {
-        "ja": "木枯の/吹にし[山]{山}の/ふもとには/立かくすへき/かけたにそなき",
-        "en": "At the foot of the [mountain]{山} the winter wind blew over, there is not even shade to hide in."
-      },
-      "787": {
-        "ja": "待人も/あらしとおもふ/[山]{山}里の/梢をみつゝ/猶そ過うき",
-        "en": "I think no one will wait for me, yet looking at the treetops of the [mountain]{山} village it is hard to pass."
-      }
-    }
+    "words": [],
+    "edges": [],
+    "highlights": {}
   },
   {
     "bucket_id": "CH53-13",
