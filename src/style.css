@@ -257,18 +257,26 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .eyebrow { margin: 0; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .group-card h2 { margin: .3rem 0; font-size: 1.5rem; }
 .context { color: var(--text-soft); margin: .25rem 0 .75rem; }
-.hook-line span:first-child { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-soft); margin-right: .5rem; }
+.hook-line { margin: 0 0 .25rem; }
+.hook-label { margin: 0 0 .2rem; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-soft); }
+.hooks { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.hooks li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; }
 .hook { font-size: 1.2rem; color: var(--gold); }
+.hook-en { font-style: italic; color: var(--text-soft); }
+/* Hook words inside the revealed poems: a soft gold underlay, like a brush mark, not a highlighter. */
+.revealed mark { color: inherit; background: linear-gradient(transparent 58%, rgba(200, 163, 90, .45) 58%); border-radius: 1px; }
+.revealed .ja mark { background: linear-gradient(90deg, transparent 58%, rgba(200, 163, 90, .45) 58%); }
 .revealed { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
 
 /* Chart of 52 */
 .chart { margin: 2rem 0 0; text-align: left; }
 .chart summary { cursor: pointer; color: var(--gold); }
 .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .4rem; margin-top: 1rem; }
-.chart-cell { position: relative; display: grid; justify-items: center; gap: .1rem; padding: .55rem .2rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
+.chart-cell { position: relative; display: grid; justify-items: center; align-content: start; /* names line up across a row; a long English name wraps below */ gap: .1rem; padding: .55rem .2rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
 .chart-cell .genjiko { width: 2.4rem; height: 2.4rem; margin-bottom: .2rem; color: #5b4f45; }
 .chart-cell [lang="ja"] { color: var(--text-soft); }
 .chart-cell .romaji { font-size: .65rem; font-style: italic; color: rgba(181, 166, 144, .75); }
+.chart-cell .chart-en { font-size: .6rem; line-height: 1.25; text-align: center; text-wrap: balance; color: rgba(181, 166, 144, .75); }
 .chart-cell.seen { border-color: rgba(200, 163, 90, .65); background: rgba(200, 163, 90, .09); }
 .chart-cell.seen .genjiko { color: var(--gold); }
 .chart-cell.seen [lang="ja"] { color: var(--text); }
@@ -281,6 +289,7 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .record { max-width: 36rem; margin: 0 auto; padding: 2.5rem 2rem 2rem; color: var(--ink); background: linear-gradient(180deg, var(--paper), var(--paper-2)); box-shadow: 0 18px 50px rgba(0, 0, 0, .55); position: relative; }
 .record::before { content: ''; position: absolute; inset: .45rem; border: 1px solid rgba(142, 116, 67, .35); pointer-events: none; }
 .record-head { margin: 0; font-size: 1.1rem; letter-spacing: .5em; color: var(--ink-soft); }
+.record-en { display: block; margin-top: .2rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
 .record h1 { font-size: 3rem; margin: .5rem 0; color: var(--ink); }
 .record em { color: var(--gold-soft); }
 .record .lead { color: var(--ink-soft); margin: 0 auto 1.5rem; }
@@ -291,6 +300,8 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .record-rounds .genjiko { width: 2.6rem; height: 2.6rem; color: var(--ink); flex: none; }
 .rno { font-style: italic; color: var(--gold-soft); width: 1rem; }
 .rname { display: grid; }
+/* A line may break between these pieces but never inside one (see keep in app.ts). */
+.keep { display: inline-block; }
 .record .pname { color: var(--ink); font-size: 1.1rem; }
 .record .pgloss { color: var(--ink-soft); }
 .record-rounds .mark { margin-left: auto; color: var(--ink-soft); }
@@ -304,6 +315,8 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
   .slip .ja { max-height: 12em; }
   .compare { flex-direction: column; align-items: center; }
   .compare figure { width: min(16rem, 90%); }
+  .record { padding-inline: 1.25rem; }
+  .record-rounds li { gap: .6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

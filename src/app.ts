@@ -1,5 +1,5 @@
 import type { Database } from './buckets';
-import { PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
+import { chapterEnglish, PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
 import { correctLabels, generateRound, scoreRound, type Card } from './round';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
 import './style.css';
@@ -22,7 +22,7 @@ const SOUND_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden=
 const CREDITS = `<h2>Credits</h2>
 <p>A research prototype, made for a class project.</p>
 <h3>Poems</h3>
-<p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>. The English glosses (written for this project, not a published translation), the groupings, and the shared wording that links poems are all provisional.</p>
+<p>The 795 waka of the <i>Tale of Genji</i>, with chapter texts and notes from <a href="https://genji-monogatari.net/html/" target="_blank" rel="noopener noreferrer">Genji Monogatari no Sekai</a>. The English glosses of the poems and of their shared wording were written for this project and are not a published translation. They, the groupings, and the shared wording that links poems are all provisional.</p>
 <h3>Sounds</h3>
 <ul>
 <li>Wood block: “Fischtrommel_Muyu.mp3” by the_very_Real_Horst (<a href="https://freesound.org/s/205999/" target="_blank" rel="noopener noreferrer">freesound</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, trimmed and level-adjusted.</li>
@@ -50,6 +50,29 @@ const TUTORIAL_IDS = [26, 206, 483, 207, 27];
 const escape = (value: string | number) => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const kindLabel = { single: 'A single poem', exchange: 'A poetic exchange', chorus: 'Poems from one gathering', solo: 'Private poems' } as const;
+/** "1", "1 & 2", "1, 2 & 4". */
+export const listed = (items: readonly (string | number)[]) => items.length < 3 ? items.join(' & ') : `${items.slice(0, -1).join(', ')} & ${items.at(-1)}`;
+/**
+ * Pieces of HTML joined with a separator, each in a .keep span: a line may break between pieces
+ * but never inside one, so a title or "Chapter 14" is never split across lines.
+ */
+const keep = (pieces: readonly string[], separator = ' ·') =>
+  pieces.map((piece, i) => `<span class="keep">${piece}${i < pieces.length - 1 ? separator : ''}</span>`).join(separator.startsWith(' ') ? ' ' : '');
+/** Plain text with " · " between its parts (or "・" in Japanese), kept whole part by part. */
+const keepText = (text: string, separator = ' · ') => keep(text.split(separator).map(escape), separator.trimEnd());
+/** The hand-chosen hook words of one poem in a group, from every shown link that includes it. */
+export const marksFor = (links: Card['links'], poemId: number) => ({
+  ja: links.flatMap(link => link.marks?.[poemId]?.ja ?? []),
+  en: links.flatMap(link => link.marks?.[poemId]?.en ?? []),
+});
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Escaped text with every occurrence of the given words wrapped in <mark>; English matches whole words only. */
+function withMarks(text: string, words: readonly string[], wholeWords: boolean): string {
+  if (!words.length) return escape(text);
+  const alternatives = [...new Set(words)].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
+  const pattern = wholeWords ? `((?<![A-Za-z])(?:${alternatives})(?![A-Za-z]))` : `(${alternatives})`;
+  return text.split(new RegExp(pattern)).map((part, i) => (i % 2 ? `<mark>${escape(part)}</mark>` : escape(part))).join('');
+}
 const RIGHT_TO_LEFT = [4, 3, 2, 1, 0]; // display order: poem 1 on the right
 
 /**
@@ -76,7 +99,7 @@ export function tutorialCards(db: Database): Card[] {
     const shown = TUTORIAL_IDS.filter(other => db.bucketOf.get(other) === bucket);
     if (!groupOf.has(bucket.poem_ids[0])) groupOf.set(bucket.poem_ids[0], groupOf.size);
     const links = bucket.links.filter(link => link.poems.every(p => shown.includes(p)));
-    return { poem: db.poems.get(id)!, bucket, groupIndex: groupOf.get(bucket.poem_ids[0])!, hooks: links.map(link => link.hook) };
+    return { poem: db.poems.get(id)!, bucket, groupIndex: groupOf.get(bucket.poem_ids[0])!, links };
   });
 }
 
@@ -116,23 +139,31 @@ export function mountGame(root: HTMLElement, db: Database) {
   const roundLabel = () => tutorial ? 'Practice' : phase === 'summary' ? 'Evening complete' : `Round ${round + 1} of ${ROUNDS_PER_GAME}`;
   const tip = (text: string) => tutorial ? `<aside class="tip"><span class="tip-mark">Practice</span> ${text}</aside>` : '';
 
-  const japanese = (text: string) => `<p class="ja" lang="ja">${text.split('/').map(unit => `<span>${escape(unit)}</span>`).join('')}</p>`;
-  const slip = (poem: Card['poem'], extra = '') => {
+  // Japanese in its five verse units. At the reveal, the hook words are marked in both languages.
+  const japanese = (text: string, words: readonly string[] = []) =>
+    `<p class="ja" lang="ja">${text.split('/').map(unit => `<span>${withMarks(unit, words, false)}</span>`).join('')}</p>`;
+  const slip = (poem: Card['poem'], extra = '', marks: ReturnType<typeof marksFor> = { ja: [], en: [] }) => {
     const gloss = db.glosses.get(poem.poem_id);
-    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${escape(gloss.english)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese)}</div>${extra}`;
+    return `<div class="slip-body">${gloss ? `<div class="en"><blockquote>${withMarks(gloss.english, marks.en, true)}</blockquote><p class="gloss-label">Provisional English gloss</p></div>` : ''}${japanese(poem.japanese, marks.ja)}</div>${extra}`;
   };
   const noteFor = (poem: Card['poem']) => {
     const note = db.glosses.get(poem.poem_id)?.note;
     return note ? `<p class="gloss-note"><strong>Note:</strong> ${escape(note)}</p>` : '';
   };
-  const patternName = (p: GenjiPattern) => `<span class="pname"><span lang="ja">${p.ja}</span> <span class="romaji">${escape(p.romaji)}</span></span><span class="pgloss">${escape(p.english)} · Chapter ${p.chapter}</span>`;
+  // The hooks of a group's shown links, each in Japanese with its provisional English beside it.
+  const sharedWording = (links: Card['links']) => {
+    const hooks = new Map(links.map(link => [link.hook, link.hook_gloss]));
+    return `<div class="hook-line"><p class="hook-label">Shared wording</p><ul class="hooks">${[...hooks].map(([ja, en]) =>
+      `<li><span class="hook" lang="ja">${keepText(ja, '・')}</span>${en ? `<span class="hook-en">${keepText(en)}</span>` : ''}</li>`).join('')}</ul></div>`;
+  };
+  const patternName = (p: GenjiPattern) => `<span class="pname"><span class="keep" lang="ja">${p.ja}</span> <span class="romaji keep">${escape(p.romaji)}</span></span><span class="pgloss">${keepText(`${p.english} · Chapter ${p.chapter}`)}</span>`;
 
   function render(focus = true) {
     popup = null; // a full render never keeps a popup; popups open on top without re-rendering
     root.innerHTML = `
       <header class="bar">
         <a class="brand" href="./" aria-label="Genji-kō home"><span lang="ja">源氏香</span><span class="brand-en">Genji-kō</span></a>
-        <span class="where">${phase === 'intro' ? '' : `${escape(roundLabel())} · ${MODES[mode].name}${tutorial ? '' : ` · ${score()} <span lang="ja">玉</span>`}`}</span>
+        <span class="where">${phase === 'intro' ? '' : keep([escape(roundLabel()), MODES[mode].name, ...(tutorial ? [] : [`${score()} <span lang="ja">玉</span>`])])}</span>
         <button id="sound-toggle" class="icon-button sound" type="button" aria-pressed="${soundEnabled()}" aria-label="Sound" title="${soundEnabled() ? 'Sound on' : 'Sound off'}">${SOUND_ICON}</button>
       </header>
       <main id="main" class="stage stage-${phase}" tabindex="-1">${content()}</main>
@@ -191,7 +222,7 @@ export function mountGame(root: HTMLElement, db: Database) {
       return `
       <section class="summary">
         <div class="record">
-          <p class="record-head" lang="ja">香之記</p>
+          <p class="record-head"><span lang="ja">香之記</span><span class="record-en">Record of the Incense</span></p>
           <h1 tabindex="-1">${score()} <span lang="ja">玉</span> <em>of ${ROUNDS_PER_GAME}</em></h1>
           <p class="lead">${score() === ROUNDS_PER_GAME ? 'Every pattern named. A perfect evening.' : score() ? 'Each <span lang="ja">玉</span> is a pattern named exactly.' : 'No <span lang="ja">玉</span> tonight. The patterns grow easier to hear with practice.'}</p>
           <ol class="record-rounds">${history.map((record, i) => {
@@ -201,7 +232,7 @@ export function mountGame(root: HTMLElement, db: Database) {
         </div>
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: patterns that came up tonight. Sealed <span lang="ja">玉</span>: the ones you named exactly.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
-          return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
+          return `<div class="chart-cell${seen.has(key) ? ' seen' : ''}${won.has(key) ? ' won' : ''}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span><span class="chart-en">${escape(p.english)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions"><button class="primary" id="new-game" type="button">New Game</button><button class="secondary" id="replay-game" type="button">Replay</button></div>
         ${seedLine()}
@@ -226,20 +257,20 @@ export function mountGame(root: HTMLElement, db: Database) {
         <div class="pairs"><p>${escape(groupFeedback(poemsInRightGroup(result.correct, result.submitted)))}</p>${result.exact ? '' : '<p class="fine">This count is only to show how close you came. It does not change your score: a <span lang="ja">玉</span> needs the exact pattern.</p>'}</div>
         <div class="groups">${groupIndexes.map(groupIndex => {
           const selected = cards.flatMap((card, index) => card.groupIndex === groupIndex ? [{ card, index }] : []);
-          const { bucket, hooks } = selected[0].card;
+          const { bucket, links } = selected[0].card;
           const first = selected[0].card.poem;
           return `<article class="group-card">
-            <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · Poem${selected.length === 1 ? '' : 's'} ${selected.map(item => item.index + 1).join(' & ')}</p>
-            <h2><span lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">Chapter ${first.chapter_number}</span></h2>
+            <p class="eyebrow">${selected.length === 1 ? 'On its own' : escape(kindLabel[bucket.kind])} · ${selected.length === 1 ? 'Poem' : 'Poems'} ${listed(selected.map(item => item.index + 1))}</p>
+            <h2><span class="keep" lang="ja">${escape(first.chapter_title_ja)}</span> <span class="fine">${keepText(`${chapterEnglish(first.chapter_number)} · Chapter ${first.chapter_number}`)}</span></h2>
             <p class="context">${escape(bucket.context)}</p>
-            ${hooks.length ? `<p class="hook-line"><span>Shared wording</span> <span class="hook" lang="ja">${[...new Set(hooks)].map(escape).join(' ／ ')}</span></p>` : '<p class="fine">No other poem in this round belongs with this one.</p>'}
-            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`)}</div>`).join('')}</div>
+            ${links.length ? sharedWording(links) : '<p class="fine">No other poem in this round belongs with this one.</p>'}
+            <div class="revealed">${selected.map(({ card, index }) => `<div class="slip small"><p class="slip-no">${index + 1}</p>${slip(card.poem, `${noteFor(card.poem)}<p class="attribution">${escape(card.poem.speaker)} · <a href="${escape(card.poem.original_page_url)}" target="_blank" rel="noopener noreferrer">Source Text</a> · Poem ${card.poem.poem_id}</p>`, marksFor(links, card.poem.poem_id))}</div>`).join('')}</div>
           </article>`;
         }).join('')}</div>
         <details class="chart"><summary>All 52 Patterns</summary><p class="fine">Gold: the incense. Dashed: your answer.</p><div class="chart-grid">${PATTERNS.map(p => {
           const key = patternKey(p);
           const cls = key === patternKey(actual) ? ' seen' : key === patternKey(answered) ? ' guess' : '';
-          return `<div class="chart-cell${cls}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span></div>`;
+          return `<div class="chart-cell${cls}">${patternSvg(p.groups)}<span lang="ja">${p.ja}</span><span class="romaji">${escape(p.romaji)}</span><span class="chart-en">${escape(p.english)}</span></div>`;
         }).join('')}</div></details>
         <div class="actions">${tutorial
           ? '<button class="primary" id="start-after-tutorial" type="button">Begin Game</button>'

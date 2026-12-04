@@ -67,6 +67,10 @@ export const PATTERNS: readonly GenjiPattern[] = [
   P(53, '手習', 'Tenarai', 'Writing Practice', [[1, 2, 3, 4, 5]]),
 ];
 
+/** English title of a chapter of the Tale. Chapters 1 and 54 have no pattern. */
+export const chapterEnglish = (chapter: number) =>
+  PATTERNS.find(p => p.chapter === chapter)?.english ?? ({ 1: 'The Paulownia Court', 54: 'The Floating Bridge of Dreams' } as Record<number, string>)[chapter] ?? '';
+
 /** Canonical labels for five positions, by first appearance: e.g. "ABACB". */
 export function canonicalKey(labels: readonly (string | number)[]): string {
   const map = new Map<string | number, string>();

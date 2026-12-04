@@ -23,9 +23,17 @@ const poemSchema = z.object({
 const linkSchema = z.object({
   poems: z.tuple([poemId, poemId]).refine(([a, b]) => a !== b, 'A link needs two different poems'),
   hook: text,
+  /** Provisional English rendering of the hook, shown beside it in the reveal. */
+  hook_gloss: text.optional(),
   /** English words both linked glosses share; the echo check keeps them out of unrelated poems. */
   hook_en: z.array(text).optional(),
-});
+  /**
+   * The hook's words in each linked poem, chosen by hand, marked at the reveal: `ja` as written
+   * in the Japanese (every occurrence is marked), `en` as whole words or phrases of its gloss.
+   */
+  marks: z.record(z.string(), z.object({ ja: z.array(text).min(1), en: z.array(text) })).optional(),
+}).refine(link => !link.marks || Object.keys(link.marks).sort().join() === link.poems.map(String).sort().join(),
+  'Marks must be given for exactly the two linked poems');
 
 const bucketSchema = z.object({
   bucket_id: text,

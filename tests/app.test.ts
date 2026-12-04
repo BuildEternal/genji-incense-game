@@ -4,7 +4,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { parseDatabase } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
-import { mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
+import { listed, marksFor, mountGame, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
 import { correctLabels, generateRound } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
@@ -30,6 +30,7 @@ beforeEach(() => {
   document.body.innerHTML = '<div id="app"></div>';
   root = document.querySelector('#app')!;
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve()); // jsdom cannot play audio
   mountGame(root, db);
 });
 
@@ -52,8 +53,23 @@ describe('game', () => {
     button('#submit-answer').click();
     expect(root.querySelector('.seal.stamp')).not.toBeNull();
     expect(root.textContent).toContain(patternFor(correctLabels(cards)).romaji);
-    const hookText = [...root.querySelectorAll('.hook')].map(el => el.textContent).join(' ');
-    for (const hook of cards.flatMap(card => card.hooks)) expect(hookText).toContain(hook);
+    const hooks = [...root.querySelectorAll('.hooks li')].map(li => [li.querySelector('.hook')!.textContent, li.querySelector('.hook-en')?.textContent]);
+    const expected = new Map(cards.flatMap(card => card.links).map(link => [link.hook, link.hook_gloss]));
+    for (const [ja, en] of expected) expect(hooks).toContainEqual([ja, en]);
+    expect(hooks).toHaveLength(expected.size); // each hook once, even when a group shares it across links
+    // Each poem shown with a partner has its hand-chosen hook words marked, and nothing else.
+    for (const group of root.querySelectorAll('.group-card')) {
+      const slips = [...group.querySelectorAll('.revealed .slip')];
+      for (const slip of slips) {
+        const card = cards[Number(slip.querySelector('.slip-no')!.textContent) - 1];
+        const { ja, en } = marksFor(card.links, card.poem.poem_id);
+        const shown = (selector: string) => new Set([...slip.querySelectorAll(`${selector} mark`)].map(mark => mark.textContent));
+        if (slips.length === 1) expect(slip.querySelector('mark')).toBeNull();
+        else expect(shown('.ja').size).toBeGreaterThan(0);
+        for (const word of shown('.ja')) expect(ja).toContain(word);
+        for (const word of shown('.en')) expect(en).toContain(word);
+      }
+    }
   });
 
   it('cycles color buttons, draws the pattern live, and enables submit only when all are colored', () => {
@@ -151,13 +167,27 @@ describe('game', () => {
   });
 });
 
+describe('reveal labels', () => {
+  it('lists poems as "1, 2 & 4"', () => {
+    button('#tutorial-button').click();
+    readAll();
+    answer(['A', 'B', 'C', 'B', 'A']);
+    button('#submit-answer').click();
+    const eyebrows = [...root.querySelectorAll('.group-card .eyebrow')].map(el => el.textContent);
+    expect(eyebrows.some(text => text!.endsWith('Poems 1 & 5'))).toBe(true);
+    expect(eyebrows.some(text => text!.endsWith('Poem 3'))).toBe(true);
+    expect(listed([1, 2, 4])).toBe('1, 2 & 4');
+    expect(listed([1, 2, 3, 4])).toBe('1, 2, 3 & 4');
+  });
+});
+
 describe('tutorial round', () => {
   it('is the fixed A B C B A round with links for both pairs', () => {
     const cards = tutorialCards(db);
     expect(cards.map(card => card.poem.poem_id)).toEqual([26, 206, 483, 207, 27]);
     expect(correctLabels(cards)).toEqual(['A', 'B', 'C', 'B', 'A']);
-    expect(cards[0].hooks).toHaveLength(1);
-    expect(cards[2].hooks).toHaveLength(0);
+    expect(cards[0].links).toHaveLength(1);
+    expect(cards[2].links).toHaveLength(0);
   });
 });
 

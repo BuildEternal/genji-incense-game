@@ -3,7 +3,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import poemsJsonl from '../data/genji_poems_v2.jsonl?raw';
 import { areLinked, parseDatabase } from '../src/buckets';
 import { candidateGroups, generateRound, roundViolation, TEMPLATES } from '../src/round';
-import { hookTokens, normalizeText } from '../src/normalize';
+import { englishWords, hookTokens, normalizeText } from '../src/normalize';
 
 const db = parseDatabase(poemsJsonl, rawBuckets);
 const group = (...ids: number[]) => {
@@ -17,6 +17,10 @@ describe('normalization', () => {
     expect(normalizeText('なく〱も')).toBe('なくなくも');
     expect(hookTokens('竹河・ふし')).toEqual(['たけかは', 'ふし']);
     expect(normalizeText(db.poems.get(599)!.japanese)).toContain('たけかは');
+  });
+
+  it('keeps English words ending in -us and -is whole when stripping plurals', () => {
+    expect([...englishWords('Iris and lotus, reeds and flowers')]).toEqual(['iris', 'and', 'lotus', 'reed', 'flower']);
   });
 });
 

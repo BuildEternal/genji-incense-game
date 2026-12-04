@@ -37,7 +37,7 @@ export function hookTokens(hook: string): string[] {
 const englishStem = (word: string) => {
   if (word.endsWith('ies') && word.length > 4) return word.slice(0, -3) + 'y';
   if (word.endsWith('es') && /(sh|ch|ss|x)$/.test(word.slice(0, -2))) return word.slice(0, -2);
-  if (word.endsWith('s') && !word.endsWith('ss') && word.length > 3) return word.slice(0, -1);
+  if (word.endsWith('s') && !/(ss|us|is)$/.test(word) && word.length > 3) return word.slice(0, -1); // keeps iris, lotus
   return word;
 };
 
