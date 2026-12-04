@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
-import poemsJsonl from '../data/genji_poems.jsonl?raw';
+import rawPoems from '../data/genji_poems.json';
 import { edgeBetween, parseDatabase } from '../src/buckets';
 import { candidateGroups, echoOf, edgesAmong, generateRound, roundViolation, TEMPLATES } from '../src/round';
 import { englishWords, hookTokens, normalizeText } from '../src/normalize';
 
-const db = parseDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(rawPoems, rawBuckets);
 // A group of poems in story order, with every edge among them.
 const group = (...ids: number[]) => ({ bucket: db.bucketOf.get(ids[0])!, poemIds: ids, edges: edgesAmong(db.bucketOf.get(ids[0])!, ids) });
 // True when the poems, in story order, are joined edge to edge.

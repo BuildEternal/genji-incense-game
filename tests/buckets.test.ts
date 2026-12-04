@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import { edgeBetween, parseDatabase, unmarked, type Bucket } from '../src/buckets';
-import poemsJsonl from '../data/genji_poems.jsonl?raw';
+import rawPoems from '../data/genji_poems.json';
 
-const db = parseDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(rawPoems, rawBuckets);
 
 describe('bucket database', () => {
   it('covers all 795 poems exactly once', () => {
@@ -13,7 +13,7 @@ describe('bucket database', () => {
   });
 
   it('preserves every Japanese transcription from the poem file', () => {
-    const original = poemsJsonl.split('\n').filter(Boolean).map((line: string) => JSON.parse(line).japanese);
+    const original = rawPoems.poems.map(poem => poem.japanese);
     expect([...db.poems.values()].map(poem => poem.japanese)).toEqual(original);
   });
 
@@ -89,12 +89,12 @@ describe('bucket database', () => {
     const at = highlight.ja.search(/[^\]}]\/[^[]/); // a verse break between plain characters
     highlight.ja = `${highlight.ja.slice(0, at)}[${highlight.ja.slice(at, at + 3)}]{${bucket.edges[0].words[0]}}${highlight.ja.slice(at + 3)}`;
     expect(unmarked(highlight.ja)).toBe(db.poems.get(id)!.japanese);
-    expect(() => parseDatabase(poemsJsonl, copy)).toThrow(/verse break/);
+    expect(() => parseDatabase(rawPoems, copy)).toThrow(/verse break/);
   });
 
   it.each(mutations)('rejects %s', (_, mutate) => {
     const copy = structuredClone(rawBuckets);
     mutate(copy);
-    expect(() => parseDatabase(poemsJsonl, copy)).toThrow();
+    expect(() => parseDatabase(rawPoems, copy)).toThrow();
   });
 });

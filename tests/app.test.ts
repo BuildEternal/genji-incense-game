@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
-import poemsJsonl from '../data/genji_poems.jsonl?raw';
+import rawPoems from '../data/genji_poems.json';
 import { parseDatabase, pieces } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
 import { listed, mountGame, sharedWords, shownWords, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
 import { correctLabels, generateRound, roundViolation } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
-const db = parseDatabase(poemsJsonl, rawBuckets);
+const db = parseDatabase(rawPoems, rawBuckets);
 let root: HTMLDivElement;
 const button = (id: string) => root.querySelector<HTMLButtonElement>(id)!;
 // Color each poem: label A = first dye (one click), B = second (two clicks), …
