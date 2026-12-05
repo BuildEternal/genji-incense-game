@@ -32,7 +32,13 @@ For any two poems shown in one round:
 2. Same bucket, not in one group: never in the same round.
 3. Echo check: if a poem repeats a shared word on the edges of a group shown in the round, it is never shown alongside that group. This is checked in Japanese and in English (see below).
 4. Same chapter: never in the same round unless they are in one group. This applies in every game mode. (A former Hard mode dropped it; it was removed on 2026-11-29 because only about 10% of its rounds differed from Normal, and players cannot see chapters during play. `generateRound` keeps a `sameChapterRule: false` option.)
-5. Otherwise: free.
+5. Stock imagery: two poems from different groups never share two or more stock images (flowers, spring, dew, sleeves and so on, read from the English glosses; `stockImages` in `src/normalize.ts`). One shared image is allowed: these images are everywhere in the Tale, and the round's real groups are protected by rule 3.
+6. Otherwise: free.
+
+Across a game, each round leaves out the buckets of the game's earlier rounds
+(`generateGameRound`), so no poem or scene comes up twice. The only exception is
+a group size that no unused bucket can supply, such as a run of five: every run
+of five comes from CH44-04.
 
 Rule 3 applies to every shared word on an edge among a shown group's poems,
 including common words such as 月 in a moon-viewing chorus, and including an
@@ -41,8 +47,10 @@ edge that the run skips over (556 → 558 when 556, 557 and 558 are shown).
 `src/round.ts` implements these rules. Each round's shape comes from the real
 Genji-kō draw (`src/genjiko.ts`): any of the 52 patterns, with its real odds.
 With the current data there are 360 pairs, 78 runs of three, 24 of four and 6 of
-five (15 of the fours and all the fives come from the CH44-04 cherry-blossom
-contest).
+five (20 of the threes, 15 of the fours and all the fives come from the CH44-04
+cherry-blossom contest). The generator draws a bucket first and then one of its
+runs, so a bucket with many runs is not drawn more often than one with a single
+run.
 
 **The echo check** looks for each edge's shared words in the other poems of the
 round:

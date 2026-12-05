@@ -5,7 +5,7 @@ import rawPoems from '../data/genji_poems.json';
 import { parseDatabase, pieces } from '../src/buckets';
 import { patternFor } from '../src/genjiko';
 import { listed, mountGame, sharedWords, shownWords, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
-import { correctLabels, generateRound, roundViolation } from '../src/round';
+import { correctLabels, generateGameRound, generateRound, roundViolation } from '../src/round';
 
 // Japanese-only database (no glosses): the fallback display.
 const db = parseDatabase(rawPoems, rawBuckets);
@@ -103,7 +103,7 @@ describe('game', () => {
     playSeed('genji-game-1');
     let expected = 0;
     for (let round = 0; round < ROUNDS_PER_GAME; round++) {
-      const cards = generateRound(db, `genji-game-1#${round + 1}`);
+      const cards = generateGameRound(db, 'genji-game-1', round);
       expect(root.querySelector('.where')!.textContent).toContain(`Round ${round + 1} of ${ROUNDS_PER_GAME}`);
       readAll();
       const right = correctLabels(cards);
@@ -203,9 +203,9 @@ describe('tutorial round', () => {
 
 describe('reveal of a label with a slash', () => {
   it('keeps なでしこ/とこなつ marks inside their verse units', () => {
-    const cards = generateRound(db, 'k2#1'); // 14, 15 and 16 share なでしこ/とこなつ
+    const cards = generateRound(db, 'k97#1'); // 14, 15 and 16 share なでしこ/とこなつ
     expect(cards.map(card => card.poem.poem_id).filter(id => id >= 14 && id <= 16)).toHaveLength(3);
-    playSeed('k2');
+    playSeed('k97');
     readAll();
     answer(correctLabels(cards));
     button('#submit-answer').click();
