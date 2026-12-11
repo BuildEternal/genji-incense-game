@@ -1,5 +1,5 @@
 import { pieces, type Bucket, type Database, type Edge, type Poem } from './buckets';
-import { drawPackets } from './genjiko';
+import { drawPackets } from './genjikou';
 import { contentWords, englishWords, hookTokens, normalizeText, stockImages } from './normalize';
 
 // Round generator for the poem database. Round rules (data/genji_buckets_README.md):

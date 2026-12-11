@@ -1,11 +1,11 @@
 import { pieces, type Bucket, type Database, type Edge, type Piece } from './buckets';
-import { chapterEnglish, PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjiko';
+import { chapterEnglish, PATTERNS, patternFor, patternKey, patternSvg, type GenjiPattern } from './genjikou';
 import { correctLabels, edgesAmong, generateGameRound, scoreRound, type Card } from './round';
 import { play, preloadSound, setSoundEnabled, soundEnabled, warmUpSound } from './sound';
 import './style.css';
 
 // The game: five rounds, played like Genji-kō.
-// Each round's shape comes from the real draw (see genjiko.ts). Players answer by coloring
+// Each round's shape comes from the real draw (see genjikou.ts). Players answer by coloring
 // five buttons (right to left, like the diagram's lines); a round scores only if the whole
 // pattern is right (marked 玉, gyoku). English gloss first, Japanese original beside it.
 // Visuals are CSS and code-drawn SVG; sounds are found recordings (ASSETS.md).

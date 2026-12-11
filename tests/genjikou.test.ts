@@ -3,7 +3,7 @@ import rawBuckets from '../data/genji_buckets.json';
 import rawGlosses from '../data/genji_glosses.json';
 import rawPoems from '../data/genji_poems.json';
 import { edgeBetween, parseDatabase } from '../src/buckets';
-import { barLevels, canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjiko';
+import { barLevels, canonicalKey, drawPackets, PATTERNS, patternFor, patternKey, patternSvg } from '../src/genjikou';
 import { correctLabels, generateRound } from '../src/round';
 
 const db = parseDatabase(rawPoems, rawBuckets, rawGlosses);

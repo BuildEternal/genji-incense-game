@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import rawBuckets from '../data/genji_buckets.json';
 import rawPoems from '../data/genji_poems.json';
 import { parseDatabase, pieces } from '../src/buckets';
-import { patternFor } from '../src/genjiko';
+import { patternFor } from '../src/genjikou';
 import { listed, mountGame, sharedWords, shownWords, groupFeedback, poemsInRightGroup, randomSeed, ROUNDS_PER_GAME, tutorialCards } from '../src/app';
 import { correctLabels, generateGameRound, generateRound, roundViolation } from '../src/round';
 
@@ -236,15 +236,24 @@ describe('sound', () => {
   it('starts on and remembers muting', () => {
     document.body.innerHTML = '<div id="app"></div>';
     const el = document.querySelector<HTMLDivElement>('#app')!;
-    localStorage.removeItem('genji-ko-sound');
+    localStorage.removeItem('genji-kou-sound');
     mountGame(el, db);
     const toggle = el.querySelector<HTMLButtonElement>('#sound-toggle')!;
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
     toggle.click();
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
-    expect(localStorage.getItem('genji-ko-sound')).toBe('off');
+    expect(localStorage.getItem('genji-kou-sound')).toBe('off');
     toggle.click();
-    expect(localStorage.getItem('genji-ko-sound')).toBe('on');
+    expect(localStorage.getItem('genji-kou-sound')).toBe('on');
+  });
+
+  it('carries over a setting saved under the old genji-ko key', async () => {
+    localStorage.removeItem('genji-kou-sound');
+    localStorage.setItem('genji-ko-sound', 'off');
+    vi.resetModules();
+    const { soundEnabled } = await import('../src/sound');
+    expect(soundEnabled()).toBe(false);
+    localStorage.removeItem('genji-ko-sound');
   });
 });
 
@@ -256,7 +265,7 @@ describe('next poem', () => {
     try {
       document.body.innerHTML = '<div id="app"></div>';
       const el = document.querySelector<HTMLDivElement>('#app')!;
-      localStorage.removeItem('genji-ko-sound');
+      localStorage.removeItem('genji-kou-sound');
       mountGame(el, db);
       el.querySelector<HTMLButtonElement>('#start-button')!.click();
       const papers = () => played.mock.contexts.filter(audio => (audio as HTMLAudioElement).src.includes('paper')).length;
