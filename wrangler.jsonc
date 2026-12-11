@@ -1,0 +1,13 @@
+// Cloudflare Workers config. The game is a static site: Workers Builds runs `npm run build`,
+// then `wrangler deploy` (main branch) or `wrangler preview` (other branches) uploads dist/.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard. If the Worker is renamed there,
+  // change this to match.
+  "name": "genji-kou",
+  "compatibility_date": "2026-12-11",
+  "assets": { "directory": "./dist" },
+  // Settings for Worker Previews (`wrangler preview`). Previews don't inherit top-level vars or
+  // bindings, but this Worker has none, so the block stays empty. It must exist all the same.
+  "previews": {}
+}

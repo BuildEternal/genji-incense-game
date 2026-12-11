@@ -49,6 +49,15 @@ npm run demo      # build, then package dist/genji-kou.html
 sounds embedded. It opens offline in any modern browser; only the source links need
 internet access.
 
+### Deploying
+
+The site is hosted as a Cloudflare Worker that only serves static files, configured in
+`wrangler.jsonc`. Cloudflare's Workers Builds runs `npm run build` on every push. A push
+to `main` then runs `npx wrangler deploy` (the live site); a push to any other branch runs
+`npx wrangler preview`, which publishes a separate Preview URL for that branch and comments
+it on the pull request. Wrangler is a dev dependency, so both commands use the pinned
+version instead of downloading it each build.
+
 Tests cover the data schemas, unique IDs, preserved Japanese, the Genji-kō patterns and
 draw odds, seeded round generation and the round rules, label-invariant scoring, glosses,
 and the full player flow in a simulated DOM.
@@ -83,6 +92,7 @@ and the full player flow in a simulated DOM.
 ├── index.html
 ├── package.json, package-lock.json
 ├── tsconfig.json, vite.config.ts
+├── wrangler.jsonc                    # Cloudflare Worker config (static assets, previews)
 └── .nvmrc
 ```
 
