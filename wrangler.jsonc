@@ -7,6 +7,12 @@
   "name": "genji-kou",
   "compatibility_date": "2026-12-11",
   "assets": { "directory": "./dist" },
+  // The live site is served only on its custom domain (set in the dashboard), not on
+  // genji-kou.<subdomain>.workers.dev. Without this line, every deploy would turn workers.dev back on.
+  "workers_dev": false,
+  // Keep Preview links (<id>-genji-kou.<subdomain>.workers.dev) working. With workers_dev off,
+  // Wrangler would otherwise turn these off too.
+  "preview_urls": true,
   // Settings for Worker Previews (`wrangler preview`). Previews don't inherit top-level vars or
   // bindings, but this Worker has none, so the block stays empty. It must exist all the same.
   "previews": {}
