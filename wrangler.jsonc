@@ -1,0 +1,10 @@
+// Cloudflare Workers config. The site is static: Cloudflare's build runs `npm run build` and
+// serves dist/ as assets. `name` must match the Worker in the Cloudflare dashboard; it stays
+// `genji-incense-game` until that Worker is renamed there.
+{
+  "name": "genji-incense-game",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  // `wrangler preview` (pull request previews) requires this block; it can stay empty.
+  "previews": {}
+}
