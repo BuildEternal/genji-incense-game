@@ -14,7 +14,7 @@ the same moment in the Tale.
 2. Choose **Easy** (reopen any poem while grouping) or **Normal** (each poem is gone
    once you move on). An unscored **Practice Round** walks through the steps.
 3. A game is five rounds. Each round's shape comes from the real Genji-kō draw
-   (25 packets, 5 drawn; `src/genjiko.ts`), so every one of the 52 patterns appears
+   (25 packets, 5 drawn; `src/genjikou.ts`), so every one of the 52 patterns appears
    with its real odds. Read each poem and select **Next Poem**. There is no timer.
 4. Color the five poem buttons into groups. Positions count from the right, as in the
    traditional diagrams, and the Genji-kō pattern draws itself as you go.
@@ -42,7 +42,7 @@ npm run dev       # local dev server; open the Local URL Vite prints
 npm test          # Vitest logic and interface tests
 npm run build     # type-check and build static files into dist/
 npm run preview   # serve the build locally
-npm run demo      # build, then package dist/genji-ko.html
+npm run demo      # build, then package dist/genji-kou.html
 ```
 
 `npm run demo` writes a single self-contained HTML file with the app, data, fonts and
@@ -73,7 +73,7 @@ and the full player flow in a simulated DOM.
 │   ├── main.ts                       # Validate the data and start the game
 │   ├── app.ts                        # The game: title, reading, coloring, reveal
 │   ├── round.ts                      # Round generator and round rules
-│   ├── genjiko.ts                    # The 52 patterns, draw odds, diagram SVG
+│   ├── genjikou.ts                   # The 52 patterns, draw odds, diagram SVG
 │   ├── buckets.ts                    # Bucket, shared-word and gloss schemas and checks
 │   ├── normalize.ts                  # Kana and English normalization for the echo check
 │   ├── sound.ts                      # Sound playback and the on/off setting

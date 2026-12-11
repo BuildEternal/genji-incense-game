@@ -21,7 +21,7 @@ input:not([type="checkbox"]) { padding: .65rem; border: 1px solid #93a5a9; borde
 fieldset { border: none; padding: 0; margin: 2rem 0; min-width: 0; }
 legend { margin-bottom: 1rem; font-weight: 600; }
 details { margin: 1rem 0; overflow-wrap: anywhere; }
-.genjiko { width: 3rem; height: 3rem; color: #2c3e46; flex: none; }
+.genjikou { width: 3rem; height: 3rem; color: #2c3e46; flex: none; }
 .reread { background: white; border: 1px solid var(--line); padding: 1rem 1.5rem; margin: 1rem 0; }
 @media (max-width: 650px) {
   footer { flex-direction: column; gap: .25rem; }
@@ -192,9 +192,9 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .grouping h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .5rem; }
 .grouping .lead { margin: 0 auto; }
 .answer-board { width: min(30rem, 100%); margin: 2rem auto 0; padding: 1.5rem 1.25rem 1.25rem; background: linear-gradient(180deg, var(--lacquer-2), var(--lacquer)); border: 1px solid rgba(200, 163, 90, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 20px 50px rgba(0, 0, 0, .5); }
-.live-pattern .genjiko { display: block; width: min(9rem, 45%); height: auto; margin: 0 auto; color: var(--gold); }
-.genjiko .stroke { transition: all .35s ease; }
-.genjiko .faint { opacity: .18; }
+.live-pattern .genjikou { display: block; width: min(9rem, 45%); height: auto; margin: 0 auto; color: var(--gold); }
+.genjikou .stroke { transition: all .35s ease; }
+.genjikou .faint { opacity: .18; }
 .live-name { min-height: 3.2rem; margin: .5rem 0 1rem; display: grid; gap: .1rem; }
 .pname { font-size: 1.25rem; color: var(--text); }
 .pname .romaji { font-style: italic; }
@@ -236,12 +236,12 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .compare { display: flex; justify-content: center; gap: clamp(1rem, 5vw, 3rem); margin: 1.5rem 0; }
 .compare figure { margin: 0; width: min(14rem, 45%); }
 .compare figcaption { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-soft); margin-bottom: .5rem; }
-.compare .genjiko { display: block; width: min(8.5rem, 75%); height: auto; margin: 0 auto; color: var(--text-soft); }
+.compare .genjikou { display: block; width: min(8.5rem, 75%); height: auto; margin: 0 auto; color: var(--text-soft); }
 .compare .draw { color: var(--gold); }
-.exact .compare .genjiko { color: var(--gold); }
+.exact .compare .genjikou { color: var(--gold); }
 .compare p { display: grid; gap: .1rem; margin: .4rem 0 0; }
-.genjiko.draw .stroke { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.1s ease forwards; }
-.genjiko.draw .bar { animation-delay: .6s; }
+.genjikou.draw .stroke { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.1s ease forwards; }
+.genjikou.draw .bar { animation-delay: .6s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .seal { display: inline-grid; place-items: center; font-family: var(--mincho); color: #fff4ea; background: var(--vermilion); border-radius: 6px; box-shadow: inset 0 0 0 3px rgba(255, 244, 234, .25), 0 0 30px rgba(184, 56, 42, .45); }
 .seal.stamp { width: 5.5rem; height: 5.5rem; font-size: 3.2rem; margin: 0 auto .5rem; animation: stamp .7s cubic-bezier(.3, 1.6, .5, 1) both .15s; }
@@ -279,15 +279,15 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .chart summary { cursor: pointer; color: var(--gold); }
 .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); grid-auto-rows: 1fr; /* every cell the size of the largest; 5.25rem fits the longest name, Wakamurasaki, and keeps four columns on a 390px phone */ gap: .4rem; margin-top: 1rem; overflow-wrap: normal; }
 .chart-cell { position: relative; display: grid; justify-items: center; align-content: start; /* names line up across a row; a long English name wraps below */ gap: .1rem; padding: .55rem .15rem .45rem; font-size: .85rem; color: var(--text-soft); background: rgba(236, 226, 207, .025); border: 1px solid rgba(200, 163, 90, .12); border-radius: 2px; cursor: default; transition: border-color .3s, background .3s; }
-.chart-cell .genjiko { width: 2.4rem; height: 2.4rem; margin-bottom: .2rem; color: #5b4f45; }
+.chart-cell .genjikou { width: 2.4rem; height: 2.4rem; margin-bottom: .2rem; color: #5b4f45; }
 .chart-cell [lang="ja"] { color: var(--text-soft); }
 .chart-cell .romaji { white-space: nowrap; font-size: .65rem; font-style: italic; color: rgba(181, 166, 144, .75); }
 .chart-cell .chart-en { font-size: .6rem; line-height: 1.25; text-align: center; text-wrap: balance; color: rgba(181, 166, 144, .75); }
 .chart-cell.seen { border-color: rgba(200, 163, 90, .65); background: rgba(200, 163, 90, .09); }
-.chart-cell.seen .genjiko { color: var(--gold); }
+.chart-cell.seen .genjikou { color: var(--gold); }
 .chart-cell.seen [lang="ja"] { color: var(--text); }
 .chart-cell.guess { border: 1px dashed rgba(236, 226, 207, .45); }
-.chart-cell.guess .genjiko { color: #c9bda9; }
+.chart-cell.guess .genjikou { color: #c9bda9; }
 .chart-cell.won::after { content: '玉'; position: absolute; top: .25rem; right: .25rem; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; font: 700 .65rem/1 var(--mincho); color: #fff4ea; background: var(--vermilion); border-radius: 3px; }
 
 /* Summary record sheet */
@@ -303,7 +303,7 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 .record-rounds li { display: flex; align-items: center; gap: 1rem; padding: .6rem .25rem; border-top: 1px solid rgba(142, 116, 67, .3); animation: fade-up .4s ease both; }
 .record-rounds li:nth-child(2) { animation-delay: .1s; } .record-rounds li:nth-child(3) { animation-delay: .2s; }
 .record-rounds li:nth-child(4) { animation-delay: .3s; } .record-rounds li:nth-child(5) { animation-delay: .4s; }
-.record-rounds .genjiko { width: 2.6rem; height: 2.6rem; color: var(--ink); flex: none; }
+.record-rounds .genjikou { width: 2.6rem; height: 2.6rem; color: var(--ink); flex: none; }
 .rno { font-style: italic; color: var(--gold-soft); width: 1rem; }
 .rname { display: grid; }
 /* A line may break between these pieces but never inside one (see keep in app.ts). */
@@ -327,6 +327,6 @@ button.primary, button.secondary, .reread { text-box: trim-both cap alphabetic; 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .genjiko.draw .stroke { stroke-dashoffset: 0; }
+  .genjikou.draw .stroke { stroke-dashoffset: 0; }
   .smoke { display: none; }
 }

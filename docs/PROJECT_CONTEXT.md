@@ -294,7 +294,7 @@ Aaron's strongest forward-looking concern is the **algorithm choosing which poem
 
 ### Settled since the handoff (as of 2026-12-04)
 
-- **Stack:** TypeScript and Vite with no UI framework, zod for data validation, Vitest for tests, and a single-file offline demo (`npm run demo`). The repository is `genji-incense-game`.
+- **Stack:** TypeScript and Vite with no UI framework, zod for data validation, Vitest for tests, and a single-file offline demo (`npm run demo`). The repository is `genji-kou`.
 - **Interaction:** the player reads all five poems one at a time, then colors five poem buttons into groups while the Genji-kō pattern draws itself. Easy allows rereading poems while grouping; Normal does not.
 - **Display:** English gloss first with the Japanese beneath. The shared words appear at the reveal in Japanese with an English rendering, marked inside the poems. Speakers, chapters and notes appear only after the answer.
 - **Diagrams:** all 52 traditional patterns, drawn in code, with each round's shape taken from the real Genji-kō draw.

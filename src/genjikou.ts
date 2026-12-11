@@ -182,6 +182,6 @@ export function patternSvg(groups: readonly (readonly number[])[], label = '', o
     parts.push(`<line class="stroke bar" x1="${x(g[g.length - 1]) - half}" y1="${yy}" x2="${x(g[0]) + half}" y2="${yy}" stroke-width="${barT}"/>`);
   }
   const title = label ? `<title>${label}</title>` : '';
-  const cls = ['genjiko', wide ? 'wide' : '', options.className ?? ''].filter(Boolean).join(' ');
+  const cls = ['genjikou', wide ? 'wide' : '', options.className ?? ''].filter(Boolean).join(' ');
   return `<svg class="${cls}" viewBox="0 0 ${S} ${S}" role="img"${label ? ` aria-label="${label}"` : ' aria-hidden="true"'}>${title}<g stroke="currentColor" stroke-linecap="butt" fill="none">${parts.join('')}</g></svg>`;
 }
