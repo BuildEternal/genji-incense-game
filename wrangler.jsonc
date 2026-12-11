@@ -1,0 +1,13 @@
+// Cloudflare Workers config. The game is a static site: Workers Builds runs `npm run build`,
+// then `wrangler deploy` (main branch) or `wrangler preview` (other branches) uploads dist/.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard. It stays `genji-incense-game`
+  // after the repo rename; change it only if the Worker itself is renamed there.
+  "name": "genji-incense-game",
+  "compatibility_date": "2026-12-11",
+  "assets": { "directory": "./dist" },
+  // Settings for Worker Previews (`wrangler preview`). Previews don't inherit top-level vars or
+  // bindings, but this Worker has none, so the block stays empty. It must exist all the same.
+  "previews": {}
+}
